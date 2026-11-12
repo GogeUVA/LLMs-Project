@@ -1,3 +1,4 @@
+import FoodSearch from "./FoodSearch";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   meals,
@@ -112,12 +113,15 @@ function DiaryDay({
   gateway,
   goals,
   onEditGoals,
+  onChangeDay,
 }: {
   day: string;
   gateway: DiaryGateway | undefined;
   goals: NutritionGoals | null;
   onEditGoals: () => void;
+  onChangeDay: (day: string) => void;
 }) {
+  const [addingMeal, setAddingMeal] = useState<string | null>(null);
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -286,7 +290,17 @@ function DiaryDay({
             const rows = entries.filter((entry) => entry.meal === key);
             return (
               <section className="diary-meal" key={key}>
-                <h2>{label}</h2>
+                <div className="diary-meal-heading">
+                  <h2>{label}</h2>
+                  <button
+                    className="diary-add-food"
+                    aria-label={`Add food to ${label}`}
+                    disabled={!gateway || busy}
+                    onClick={() => setAddingMeal(key)}
+                  >
+                    <span aria-hidden="true">+</span> Add food
+                  </button>
+                </div>
                 {rows.length ? (
                   <ul>
                     {rows.map((entry) => (
@@ -389,6 +403,24 @@ function DiaryDay({
           Reload diary
         </button>
       )}
+      {addingMeal && gateway && (
+        <FoodSearch
+          day={day}
+          meal={addingMeal}
+          gateway={gateway}
+          onClose={() => setAddingMeal(null)}
+          onLogged={(entry) => {
+            setAddingMeal(null);
+            if (entry.day !== day) onChangeDay(entry.day);
+            else
+              setEntries((current) => [
+                ...current.filter((row) => row.id !== entry.id),
+                entry,
+              ]);
+            setMessage("Food logged.");
+          }}
+        />
+      )}
       {editing && (
         <PortionEditor
           entry={editing}
@@ -449,6 +481,7 @@ export default function NutritionDiary({
           gateway={gateway}
           goals={goals}
           onEditGoals={onEditGoals}
+          onChangeDay={setDay}
         />
       ) : (
         <p>

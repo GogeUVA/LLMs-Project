@@ -22,7 +22,7 @@ npm ci
 
 Start the backend from the repository root:
 
-Set `GROQ_API_KEY` before starting the backend to enable meal recommendations.
+Set `GROQ_API_KEY` for meal recommendations and `USDA_API_KEY` for food search.
 
 ```sh
 .venv/bin/python -m uvicorn app.main:app --app-dir backend --reload
@@ -38,7 +38,7 @@ npm run dev
 Open [localhost:5173](http://localhost:5173). API docs are at [localhost:8000/docs](http://localhost:8000/docs).
 
 For sign-in and profile sync, see [account setup](docs/accounts.md).
-Use **Nutrition** for your daily food diary. See [diary details](docs/nutrition-diary.md).
+Use **Nutrition** to search foods and track your daily food diary. See [diary details](docs/nutrition-diary.md).
 
 Try “Find a meal at The Halal Shack with at least 30 grams of protein.” The app
 checks recommendations against the supplied menu. The current flow assumes

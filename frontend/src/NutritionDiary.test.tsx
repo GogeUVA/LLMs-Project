@@ -308,9 +308,7 @@ describe("issue #26 daily nutrition diary", () => {
     fireEvent.change(screen.getByLabelText("Search foods"), {
       target: { value: "banana" },
     });
-    fireEvent.click(
-      screen.getByRole("button", { name: "Search", exact: true }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: /^Search$/ }));
     fireEvent.click(
       await screen.findByRole("button", { name: /Fixture banana/ }),
     );

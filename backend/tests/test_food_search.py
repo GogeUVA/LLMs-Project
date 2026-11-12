@@ -58,6 +58,24 @@ class FoodNormalizationTests(unittest.TestCase):
         self.assertEqual(portion["nutrients"]["potassium_mg"], 450)
         self.assertIsNone(portion["nutrients"]["vitamin_d_mcg"])
 
+    def test_issue27_survey_portions_use_the_published_description(self):
+        food = {
+            **FOOD,
+            "dataType": "Survey (FNDDS)",
+            "foodPortions": [
+                {
+                    "id": 11,
+                    "modifier": "60343",
+                    "portionDescription": "1 banana",
+                    "gramWeight": 126,
+                    "sequenceNumber": 1,
+                }
+            ],
+        }
+        result = normalize(food)
+        self.assertEqual(result["portions"][0]["label"], "1 banana (126 g)")
+        self.assertEqual(result["portions"][0]["nutrients"]["calories_kcal"], 126)
+
     def test_issue27_offers_weight_units_without_inventing_household_portions(self):
         result = normalize({**FOOD, "foodPortions": []})
         labels = [portion["label"] for portion in result["portions"]]

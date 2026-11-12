@@ -20,6 +20,8 @@ export default defineConfig({
         "src/Profile.tsx",
         "src/NutritionGoalEditor.tsx",
         "src/NutritionDiary.tsx",
+        "src/FoodSearch.tsx",
+        "src/foodCatalog.ts",
         "src/LogMeal.tsx",
         "src/diaryNutrition.ts",
         "src/diaryGateway.ts",

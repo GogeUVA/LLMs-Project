@@ -79,7 +79,7 @@ function search(query = "banana") {
   fireEvent.change(screen.getByLabelText("Search foods"), {
     target: { value: query },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Search", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: /^Search$/ }));
 }
 async function chooseFood() {
   search();
@@ -156,6 +156,19 @@ describe("issue #27 food search and logging", () => {
       target: { value: "0.5" },
     });
     expect(within(preview).getByText("0.5 kcal")).toBeVisible();
+  });
+  it("does not display negative nutrition when the entered quantity is invalid", async () => {
+    openSearch();
+    await chooseFood();
+    fireEvent.change(screen.getByLabelText("Servings"), {
+      target: { value: "-1" },
+    });
+    expect(screen.getByLabelText("Servings")).toBeInvalid();
+    expect(
+      within(
+        screen.getByRole("region", { name: "Nutrition preview" }),
+      ).queryByText("-150 kcal"),
+    ).not.toBeInTheDocument();
   });
   it("logs the selected serving, fractional amount, date and meal", async () => {
     openSearch();
