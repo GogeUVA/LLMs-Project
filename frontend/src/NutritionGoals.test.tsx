@@ -110,9 +110,7 @@ describe("issue #25 nutrition-goal survey", () => {
     );
     render(<Profile />);
     fireEvent.click(screen.getByRole("button", { name: "Edit" }));
-    expect(
-      screen.getByRole("button", { name: "Done", exact: true }),
-    ).toBeVisible();
+    expect(screen.getByRole("button", { name: /^Done$/ })).toBeVisible();
     expect(screen.getByLabelText("Daily calories")).toHaveValue(2174);
     expect(screen.getByLabelText("Calcium (mg)")).toHaveValue(1000);
     fireEvent.change(screen.getByLabelText("Calcium (mg)"), {

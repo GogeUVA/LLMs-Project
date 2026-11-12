@@ -188,7 +188,11 @@ const maxRequestLength = 2000;
 
 export default function MealRequest({
   dietary,
-}: { dietary?: DietaryDraft } = {}) {
+  onLogMeal,
+}: {
+  dietary?: DietaryDraft;
+  onLogMeal?: (meal: MenuItemRecord) => void;
+} = {}) {
   const [selectionSessionId] = useState(getOrCreateSelectionSessionId);
   const [selectedMealId, setSelectedMealId] = useState(
     () =>
@@ -412,6 +416,18 @@ export default function MealRequest({
                         validation={{ valid: true, mealId: turn.reply.meal.id }}
                         menuItems={[turn.reply.meal]}
                       />
+                      {onLogMeal && (
+                        <button
+                          className="nutrition-edit-action"
+                          onClick={() => {
+                            const reply = turn.reply;
+                            if (reply?.status === "recommended")
+                              onLogMeal(reply.meal);
+                          }}
+                        >
+                          Log meal
+                        </button>
+                      )}
                       <MealSelectionAction
                         meal={turn.reply.meal}
                         selected={selectedMealId === turn.reply.meal.id}

@@ -240,6 +240,25 @@ describe("issue #26 daily nutrition diary", () => {
     fireEvent.click(screen.getByRole("button", { name: "Edit goals" }));
     expect(onEditGoals).toHaveBeenCalledOnce();
   });
+  it("offers an accessible reload inside the portion dialog after a sync conflict", async () => {
+    gateway.updatePortion.mockRejectedValue(
+      Object.assign(new Error("conflict"), { code: "DIARY_CONFLICT" }),
+    );
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Edit Fixture bowl" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Save portion" }));
+    await screen.findByText(
+      "This entry changed on another device. Reload your diary before editing.",
+    );
+    fireEvent.click(
+      within(screen.getByRole("dialog")).getByRole("button", {
+        name: "Reload diary",
+      }),
+    );
+    await waitFor(() => expect(gateway.loadDay).toHaveBeenCalledTimes(2));
+  });
   it("keeps a guest diary private by requiring sign-in for synced logs", () => {
     render(
       <NutritionDiary

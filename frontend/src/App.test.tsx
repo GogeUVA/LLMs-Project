@@ -8,6 +8,17 @@ beforeEach(() => {
 });
 
 describe("Hoos Eating profile", () => {
+  it("issue #26 opens a separate Nutrition page with a private guest diary", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "Nutrition" }));
+    expect(
+      await screen.findByRole("heading", { name: "Nutrition", level: 1 }),
+    ).toBeVisible();
+    expect(screen.getByLabelText("Diary date")).toBeVisible();
+    expect(
+      screen.queryByRole("textbox", { name: "Describe your meal" }),
+    ).not.toBeInTheDocument();
+  });
   it("opens Profile from the home page and returns via the wordmark", async () => {
     render(<App />);
     expect(

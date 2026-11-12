@@ -184,5 +184,7 @@ export function createAccountGateway(client: SupabaseClient): AccountGateway {
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-export const defaultAccount =
-  url && key ? createAccountGateway(createClient(url, key)) : undefined;
+export const supabaseClient = url && key ? createClient(url, key) : undefined;
+export const defaultAccount = supabaseClient
+  ? createAccountGateway(supabaseClient)
+  : undefined;
