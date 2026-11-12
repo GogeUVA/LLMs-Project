@@ -6,7 +6,7 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import NutritionDiary from "./NutritionDiary";
 
 const entry = {
@@ -85,6 +85,7 @@ beforeEach(() => {
   });
   gateway.removeEntry.mockResolvedValue(undefined);
 });
+afterEach(() => vi.unstubAllGlobals());
 describe("issue #26 daily nutrition diary", () => {
   it("shows the selected date, daily progress, macros and micronutrients", async () => {
     openDiary();
@@ -258,6 +259,78 @@ describe("issue #26 daily nutrition diary", () => {
       }),
     );
     await waitFor(() => expect(gateway.loadDay).toHaveBeenCalledTimes(2));
+  });
+  it("issue #27 adds a searched food to its meal and updates the diary immediately", async () => {
+    const foods = {
+      foods: [
+        {
+          fdc_id: 101,
+          name: "Fixture banana",
+          brand: null,
+          data_type: "SR Legacy",
+        },
+      ],
+      page: 1,
+      has_more: false,
+    };
+    const detail = {
+      fdc_id: 101,
+      name: "Fixture banana",
+      brand: null,
+      source_url: "https://fdc.nal.usda.gov/food-details/101/nutrients",
+      portions: [
+        {
+          id: "p10",
+          label: "1 cup (150 g)",
+          nutrients: {
+            ...entry.food.nutrients,
+            calories_kcal: 150,
+            protein_g: 3,
+          },
+        },
+      ],
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce({ ok: true, json: async () => foods })
+        .mockResolvedValueOnce({ ok: true, json: async () => detail }),
+    );
+    gateway.logFood.mockImplementation(async (input) => ({
+      ...input,
+      version: 1,
+    }));
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Add food to Lunch" }),
+    );
+    fireEvent.change(screen.getByLabelText("Search foods"), {
+      target: { value: "banana" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Search", exact: true }),
+    );
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Fixture banana/ }),
+    );
+    await screen.findByLabelText("Serving size");
+    fireEvent.change(screen.getByLabelText("Servings"), {
+      target: { value: "0.5" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Log food" }));
+    await waitFor(() => expect(gateway.logFood).toHaveBeenCalledOnce());
+    expect(gateway.logFood.mock.calls[0][0]).toMatchObject({
+      day: "2026-11-11",
+      meal: "lunch",
+      servings: 0.5,
+    });
+    expect(
+      await within(screen.getByRole("region", { name: "Calories" })).findByText(
+        "475",
+      ),
+    ).toBeVisible();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
   it("keeps a guest diary private by requiring sign-in for synced logs", () => {
     render(
