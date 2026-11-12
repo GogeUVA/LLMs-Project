@@ -1,0 +1,259 @@
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import NutritionDiary from "./NutritionDiary";
+
+const entry = {
+  id: "f412d29f-15e4-4d02-97a8-156b31450273",
+  day: "2026-11-11",
+  meal: "lunch",
+  servings: 1,
+  version: 1,
+  food: {
+    source: "campus",
+    sourceId: "synthetic-meal",
+    name: "Fixture bowl",
+    serving: "1 bowl",
+    nutrients: {
+      calories_kcal: 400,
+      protein_g: 30,
+      carbs_g: 40,
+      fat_g: 12,
+      calcium_mg: 100,
+      iron_mg: 2,
+      potassium_mg: 300,
+      vitamin_d_mcg: null,
+    },
+  },
+};
+const goals = {
+  mode: "custom",
+  survey: null,
+  macro_percentages: { protein: 20, carbs: 50, fat: 30 },
+  targets: {
+    calories_kcal: 2000,
+    protein_g: 100,
+    carbs_g: 250,
+    fat_g: 66.7,
+    calcium_mg: 1000,
+    iron_mg: 8,
+    potassium_mg: 3400,
+    vitamin_d_mcg: 15,
+  },
+  method: "Custom targets",
+  calorie_floor_applied: false,
+} as const;
+const gateway = {
+  loadDay: vi.fn(),
+  logFood: vi.fn(),
+  updatePortion: vi.fn(),
+  removeEntry: vi.fn(),
+};
+const onEditGoals = vi.fn();
+function openDiary(userId = "student-a") {
+  return render(
+    <NutritionDiary
+      userId={userId}
+      gateway={gateway}
+      goals={goals}
+      initialDay="2026-11-11"
+      onEditGoals={onEditGoals}
+    />,
+  );
+}
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((done) => {
+    resolve = done;
+  });
+  return { promise, resolve };
+}
+beforeEach(() => {
+  Object.values(gateway).forEach((mock) => mock.mockReset());
+  onEditGoals.mockReset();
+  gateway.loadDay.mockResolvedValue([entry]);
+  gateway.updatePortion.mockResolvedValue({
+    ...entry,
+    servings: 0.5,
+    version: 2,
+  });
+  gateway.removeEntry.mockResolvedValue(undefined);
+});
+describe("issue #26 daily nutrition diary", () => {
+  it("shows the selected date, daily progress, macros and micronutrients", async () => {
+    openDiary();
+    expect(await screen.findByText("Fixture bowl")).toBeVisible();
+    expect(gateway.loadDay).toHaveBeenCalledWith("2026-11-11");
+    const calories = screen.getByRole("region", { name: "Calories" });
+    expect(within(calories).getByText("400")).toBeVisible();
+    expect(within(calories).getByText("2,000")).toBeVisible();
+    expect(within(calories).getByText("1,600")).toBeVisible();
+    for (const name of [
+      "Protein",
+      "Carbs",
+      "Fat",
+      "Calcium",
+      "Iron",
+      "Potassium",
+      "Vitamin D",
+    ])
+      expect(screen.getByRole("region", { name })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Lunch" })).toBeVisible();
+  });
+  it("edits a fractional serving and refreshes totals after a successful save", async () => {
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Edit Fixture bowl" }),
+    );
+    fireEvent.change(screen.getByLabelText("Servings"), {
+      target: { value: "0.5" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save portion" }));
+    await waitFor(() =>
+      expect(gateway.updatePortion).toHaveBeenCalledWith(entry.id, 0.5, 1),
+    );
+    expect(
+      await within(screen.getByRole("region", { name: "Calories" })).findByText(
+        "200",
+      ),
+    ).toBeVisible();
+  });
+  it("rejects zero servings without saving a fabricated consumed amount", async () => {
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Edit Fixture bowl" }),
+    );
+    fireEvent.change(screen.getByLabelText("Servings"), {
+      target: { value: "0" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save portion" }));
+    expect(gateway.updatePortion).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Servings")).toBeInvalid();
+  });
+  it("removes a food only after successful deletion and recalculates progress", async () => {
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Remove Fixture bowl" }),
+    );
+    await waitFor(() =>
+      expect(gateway.removeEntry).toHaveBeenCalledWith(entry.id, 1),
+    );
+    await waitFor(() =>
+      expect(screen.queryByText("Fixture bowl")).not.toBeInTheDocument(),
+    );
+    expect(
+      within(screen.getByRole("region", { name: "Calories" })).getByText("0"),
+    ).toBeVisible();
+  });
+  it("keeps the entry and unsaved portion after a failed save", async () => {
+    gateway.updatePortion.mockRejectedValue(
+      new Error("private database diagnostic"),
+    );
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Edit Fixture bowl" }),
+    );
+    fireEvent.change(screen.getByLabelText("Servings"), {
+      target: { value: "0.75" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save portion" }));
+    expect(
+      await screen.findByText("Couldn’t save this portion. Please try again."),
+    ).toBeVisible();
+    expect(screen.getByLabelText("Servings")).toHaveValue(0.75);
+    expect(screen.queryByText(/private database/)).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole("region", { name: "Calories" })).getByText("400"),
+    ).toBeVisible();
+  });
+  it("keeps a logged food when removal fails", async () => {
+    gateway.removeEntry.mockRejectedValue(
+      new Error("private database diagnostic"),
+    );
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Remove Fixture bowl" }),
+    );
+    expect(
+      await screen.findByText("Couldn’t remove this food. Please try again."),
+    ).toBeVisible();
+    expect(screen.getByText("Fixture bowl")).toBeVisible();
+  });
+  it("prevents duplicate removal while a request is pending", async () => {
+    const pending = deferred<void>();
+    gateway.removeEntry.mockReturnValue(pending.promise);
+    openDiary();
+    const button = await screen.findByRole("button", {
+      name: "Remove Fixture bowl",
+    });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(gateway.removeEntry).toHaveBeenCalledOnce();
+    await act(async () => pending.resolve());
+  });
+  it("ignores a stale day response after the selected date changes", async () => {
+    const oldDay = deferred<(typeof entry)[]>();
+    gateway.loadDay
+      .mockReturnValueOnce(oldDay.promise)
+      .mockResolvedValueOnce([]);
+    openDiary();
+    fireEvent.change(screen.getByLabelText("Diary date"), {
+      target: { value: "2026-11-12" },
+    });
+    await waitFor(() =>
+      expect(gateway.loadDay).toHaveBeenCalledWith("2026-11-12"),
+    );
+    await act(async () => oldDay.resolve([entry]));
+    expect(screen.queryByText("Fixture bowl")).not.toBeInTheDocument();
+  });
+  it("clears account data immediately when the active account changes", async () => {
+    const view = openDiary();
+    await screen.findByText("Fixture bowl");
+    gateway.loadDay.mockReturnValue(new Promise(() => {}));
+    view.rerender(
+      <NutritionDiary
+        userId="student-b"
+        gateway={gateway}
+        goals={null}
+        initialDay="2026-11-11"
+        onEditGoals={onEditGoals}
+      />,
+    );
+    expect(screen.queryByText("Fixture bowl")).not.toBeInTheDocument();
+    expect(screen.queryByText("2,000")).not.toBeInTheDocument();
+  });
+  it("offers a safe retry when a day cannot load", async () => {
+    gateway.loadDay.mockRejectedValueOnce(new Error("private diagnostic"));
+    openDiary();
+    fireEvent.click(await screen.findByRole("button", { name: "Retry diary" }));
+    expect(await screen.findByText("Fixture bowl")).toBeVisible();
+  });
+  it("opens the shared goals editor rather than introducing separate targets", async () => {
+    openDiary();
+    await screen.findByText("Fixture bowl");
+    fireEvent.click(screen.getByRole("button", { name: "Edit goals" }));
+    expect(onEditGoals).toHaveBeenCalledOnce();
+  });
+  it("keeps a guest diary private by requiring sign-in for synced logs", () => {
+    render(
+      <NutritionDiary
+        userId={null}
+        gateway={gateway}
+        goals={null}
+        initialDay="2026-11-11"
+        onEditGoals={onEditGoals}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
+      "href",
+      "#account",
+    );
+    expect(gateway.loadDay).not.toHaveBeenCalled();
+  });
+});
