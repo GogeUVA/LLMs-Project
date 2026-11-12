@@ -12,7 +12,6 @@ SURVEY = {
     "weight_lbs": 176.369809747902,
     "activity": "sedentary",
     "goal": "maintain",
-    "pregnant_or_breastfeeding": False,
 }
 
 

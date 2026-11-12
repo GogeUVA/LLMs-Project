@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ProfileDraft } from "./profileStorage";
+import { parseNutritionGoals } from "./nutritionGoals";
 
 export type AccountUser = { id: string; email: string };
 export type ProfileRecord = { profile: ProfileDraft; version: number };
@@ -40,6 +41,10 @@ function parseRecord(value: {
     "preferences",
     "dislikes",
   ] as const;
+  const goals =
+    profile?.nutritionGoals === undefined
+      ? undefined
+      : parseNutritionGoals(profile.nutritionGoals);
   if (
     !profile ||
     !details.every((field) => typeof profile[field] === "string") ||
@@ -49,7 +54,8 @@ function parseRecord(value: {
         profile.dietary[field].every((item) => typeof item === "string"),
     ) ||
     !Number.isSafeInteger(value.version) ||
-    value.version < 1
+    value.version < 1 ||
+    (profile.nutritionGoals !== undefined && !goals)
   )
     throw safeError();
   return {
@@ -65,6 +71,7 @@ function parseRecord(value: {
         preferences: profile.dietary.preferences,
         dislikes: profile.dietary.dislikes,
       },
+      ...(goals ? { nutritionGoals: goals } : {}),
     },
   };
 }

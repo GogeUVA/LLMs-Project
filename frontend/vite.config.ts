@@ -18,6 +18,8 @@ export default defineConfig({
         "src/useAccount.ts",
         "src/DietaryFields.tsx",
         "src/Profile.tsx",
+        "src/NutritionGoalEditor.tsx",
+        "src/nutritionGoals.ts",
         "src/MealRequest.tsx",
         "src/profileStorage.ts",
         "src/selectionStorage.ts",

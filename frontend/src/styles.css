@@ -114,7 +114,8 @@ legend {
   background: var(--navy);
   border-color: var(--navy);
 }
-input[type="checkbox"] {
+input[type="checkbox"],
+input[type="radio"] {
   accent-color: var(--navy);
   width: 1rem;
   height: 1rem;
@@ -207,7 +208,7 @@ button:disabled {
   font-size: 0.875rem;
   font-weight: 650;
 }
-.profile-grid label:first-child {
+.profile-details .profile-grid label:first-child {
   grid-column: 1 / -1;
 }
 .profile-grid input {
@@ -506,4 +507,105 @@ button:disabled {
 }
 .profile-import {
   margin-block: 1rem;
+}
+.nutrition-editor {
+  margin-block: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.nutrition-controls {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.nutrition-mode,
+.nutrition-weight-goal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  border: 0;
+}
+.nutrition-mode label,
+.nutrition-weight-goal label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.nutrition-help {
+  color: var(--muted);
+  max-width: 42rem;
+  font-size: 0.9rem;
+}
+.nutrition-controls .profile-grid,
+.nutrition-macro-grid {
+  margin-bottom: 1.25rem;
+}
+.nutrition-controls label:has(> input[type="number"]),
+.nutrition-survey-field {
+  display: grid;
+  gap: 0.35rem;
+}
+.nutrition-controls label:has(> input[type="number"]) {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.nutrition-controls input[type="number"],
+.nutrition-controls select {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  color: var(--navy);
+  background: var(--white);
+  font: inherit;
+  font-weight: 400;
+}
+.nutrition-controls input[readonly] {
+  background: var(--surface);
+  border-color: var(--line);
+}
+.nutrition-calories {
+  max-width: 15rem;
+  margin-bottom: 1rem;
+}
+.nutrition-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.nutrition-macro-grid > div {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (max-width: 480px) {
+  .nutrition-macro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.nutrition-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 1rem 0 1.5rem;
+}
+.nutrition-summary dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.nutrition-summary dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.nutrition-edit-action {
+  color: var(--navy);
+  background: var(--white);
+  margin-bottom: 1rem;
 }

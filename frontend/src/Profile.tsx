@@ -1,5 +1,7 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import DietaryFields, { type DietaryDraft } from "./DietaryFields";
+import NutritionGoalEditor from "./NutritionGoalEditor";
+import { goalError, type NutritionGoals } from "./nutritionGoals";
 
 import { loadProfile, storageKey, type ProfileDraft } from "./profileStorage";
 
@@ -44,22 +46,56 @@ export default function Profile({
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const [conflict, setConflict] = useState(false);
+  const [surveyChanged, setSurveyChanged] = useState(false);
+  const [goalPending, setGoalPending] = useState(false);
   const submitting = useRef(false);
 
   function updateProfile(change: Partial<Details> | { dietary: DietaryDraft }) {
+    if ("age" in change || "height" in change || "weight" in change)
+      setSurveyChanged(true);
     setProfile((current) => ({ ...current, ...change }));
     setMessage("");
   }
 
+  const updateGoals = useCallback((plan: NutritionGoals) => {
+    setProfile((current) => ({ ...current, nutritionGoals: plan }));
+    setMessage("");
+  }, []);
+  const acceptCalculatedGoals = useCallback((plan: NutritionGoals) => {
+    setProfile((current) => ({ ...current, nutritionGoals: plan }));
+    setSurveyChanged(false);
+    setMessage("");
+  }, []);
+
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting.current) return;
+    if (submitting.current || goalPending) return;
     const name = profile.name.trim();
     if (!name) {
       setMessage("Enter your name to save your profile.");
       return;
     }
     const saved = { ...profile, name };
+    if (saved.age && Number(saved.age) < 18) delete saved.nutritionGoals;
+    const goals = saved.nutritionGoals;
+    if (goals) {
+      const error = goalError(goals);
+      if (error) {
+        setMessage(error);
+        return;
+      }
+      const survey = goals.survey;
+      if (
+        (surveyChanged && goals.mode === "estimate") ||
+        (survey &&
+          (survey.age !== Number(profile.age) ||
+            survey.height_inches !== Number(profile.height) ||
+            survey.weight_lbs !== Number(profile.weight)))
+      ) {
+        setMessage("Wait for your targets to update before saving.");
+        return;
+      }
+    }
     submitting.current = true;
     setPending(true);
     setMessage("");
@@ -118,6 +154,18 @@ export default function Profile({
             ))}
           </div>
         </fieldset>
+        <NutritionGoalEditor
+          value={profile.nutritionGoals}
+          details={profile}
+          onChange={updateGoals}
+          onCalculated={acceptCalculatedGoals}
+          onPendingChange={setGoalPending}
+          needsRecalculation={surveyChanged}
+          onSurveyChange={() => {
+            setSurveyChanged(true);
+            setMessage("");
+          }}
+        />
         <section aria-labelledby="dietary-heading">
           <h2 id="dietary-heading">Dietary needs</h2>
           <DietaryFields
@@ -126,7 +174,7 @@ export default function Profile({
           />
         </section>
         <div className="profile-actions">
-          <button type="submit" disabled={pending || conflict}>
+          <button type="submit" disabled={pending || conflict || goalPending}>
             Save profile
           </button>
           {conflict && onReload && (
