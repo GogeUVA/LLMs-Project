@@ -114,4 +114,50 @@ describe("issue #24 account data boundary", () => {
     await expect(saving).rejects.toMatchObject({ code: "SESSION_REQUIRED" });
     expect(client.from).not.toHaveBeenCalled();
   });
+
+  it("issue #25 preserves saved nutrient goals when a remote profile is loaded", async () => {
+    const gateway = await account();
+    const nutritionGoals = {
+      mode: "custom",
+      survey: null,
+      macro_percentages: { protein: 20, carbs: 50, fat: 30 },
+      targets: {
+        calories_kcal: 2000,
+        protein_g: 100,
+        carbs_g: 250,
+        fat_g: 66.7,
+        calcium_mg: 1000,
+        iron_mg: 8,
+        potassium_mg: 3400,
+        vitamin_d_mcg: 15,
+      },
+      method: "Custom targets",
+      calorie_floor_applied: false,
+    };
+    query.maybeSingle.mockResolvedValue({
+      data: { profile: { ...profile, nutritionGoals }, version: 4 },
+      error: null,
+    });
+    expect(await gateway.loadProfile()).toEqual({
+      profile: { ...profile, nutritionGoals },
+      version: 4,
+    });
+  });
+
+  it("issue #25 rejects malformed nutrient goals from remote storage", async () => {
+    const gateway = await account();
+    query.maybeSingle.mockResolvedValue({
+      data: {
+        profile: {
+          ...profile,
+          nutritionGoals: { targets: { calories_kcal: -1 } },
+        },
+        version: 4,
+      },
+      error: null,
+    });
+    await expect(gateway.loadProfile()).rejects.toMatchObject({
+      code: "ACCOUNT_ERROR",
+    });
+  });
 });
