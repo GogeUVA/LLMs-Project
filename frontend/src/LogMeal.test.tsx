@@ -75,3 +75,71 @@ describe("issue #26 explicitly logging a recommended meal", () => {
     expect(screen.queryByText(/private diagnostic/)).not.toBeInTheDocument();
   });
 });
+
+it("issue #37 explains duplicate logs and supports dialog cancellation", async () => {
+  const gateway = {
+    loadDay: vi.fn(),
+    logFood: vi
+      .fn()
+      .mockRejectedValue(
+        Object.assign(new Error("duplicate"), { code: "DIARY_DUPLICATE" }),
+      ),
+    updatePortion: vi.fn(),
+    removeEntry: vi.fn(),
+  };
+  const onClose = vi.fn();
+  render(<LogMeal meal={meal} gateway={gateway} onClose={onClose} />);
+  fireEvent.submit(
+    screen.getByRole("button", { name: "Log meal" }).closest("form")!,
+  );
+  expect(
+    await screen.findByText(
+      "This meal may already be logged. Check your diary before retrying.",
+    ),
+  ).toBeVisible();
+  fireEvent(
+    screen.getByRole("dialog"),
+    new Event("cancel", { cancelable: true, bubbles: false }),
+  );
+  expect(onClose).toHaveBeenCalledOnce();
+});
+
+it("issue #37 blocks invalid and duplicate submissions and escape during a save", async () => {
+  let resolve!: () => void;
+  const gateway = {
+    loadDay: vi.fn(),
+    logFood: vi.fn().mockImplementation(
+      () =>
+        new Promise<void>((done) => {
+          resolve = done;
+        }),
+    ),
+    updatePortion: vi.fn(),
+    removeEntry: vi.fn(),
+  };
+  const onClose = vi.fn();
+  render(<LogMeal meal={meal} gateway={gateway} onClose={onClose} />);
+  const form = screen
+    .getByRole("button", { name: "Log meal" })
+    .closest("form")!;
+  fireEvent.change(screen.getByLabelText("Servings"), {
+    target: { value: "0" },
+  });
+  fireEvent.submit(form);
+  expect(gateway.logFood).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText("Servings"), {
+    target: { value: "1" },
+  });
+  fireEvent.submit(form);
+  fireEvent.submit(form);
+  expect(gateway.logFood).toHaveBeenCalledOnce();
+  expect(
+    fireEvent(
+      screen.getByRole("dialog"),
+      new Event("cancel", { cancelable: true, bubbles: false }),
+    ),
+  ).toBe(false);
+  expect(onClose).not.toHaveBeenCalled();
+  resolve();
+  expect(await screen.findByText("Meal logged.")).toBeVisible();
+});

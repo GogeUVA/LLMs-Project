@@ -49,3 +49,18 @@ describe("issue #1 dietary entry", () => {
     ).toBeVisible();
   });
 });
+
+it("issue #37 adds custom dietary needs by Enter and ignores blank entries", () => {
+  render(<Harness />);
+  fireEvent.click(screen.getByText("Add another allergy"));
+  const input = screen.getByRole("textbox", { name: "Another allergy" });
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(
+    screen.queryByRole("checkbox", { name: "Mustard" }),
+  ).not.toBeInTheDocument();
+  fireEvent.change(input, { target: { value: "mustard" } });
+  fireEvent.keyDown(input, { key: "m" });
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(screen.getByRole("checkbox", { name: "Mustard" })).toBeChecked();
+  expect(input).toHaveValue("");
+});

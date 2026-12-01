@@ -171,3 +171,85 @@ describe("issue #3 request progress", () => {
     expect(screen.queryByText("Sending…")).not.toBeInTheDocument();
   });
 });
+
+describe("issue #37 chat session boundaries", () => {
+  it("starts a fresh chat and restores composer focus", async () => {
+    fetchRequest.mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        status: "ready",
+        original_text: "lunch",
+        constraints: {},
+        clarifications: [],
+        unsupported_details: [],
+      }),
+    });
+    render(<App />);
+    enterRequest("lunch");
+    await screen.findByText("Here’s what I have for your meal.");
+    fireEvent.click(screen.getByRole("button", { name: "New chat" }));
+    expect(
+      screen.queryByRole("button", { name: "New chat" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("textbox", { name: "Describe your meal" }),
+    ).toHaveFocus();
+  });
+  it("validates blank submissions and supports Enter versus Shift+Enter", async () => {
+    fetchRequest.mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        status: "ready",
+        original_text: "lunch",
+        constraints: {},
+        clarifications: [],
+        unsupported_details: [],
+      }),
+    });
+    render(<App />);
+    const input = screen.getByRole("textbox", { name: "Describe your meal" });
+    fireEvent.submit(input.closest("form")!);
+    expect(screen.getByText("Describe the meal you want.")).toBeVisible();
+    fireEvent.change(input, { target: { value: "lunch" } });
+    fireEvent.keyDown(input, { key: "Enter", shiftKey: true });
+    expect(fetchRequest).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: "Enter" });
+    await screen.findByText("Here’s what I have for your meal.");
+    expect(fetchRequest).toHaveBeenCalledOnce();
+  });
+  it("falls back safely for unrecognized replies and omits failed provider turns from follow-ups", async () => {
+    fetchRequest.mockResolvedValue({
+      ok: true,
+      json: async () => ({ status: "unrecognized" }),
+    });
+    render(<App />);
+    enterRequest("lunch");
+    await screen.findByRole("button", { name: "Retry" });
+    enterRequest("dinner");
+    await screen.findAllByRole("button", { name: "Retry" });
+    expect(JSON.parse(fetchRequest.mock.calls[1][1].body).history).toEqual([]);
+  });
+  it("retains no-match requests as context and limits the conversation to twenty turns", async () => {
+    fetchRequest.mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        status: "recommendation_failed",
+        reason: "no_match",
+      }),
+    });
+    render(<App />);
+    for (let index = 0; index < 20; index++) {
+      enterRequest(`meal ${index}`);
+      await screen.findByText(`meal ${index}`);
+      await screen.findAllByRole("button", { name: "Edit request" });
+    }
+    expect(JSON.parse(fetchRequest.mock.calls[1][1].body).history).toEqual([
+      { text: "meal 0", questions: [] },
+    ]);
+    enterRequest("one more");
+    expect(
+      screen.getByText("Start a new chat to send another message."),
+    ).toBeVisible();
+    expect(fetchRequest).toHaveBeenCalledTimes(20);
+  });
+});

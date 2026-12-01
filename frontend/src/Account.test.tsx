@@ -365,3 +365,152 @@ describe("issue #24 accounts and synced profiles", () => {
     ).not.toBeInTheDocument();
   });
 });
+
+describe("issue #37 account recovery and safe failures", () => {
+  it("restores a usable guest page when session restoration fails", async () => {
+    account.getSession.mockRejectedValue(new Error("private diagnostic"));
+    render(<App account={account} />);
+    expect(
+      await screen.findByText(
+        "Couldn’t restore your account session. Please sign in again.",
+      ),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { name: "Find a meal on Grounds" }),
+    ).toBeVisible();
+  });
+  it("shows a safe sign-out error without clearing the signed-in profile", async () => {
+    account.signOut.mockRejectedValue(new Error("private diagnostic"));
+    await openProfile();
+    await screen.findByLabelText("Name");
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(
+      await screen.findByText("Couldn’t sign out. Please try again."),
+    ).toBeVisible();
+    expect(screen.getByLabelText("Name")).toHaveValue("Jordan");
+  });
+  it("keeps the browser profile when an explicit import fails", async () => {
+    account.loadProfile.mockResolvedValue(null);
+    account.saveProfile.mockRejectedValue(new Error("private diagnostic"));
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({ ...profile, units: "imperial" }),
+    );
+    await openProfile();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Import browser profile" }),
+    );
+    expect(
+      await screen.findByText(
+        "Couldn’t import your profile. Please try again.",
+      ),
+    ).toBeVisible();
+    expect(JSON.parse(localStorage.getItem(storageKey)!)).toMatchObject({
+      name: "Jordan",
+    });
+  });
+  it("allows recovery completion and return to the profile", async () => {
+    openAccount();
+    await screen.findByRole("heading", { name: "Sign in" });
+    act(() => onSession(user, "PASSWORD_RECOVERY"));
+    fireEvent.change(await screen.findByLabelText("New password"), {
+      target: { value: "fixture-password" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Update password" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Continue to profile" }),
+    );
+    expect(await screen.findByLabelText("Name")).toHaveValue("Jordan");
+  });
+  it("supports mode switching and displays safe sign-up failures", async () => {
+    account.signUp.mockRejectedValue(new Error("private"));
+    openAccount();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Create account" }),
+    );
+    enterCredentials();
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+    expect(
+      await screen.findByText(
+        "Couldn’t complete that request. Please try again.",
+      ),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Back to sign in" }));
+    expect(screen.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    expect(screen.getByLabelText("Password")).toHaveValue("");
+  });
+  it("creates an immediately usable account when confirmation is not required", async () => {
+    account.signUp.mockImplementation(async () => {
+      onSession(user);
+      return { needsEmailConfirmation: false };
+    });
+    openAccount();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Create account" }),
+    );
+    enterCredentials();
+    fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+    expect(await screen.findByLabelText("Name")).toHaveValue("Jordan");
+  });
+  it("opens profile editing from the diary goals action", async () => {
+    account.getSession.mockResolvedValue(user);
+    window.history.replaceState(null, "", "#nutrition");
+    render(
+      <App
+        account={account}
+        diary={{
+          loadDay: async () => [],
+          logFood: vi.fn(),
+          updatePortion: vi.fn(),
+          removeEntry: vi.fn(),
+        }}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Set goals" }));
+    expect(await screen.findByLabelText("Name")).toHaveValue("Jordan");
+  });
+});
+
+it("issue #37 opens and closes logging for an authenticated chat recommendation", async () => {
+  const meal = {
+    id: "fixture-meal",
+    name: "Fixture meal",
+    location: "Fixture dining",
+    serving_size: { amount: 1, unit: "bowl" },
+    nutrition: { calories_kcal: 400 },
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        status: "recommended",
+        meal,
+        explanation: "Fixture recommendation",
+      }),
+    }),
+  );
+  account.getSession.mockResolvedValue(user);
+  render(
+    <App
+      account={account}
+      diary={{
+        loadDay: vi.fn(),
+        logFood: vi.fn(),
+        updatePortion: vi.fn(),
+        removeEntry: vi.fn(),
+      }}
+    />,
+  );
+  await screen.findByRole("heading", { name: "Find a meal on Grounds" });
+  fireEvent.change(
+    screen.getByRole("textbox", { name: "Describe your meal" }),
+    { target: { value: "lunch" } },
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Log meal" }));
+  expect(screen.getByRole("dialog", { name: "Log meal" })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  vi.unstubAllGlobals();
+});

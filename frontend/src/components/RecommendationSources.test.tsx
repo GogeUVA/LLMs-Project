@@ -97,3 +97,59 @@ describe("issue #7 recommendation sources", () => {
     ).toHaveLength(1);
   });
 });
+
+it("issue #37 shows source-backed serving and ingredient evidence and ignores invalid links", () => {
+  const item: MenuItemRecord = {
+    ...bowl,
+    serving_size: { amount: 1, unit: "bowl", weight_grams: 250 },
+    ingredients: ["rice"],
+    allergens: ["soy"],
+    provenance: {
+      serving_size: {
+        kind: "documented",
+        source_name: "Serving chart",
+        source_url: "not a URL",
+      },
+      ingredients: {
+        kind: "documented",
+        source_name: "Ingredient list",
+        source_url: "https://example.com/ingredients",
+      },
+      allergens: {
+        kind: "documented",
+        source_name: "Allergen list",
+        source_url: "javascript:alert(1)",
+      },
+      price: { kind: "documented", source_name: "Unrelated price" },
+    },
+  };
+  render(
+    <RecommendationDetails
+      validation={{ valid: true, mealId: item.id }}
+      menuItems={[item]}
+    />,
+  );
+  expect(screen.getByText("1 bowl (250 g)")).toBeInTheDocument();
+  const sources = screen.getByRole("region", { name: "Nutrition sources" });
+  expect(
+    within(sources).getByRole("link", { name: "Ingredient list" }),
+  ).toHaveAttribute("href", "https://example.com/ingredients");
+  expect(
+    within(sources).queryByRole("link", { name: "Allergen list" }),
+  ).not.toBeInTheDocument();
+  expect(within(sources).getByText("Serving chart")).toBeInTheDocument();
+  expect(
+    within(sources).queryByText("Unrelated price"),
+  ).not.toBeInTheDocument();
+});
+
+it("issue #37 displays a documented serving without a weight measurement", () => {
+  const item = { ...bowl, serving_size: { amount: 2, unit: "cups" } };
+  render(
+    <RecommendationDetails
+      validation={{ valid: true, mealId: item.id }}
+      menuItems={[item]}
+    />,
+  );
+  expect(screen.getByText("2 cups")).toBeInTheDocument();
+});
