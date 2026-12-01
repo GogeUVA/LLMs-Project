@@ -13,7 +13,7 @@ test("issue #26 edits and removes a logged portion with accessible controls", as
   await expect(page.getByText("Fixture bowl")).toBeVisible();
   await noOverflow(page);
   await page.screenshot({
-    path: `/private/tmp/hoos-diary-${testInfo.project.name}.png`,
+    path: testInfo.outputPath("hoos-diary.png"),
     fullPage: true,
   });
   const edit = page.getByRole("button", { name: "Edit Fixture bowl" });

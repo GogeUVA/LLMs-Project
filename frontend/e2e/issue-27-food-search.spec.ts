@@ -98,7 +98,7 @@ test("issue #27 searches, logs a fractional serving, edits it and removes it", a
   await dialog.getByRole("button", { name: /Fixture banana/ }).click();
   await expect(dialog.getByLabel("Serving size")).toBeVisible();
   await page.screenshot({
-    path: `/private/tmp/hoos-food-search-${testInfo.project.name}.png`,
+    path: testInfo.outputPath("hoos-food-search.png"),
     fullPage: false,
   });
 });
