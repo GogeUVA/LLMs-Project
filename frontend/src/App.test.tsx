@@ -7,7 +7,55 @@ beforeEach(() => {
   window.history.replaceState(null, "", "#home");
 });
 
+describe("issue #36 chat navigation", () => {
+  it.each(["", "#home"])("marks Chat as current at %s", (hash) => {
+    window.history.replaceState(null, "", hash || window.location.pathname);
+    render(<App />);
+    const chat = screen.getByRole("link", { name: "Chat" });
+    expect(chat).toHaveAttribute("href", "#home");
+    expect(chat).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Nutrition" })).not.toHaveAttribute(
+      "aria-current",
+    );
+    expect(screen.getByRole("link", { name: "Profile" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+
+  it.each(["#nutrition", "#profile", "#account"])(
+    "returns from %s to meal chat using the top navigation",
+    async (hash) => {
+      window.history.replaceState(null, "", hash);
+      render(<App />);
+      const chat = screen.getByRole("link", { name: "Chat" });
+      expect(chat).not.toHaveAttribute("aria-current");
+      fireEvent.click(chat);
+      expect(
+        await screen.findByRole("heading", {
+          name: "Find a meal on Grounds",
+          level: 1,
+        }),
+      ).toBeVisible();
+      expect(chat).toHaveAttribute("aria-current", "page");
+      expect(
+        screen.getByRole("textbox", { name: "Describe your meal" }),
+      ).toBeVisible();
+    },
+  );
+});
+
 describe("Hoos Eating profile", () => {
+  it("issue #26 opens a separate Nutrition page with a private guest diary", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("link", { name: "Nutrition" }));
+    expect(
+      await screen.findByRole("heading", { name: "Nutrition", level: 1 }),
+    ).toBeVisible();
+    expect(screen.getByLabelText("Diary date")).toBeVisible();
+    expect(
+      screen.queryByRole("textbox", { name: "Describe your meal" }),
+    ).not.toBeInTheDocument();
+  });
   it("opens Profile from the home page and returns via the wordmark", async () => {
     render(<App />);
     expect(

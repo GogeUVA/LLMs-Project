@@ -1,8 +1,19 @@
+import NutritionDiary from "./NutritionDiary";
+import LogMeal from "./LogMeal";
+import { createDiaryGateway, type DiaryGateway } from "./diaryGateway";
+import type { MenuItemRecord } from "./components/RecommendationDetails";
+const defaultDiary = supabaseClient
+  ? createDiaryGateway(supabaseClient)
+  : undefined;
 import { useState, useSyncExternalStore } from "react";
 import MealRequest from "./MealRequest";
 import Profile from "./Profile";
 import Account from "./Account";
-import { defaultAccount, type AccountGateway } from "./accountGateway";
+import {
+  defaultAccount,
+  supabaseClient,
+  type AccountGateway,
+} from "./accountGateway";
 import { emptyProfile, loadProfile } from "./profileStorage";
 import { useAccount } from "./useAccount";
 
@@ -17,13 +28,19 @@ function currentPage() {
 
 export default function App({
   account = defaultAccount,
-}: { account?: AccountGateway } = {}) {
+  diary = defaultDiary,
+}: { account?: AccountGateway; diary?: DiaryGateway } = {}) {
   const page = useSyncExternalStore(subscribeToNavigation, currentPage);
   const session = useAccount(account);
   const [signOutPending, setSignOutPending] = useState(false);
   const [signOutError, setSignOutError] = useState("");
   const [importError, setImportError] = useState("");
   const [importPending, setImportPending] = useState(false);
+  const [mealToLog, setMealToLog] = useState<{
+    userId: string;
+    meal: MenuItemRecord;
+  } | null>(null);
+  const showingNutrition = page === "#nutrition";
   const showingProfile = page === "#profile";
   const showingAccount = session.recovery || page === "#account";
   const guestProfile = loadProfile();
@@ -81,6 +98,17 @@ export default function App({
         </button>
       </section>
     );
+  } else if (showingNutrition) {
+    content = (
+      <NutritionDiary
+        userId={session.user?.id ?? null}
+        gateway={diary}
+        goals={session.record?.profile.nutritionGoals ?? null}
+        onEditGoals={() => {
+          window.location.hash = "#profile";
+        }}
+      />
+    );
   } else if (showingProfile) {
     content = (
       <>
@@ -116,6 +144,11 @@ export default function App({
     content = (
       <MealRequest
         key={session.user?.id ?? "guest"}
+        onLogMeal={
+          session.user && diary
+            ? (meal) => setMealToLog({ userId: session.user!.id, meal })
+            : undefined
+        }
         dietary={
           session.user
             ? (session.record?.profile.dietary ?? emptyProfile.dietary)
@@ -128,7 +161,9 @@ export default function App({
   return (
     <div
       className={
-        showingProfile || showingAccount ? "profile-page" : "home-page"
+        showingProfile || showingAccount || showingNutrition
+          ? "profile-page"
+          : "home-page"
       }
     >
       <header className="site-header">
@@ -137,6 +172,24 @@ export default function App({
             Hoos Eating
           </a>
           <nav aria-label="Main navigation">
+            <a
+              className="profile-link"
+              href="#home"
+              aria-current={
+                !showingNutrition && !showingProfile && !showingAccount
+                  ? "page"
+                  : undefined
+              }
+            >
+              Chat
+            </a>
+            <a
+              className="profile-link"
+              href="#nutrition"
+              aria-current={showingNutrition ? "page" : undefined}
+            >
+              Nutrition
+            </a>
             <a
               className="profile-link"
               href="#profile"
@@ -171,6 +224,19 @@ export default function App({
         {signOutError && <p role="status">{signOutError}</p>}
         {!session.user && session.error && <p role="status">{session.error}</p>}
         {content}
+        {mealToLog &&
+          session.user?.id === mealToLog.userId &&
+          diary &&
+          !showingNutrition &&
+          !showingProfile &&
+          !showingAccount && (
+            <LogMeal
+              key={mealToLog.userId}
+              meal={mealToLog.meal}
+              gateway={diary}
+              onClose={() => setMealToLog(null)}
+            />
+          )}
       </main>
     </div>
   );

@@ -114,4 +114,165 @@ describe("issue #24 account data boundary", () => {
     await expect(saving).rejects.toMatchObject({ code: "SESSION_REQUIRED" });
     expect(client.from).not.toHaveBeenCalled();
   });
+
+  it("issue #25 preserves saved nutrient goals when a remote profile is loaded", async () => {
+    const gateway = await account();
+    const nutritionGoals = {
+      mode: "custom",
+      survey: null,
+      macro_percentages: { protein: 20, carbs: 50, fat: 30 },
+      targets: {
+        calories_kcal: 2000,
+        protein_g: 100,
+        carbs_g: 250,
+        fat_g: 66.7,
+        calcium_mg: 1000,
+        iron_mg: 8,
+        potassium_mg: 3400,
+        vitamin_d_mcg: 15,
+      },
+      method: "Custom targets",
+      calorie_floor_applied: false,
+    };
+    query.maybeSingle.mockResolvedValue({
+      data: { profile: { ...profile, nutritionGoals }, version: 4 },
+      error: null,
+    });
+    expect(await gateway.loadProfile()).toEqual({
+      profile: { ...profile, nutritionGoals },
+      version: 4,
+    });
+  });
+
+  it("issue #25 rejects malformed nutrient goals from remote storage", async () => {
+    const gateway = await account();
+    query.maybeSingle.mockResolvedValue({
+      data: {
+        profile: {
+          ...profile,
+          nutritionGoals: { targets: { calories_kcal: -1 } },
+        },
+        version: 4,
+      },
+      error: null,
+    });
+    await expect(gateway.loadProfile()).rejects.toMatchObject({
+      code: "ACCOUNT_ERROR",
+    });
+  });
+});
+
+describe("issue #37 account provider failures", () => {
+  it("handles missing sessions, safe failures and subscription cleanup", async () => {
+    const gateway = await account();
+    client.auth.getSession.mockResolvedValueOnce({
+      data: { session: null },
+      error: null,
+    });
+    expect(await gateway.getSession()).toBeNull();
+    client.auth.getSession.mockResolvedValueOnce({
+      data: {},
+      error: { message: "private" },
+    });
+    await expect(gateway.getSession()).rejects.toMatchObject({
+      code: "ACCOUNT_ERROR",
+    });
+    const listener = vi.fn();
+    const unsubscribe = gateway.subscribe(listener);
+    notify("PASSWORD_RECOVERY", { user });
+    expect(listener).toHaveBeenCalledWith(user, "PASSWORD_RECOVERY");
+    notify("SIGNED_OUT", null);
+    expect(listener).toHaveBeenLastCalledWith(null, undefined);
+    unsubscribe();
+    expect(
+      client.auth.onAuthStateChange.mock.results.at(-1)?.value.data.subscription
+        .unsubscribe,
+    ).toHaveBeenCalledOnce();
+  });
+  it("forwards authentication operations and hides provider diagnostics", async () => {
+    const auth = Object.assign(client.auth, {
+      signInWithPassword: vi.fn(),
+      signUp: vi.fn(),
+      signOut: vi.fn(),
+      resetPasswordForEmail: vi.fn(),
+      updateUser: vi.fn(),
+    });
+    const gateway = await account();
+    const operations = [
+      () => gateway.signIn("test@example.invalid", "fixture-password"),
+      () => gateway.signUp("test@example.invalid", "fixture-password"),
+      () => gateway.signOut(),
+      () => gateway.requestPasswordReset("test@example.invalid"),
+      () => gateway.updatePassword("new-fixture-password"),
+    ];
+    const mocks = [
+      auth.signInWithPassword,
+      auth.signUp,
+      auth.signOut,
+      auth.resetPasswordForEmail,
+      auth.updateUser,
+    ];
+    for (let index = 0; index < operations.length; index++) {
+      mocks[index].mockResolvedValue({ data: { session: {} }, error: null });
+      const result = await operations[index]();
+      if (index === 1)
+        expect(result).toEqual({ needsEmailConfirmation: false });
+      mocks[index].mockResolvedValueOnce({
+        data: {},
+        error: { message: "private diagnostic" },
+      });
+      await expect(operations[index]()).rejects.toMatchObject({
+        message: "Account request failed",
+        code: "ACCOUNT_ERROR",
+      });
+    }
+    auth.signUp.mockResolvedValueOnce({ data: { session: null }, error: null });
+    expect(
+      await gateway.signUp("test@example.invalid", "fixture-password"),
+    ).toEqual({ needsEmailConfirmation: true });
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: "local" });
+    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith(
+      "test@example.invalid",
+      { redirectTo: window.location.origin + "/#account" },
+    );
+  });
+  it("rejects failed remote reads and non-conflict write errors", async () => {
+    const gateway = await account();
+    query.maybeSingle.mockResolvedValue({
+      data: null,
+      error: { message: "private" },
+    });
+    await expect(gateway.loadProfile()).rejects.toMatchObject({
+      code: "ACCOUNT_ERROR",
+    });
+    await expect(
+      gateway.saveProfile(profile, { expectedVersion: 3 }),
+    ).rejects.toMatchObject({ code: "ACCOUNT_ERROR" });
+    query.maybeSingle.mockResolvedValue({ data: null, error: null });
+    expect(await gateway.loadProfile()).toBeNull();
+    query.maybeSingle.mockResolvedValue({
+      data: { version: 1.5 },
+      error: null,
+    });
+    await expect(
+      gateway.saveProfile(profile, { expectedVersion: 3 }),
+    ).rejects.toMatchObject({ code: "ACCOUNT_ERROR" });
+  });
+});
+
+it("issue #37 rejects non-string dietary values in a remote profile", async () => {
+  const gateway = await account();
+  query.maybeSingle.mockResolvedValue({
+    data: {
+      profile: {
+        ...profile,
+        dietary: { ...profile.dietary, allergies: [123] },
+      },
+      version: 1,
+    },
+    error: null,
+  });
+  await expect(gateway.loadProfile()).rejects.toMatchObject({
+    code: "ACCOUNT_ERROR",
+  });
 });

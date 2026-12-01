@@ -64,9 +64,3 @@ They verified profile ownership, version conflicts, schema validation, and
 anonymous-access restrictions on both the local database and the configured
 Supabase project. Email confirmation and password-recovery delivery require a
 separate browser check with an authorized email address.
-
-Issue #24 adds 21 AI-generated frontend tests. No substantive human refinement
-or independent human authorship has been recorded for these tests.
-
-The Supabase MCP login configures development access. The running website
-also needs its own project URL, publishable key, and applied migration.

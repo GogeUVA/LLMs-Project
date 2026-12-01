@@ -1,4 +1,5 @@
 import type { DietaryDraft } from "./DietaryFields";
+import { parseNutritionGoals, type NutritionGoals } from "./nutritionGoals";
 
 export const storageKey = "hoos-eating.profile.v1";
 
@@ -15,7 +16,9 @@ export const emptyProfile = {
   } as DietaryDraft,
 };
 
-export type ProfileDraft = typeof emptyProfile;
+export type ProfileDraft = typeof emptyProfile & {
+  nutritionGoals?: NutritionGoals;
+};
 const detailKeys = ["name", "age", "height", "weight"] as const;
 const dietaryKeys = [
   "allergies",
@@ -58,6 +61,8 @@ export function loadProfile(): ProfileDraft {
           dislikes: value.dietary!.dislikes,
         },
       };
+      const goals = parseNutritionGoals(value.nutritionGoals);
+      if (goals) profile.nutritionGoals = goals;
       if (value.units === "imperial") return profile;
 
       return {
