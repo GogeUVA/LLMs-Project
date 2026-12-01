@@ -174,6 +174,17 @@ export default function App({
           <nav aria-label="Main navigation">
             <a
               className="profile-link"
+              href="#home"
+              aria-current={
+                !showingNutrition && !showingProfile && !showingAccount
+                  ? "page"
+                  : undefined
+              }
+            >
+              Chat
+            </a>
+            <a
+              className="profile-link"
               href="#nutrition"
               aria-current={showingNutrition ? "page" : undefined}
             >
