@@ -1,6 +1,7 @@
 """Interpret meal requests and route ready requests to recommendations."""
 
 import json
+import re
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import aclosing
 from functools import partial
@@ -118,6 +119,22 @@ def get_interpreter() -> Interpreter:
 async def review_request(
     request: MealRequest, interpreter: Interpreter
 ) -> ReviewedRequest:
+    # A greeting alone is not permission to choose a meal, regardless of model output.
+    if re.fullmatch(
+        r"\s*(?:(?:hi|hello|hey)(?:\s+there)?|good\s+(?:morning|afternoon|evening)|👋)"
+        r"[\s,.!?👋]*",
+        request.text,
+        flags=re.IGNORECASE,
+    ):
+        return ReviewedRequest(
+            status="needs_clarification",
+            original_text=request.history[0].text if request.history else request.text,
+            constraints=Constraints(dietary=request.dietary),
+            clarifications=[
+                Clarification(field="goal", question="What meal are you looking for?")
+            ],
+            unsupported_details=[],
+        )
     try:
         if request.history:
             raw = await interpreter(
