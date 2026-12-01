@@ -145,3 +145,53 @@ describe("issue #26 synced diary boundary", () => {
     expect(client.from).not.toHaveBeenCalled();
   });
 });
+
+describe("issue #37 diary identity and write boundaries", () => {
+  it("rejects records from a different date", async () => {
+    query.order.mockResolvedValue({
+      data: [{ ...entry, day: "2026-11-10" }],
+      error: null,
+    });
+    await expect(gateway().loadDay(entry.day)).rejects.toMatchObject({
+      code: "DIARY_ERROR",
+    });
+  });
+  it("rejects account changes during pending reads", async () => {
+    client.auth.getUser
+      .mockResolvedValueOnce({ data: { user }, error: null })
+      .mockResolvedValueOnce({
+        data: { user: { id: "other-student" } },
+        error: null,
+      });
+    await expect(gateway().loadDay(entry.day)).rejects.toMatchObject({
+      code: "SESSION_REQUIRED",
+    });
+  });
+  it("validates IDs and versions before changing entries", async () => {
+    await expect(gateway().removeEntry("invalid", 1)).rejects.toMatchObject({
+      code: "DIARY_INVALID",
+    });
+    await expect(gateway().removeEntry(entry.id, 0)).rejects.toMatchObject({
+      code: "DIARY_INVALID",
+    });
+    await expect(
+      gateway().logFood({ ...entry, servings: -1 }),
+    ).rejects.toMatchObject({ code: "DIARY_INVALID" });
+    expect(client.from).not.toHaveBeenCalled();
+  });
+  it("reports duplicate logs and safe update/delete errors", async () => {
+    query.maybeSingle.mockResolvedValue({
+      data: null,
+      error: { code: "23505", message: "private" },
+    });
+    await expect(gateway().logFood(entry)).rejects.toMatchObject({
+      code: "DIARY_DUPLICATE",
+    });
+    await expect(gateway().updatePortion(entry.id, 1, 1)).rejects.toMatchObject(
+      { code: "DIARY_ERROR" },
+    );
+    await expect(gateway().removeEntry(entry.id, 1)).rejects.toMatchObject({
+      code: "DIARY_ERROR",
+    });
+  });
+});

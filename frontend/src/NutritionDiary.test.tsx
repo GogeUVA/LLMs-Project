@@ -347,3 +347,124 @@ describe("issue #26 daily nutrition diary", () => {
     expect(gateway.loadDay).not.toHaveBeenCalled();
   });
 });
+
+describe("issue #37 diary recovery controls", () => {
+  it("rejects malformed loaded entries and malformed save responses", async () => {
+    gateway.loadDay.mockResolvedValueOnce([{ ...entry, day: "2026-11-10" }]);
+    openDiary();
+    fireEvent.click(await screen.findByRole("button", { name: "Retry diary" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Edit Fixture bowl" }),
+    );
+    gateway.updatePortion.mockResolvedValue({});
+    fireEvent.click(screen.getByRole("button", { name: "Save portion" }));
+    expect(
+      await screen.findByText("Couldn’t save this portion. Please try again."),
+    ).toBeVisible();
+  });
+  it("reloads after a deletion conflict without changing nutrition totals", async () => {
+    gateway.removeEntry.mockRejectedValue(
+      Object.assign(new Error("conflict"), { code: "DIARY_CONFLICT" }),
+    );
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Remove Fixture bowl" }),
+    );
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Reload diary" }),
+    );
+    await waitFor(() => expect(gateway.loadDay).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText("Fixture bowl")).toBeVisible();
+  });
+  it("cancels a portion edit by button and Escape and blocks Escape while saving", async () => {
+    const pending = deferred<typeof entry>();
+    gateway.updatePortion.mockReturnValue(pending.promise);
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Edit Fixture bowl" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Edit Fixture bowl" }));
+    fireEvent(
+      screen.getByRole("dialog"),
+      new Event("cancel", { cancelable: true, bubbles: false }),
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Edit Fixture bowl" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save portion" }));
+    expect(
+      fireEvent(
+        screen.getByRole("dialog"),
+        new Event("cancel", { cancelable: true, bubbles: false }),
+      ),
+    ).toBe(false);
+    await act(async () => pending.resolve({ ...entry, version: 2 }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+  it("handles an unavailable gateway without showing a fabricated empty diary", async () => {
+    render(
+      <NutritionDiary
+        userId="student"
+        goals={null}
+        onEditGoals={onEditGoals}
+      />,
+    );
+    expect(await screen.findByText("Couldn’t load your diary.")).toBeVisible();
+  });
+  it("closes food search and logs food to a different diary date", async () => {
+    const foods = {
+      foods: [
+        {
+          fdc_id: 101,
+          name: "Fixture banana",
+          brand: null,
+          data_type: "SR Legacy",
+        },
+      ],
+      page: 1,
+      has_more: false,
+    };
+    const details = {
+      fdc_id: 101,
+      name: "Fixture banana",
+      brand: null,
+      portions: [
+        { id: "p1", label: "1 banana", nutrients: entry.food.nutrients },
+      ],
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce({ ok: true, json: async () => foods })
+        .mockResolvedValueOnce({ ok: true, json: async () => details }),
+    );
+    gateway.logFood.mockImplementation(async (input) => ({
+      ...input,
+      version: 1,
+    }));
+    openDiary();
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Add food to Lunch" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Close food search" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add food to Lunch" }));
+    fireEvent.change(screen.getByLabelText("Search foods"), {
+      target: { value: "banana" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Search$/ }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Fixture banana/ }),
+    );
+    await screen.findByLabelText("Serving size");
+    fireEvent.change(screen.getByLabelText("Log date"), {
+      target: { value: "2026-11-12" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Log food" }));
+    await waitFor(() =>
+      expect(screen.getByLabelText("Diary date")).toHaveValue("2026-11-12"),
+    );
+  });
+});

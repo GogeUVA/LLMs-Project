@@ -247,3 +247,45 @@ describe("issue #8 alternative recommendation", () => {
     expect(screen.queryByRole("article")).not.toBeInTheDocument();
   });
 });
+
+it("issue #37 includes a successful recommendation in follow-up context", async () => {
+  submit({
+    status: "recommended",
+    meal,
+    explanation: "Fixture recommendation",
+  });
+  await screen.findByRole("article", {
+    name: "Recommendation details for Fixture Chicken",
+  });
+  fireEvent.change(
+    screen.getByRole("textbox", { name: "Describe your meal" }),
+    { target: { value: "Something else" } },
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+  await screen.findAllByText("Fixture recommendation");
+  expect(JSON.parse(fetchRequest.mock.calls[1][1].body).history).toEqual([
+    { text: request, questions: [] },
+  ]);
+});
+
+it("issue #37 restores a previous meal choice for the active browser session", async () => {
+  localStorage.setItem(
+    "hoos-eating-meal-selections",
+    JSON.stringify([
+      {
+        mealId: meal.id,
+        sessionId: "fixture-session",
+        selectedAt: "2026-11-11T12:00:00Z",
+        outcome: "selected",
+      },
+    ]),
+  );
+  submit({
+    status: "recommended",
+    meal,
+    explanation: "Fixture recommendation",
+  });
+  expect(
+    await screen.findByRole("button", { name: "Select Fixture Chicken" }),
+  ).toBeDisabled();
+});

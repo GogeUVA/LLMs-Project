@@ -82,6 +82,23 @@ cd backend
 ../.venv/bin/python -m unittest discover -s tests -v
 ```
 
+## Coverage
+
+```sh
+cd frontend
+npm run test:coverage
+```
+
+From the repository root:
+
+```sh
+cd backend
+../.venv/bin/python -m coverage run -m unittest discover -s tests -v
+../.venv/bin/python -m coverage report
+```
+
+CI requires 100% application line coverage. See [coverage details](docs/test-coverage.md).
+
 ## Production build
 
 ```sh

@@ -393,3 +393,82 @@ describe("issue #25 nutrition-goal survey", () => {
     }
   });
 });
+
+describe("issue #37 nutrition calculation failure boundaries", () => {
+  it.each([
+    { ok: false, status: 503, json: async () => ({}) },
+    { ok: true, json: async () => ({}) },
+    {
+      ok: true,
+      json: async () => ({ ...plan, survey: { ...survey, age: 22 } }),
+    },
+  ])(
+    "rejects unavailable, malformed or mismatched estimates and retries",
+    async (response) => {
+      fetchGoals
+        .mockResolvedValueOnce(response)
+        .mockResolvedValue({ ok: true, json: async () => plan });
+      openSurvey();
+      completeSurvey();
+      expect(
+        await screen.findByText(
+          "Couldn’t calculate your targets. Please try again.",
+        ),
+      ).toBeVisible();
+      fireEvent.click(
+        screen.getByRole("button", { name: "Retry calculation" }),
+      );
+      expect(await screen.findByText("2,174 kcal")).toBeVisible();
+    },
+  );
+  it("retries custom targets and switches back to an estimate", async () => {
+    const custom = {
+      ...plan,
+      mode: "custom",
+      survey: null,
+      method: "Custom targets",
+    } as const;
+    fetchGoals
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValue({ ok: true, json: async () => custom });
+    render(<Profile initialProfile={{ ...profile, nutritionGoals: custom }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Edit" }));
+    fireEvent.click(screen.getByRole("button", { name: "Apply targets" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Retry calculation" }),
+    );
+    await waitFor(() => expect(fetchGoals).toHaveBeenCalledTimes(2));
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Apply targets" }),
+      ).toBeEnabled(),
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "Get an estimate" }));
+    expect(screen.getByLabelText("Sex")).toBeVisible();
+  });
+  it("prevents saving a profile with a blank name or outdated survey measurements", () => {
+    const save = vi.fn();
+    const view = render(
+      <Profile initialProfile={{ ...profile, name: "  " }} onSave={save} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+    expect(
+      screen.getByText("Enter your name to save your profile."),
+    ).toBeVisible();
+    expect(save).not.toHaveBeenCalled();
+    view.unmount();
+    render(
+      <Profile
+        initialProfile={{ ...profile, height: "", nutritionGoals: plan }}
+        onSave={save}
+      />,
+    );
+    fireEvent.submit(
+      screen.getByRole("button", { name: "Save profile" }).closest("form")!,
+    );
+    expect(
+      screen.getByText("Wait for your targets to update before saving."),
+    ).toBeVisible();
+    expect(save).not.toHaveBeenCalled();
+  });
+});

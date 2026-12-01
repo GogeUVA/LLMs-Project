@@ -387,3 +387,96 @@ describe("issue #27 food search and logging", () => {
     expect(gateway.logFood).not.toHaveBeenCalled();
   });
 });
+
+describe("issue #37 food search recovery", () => {
+  it("rejects unsuccessful search responses and incorrect pages", async () => {
+    fetchFood
+      .mockReset()
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce(response({ ...searchResult, page: 2 }));
+    openSearch();
+    search();
+    expect(
+      await screen.findByText("Couldn’t search foods. Please try again."),
+    ).toBeVisible();
+    search();
+    await waitFor(() => expect(fetchFood).toHaveBeenCalledTimes(2));
+    expect(
+      await screen.findByText("Couldn’t search foods. Please try again."),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: /Fixture banana/ }),
+    ).not.toBeInTheDocument();
+  });
+  it("retries food details without repeating the search", async () => {
+    fetchFood
+      .mockReset()
+      .mockResolvedValueOnce(response(searchResult))
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce(response(detail));
+    openSearch();
+    search();
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Fixture banana/ }),
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "Retry food" }));
+    expect(await screen.findByLabelText("Serving size")).toBeVisible();
+    expect(fetchFood.mock.calls.map((call) => call[0])).toEqual([
+      expect.stringContaining("/search?"),
+      "/api/foods/101",
+      "/api/foods/101",
+    ]);
+  });
+  it("rejects a malformed saved result and retains the selected food", async () => {
+    gateway.logFood.mockResolvedValue({});
+    openSearch();
+    await chooseFood();
+    fireEvent.click(screen.getByRole("button", { name: "Log food" }));
+    expect(
+      await screen.findByText(
+        "Couldn’t log this food. Your choices are still here.",
+      ),
+    ).toBeVisible();
+    expect(onLogged).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Serving size")).toHaveValue("p10");
+  });
+  it("cancels by Escape and blocks cancellation during a save", async () => {
+    const pending = deferred<unknown>();
+    gateway.logFood.mockReturnValue(pending.promise);
+    openSearch();
+    fireEvent(
+      screen.getByRole("dialog"),
+      new Event("cancel", { cancelable: true, bubbles: false }),
+    );
+    expect(onClose).toHaveBeenCalledOnce();
+    await chooseFood();
+    const form = screen
+      .getByRole("button", { name: "Log food" })
+      .closest("form")!;
+    fireEvent.submit(form);
+    fireEvent.submit(form);
+    expect(gateway.logFood).toHaveBeenCalledOnce();
+    expect(
+      fireEvent(
+        screen.getByRole("dialog"),
+        new Event("cancel", { cancelable: true, bubbles: false }),
+      ),
+    ).toBe(false);
+    await act(async () =>
+      pending.resolve({ ...gateway.logFood.mock.calls[0][0], version: 1 }),
+    );
+    expect(onLogged).toHaveBeenCalledOnce();
+  });
+  it("changes the meal group and allows starting another food search", async () => {
+    openSearch();
+    await chooseFood();
+    fireEvent.change(screen.getByLabelText("Meal"), {
+      target: { value: "dinner" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Log food" }));
+    await waitFor(() => expect(onLogged).toHaveBeenCalledOnce());
+    expect(gateway.logFood.mock.calls[0][0].meal).toBe("dinner");
+    fireEvent.click(screen.getByRole("button", { name: "Back to results" }));
+    expect(screen.queryByLabelText("Serving size")).not.toBeInTheDocument();
+  });
+});
