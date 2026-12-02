@@ -1,3 +1,5 @@
+@import "./entry.css";
+
 :root {
   --navy: #232d4b;
   --orange: #e57200;
@@ -487,40 +489,6 @@ button:disabled {
 .account-signout:disabled {
   opacity: 0.6;
   cursor: wait;
-}
-.account-page {
-  max-width: 30rem;
-}
-.account-form {
-  display: grid;
-  gap: 1rem;
-}
-.account-form label {
-  display: grid;
-  gap: 0.35rem;
-}
-.account-form input {
-  min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--control);
-  border-radius: var(--radius);
-  font: inherit;
-  width: 100%;
-}
-.account-form > button {
-  justify-self: start;
-}
-.account-form p {
-  margin: 0;
-}
-.account-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.account-options button {
-  color: var(--navy);
-  background: var(--white);
 }
 .profile-import {
   margin-block: 1rem;

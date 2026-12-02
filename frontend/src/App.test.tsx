@@ -11,6 +11,7 @@ const account = {
   signIn: vi.fn(),
   signUp: vi.fn(),
   signOut: vi.fn(),
+  resendConfirmation: vi.fn(),
   requestPasswordReset: vi.fn(),
   updatePassword: vi.fn(),
   loadProfile: async () => ({ profile: emptyProfile, version: 1 }),

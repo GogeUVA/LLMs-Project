@@ -1,4 +1,10 @@
-import { useCallback, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import DietaryFields, { type DietaryDraft } from "./DietaryFields";
 import NutritionGoalEditor from "./NutritionGoalEditor";
 import { goalError, type NutritionGoals } from "./nutritionGoals";
@@ -37,12 +43,17 @@ export default function Profile({
   initialProfile,
   onSave,
   onReload,
+  onDraftChange,
 }: {
+  onDraftChange?: (profile: ProfileDraft) => void;
   initialProfile?: ProfileDraft;
   onSave?: (profile: ProfileDraft) => Promise<void>;
   onReload?: () => void;
 }) {
   const [profile, setProfile] = useState(() => initialProfile ?? loadProfile());
+  useEffect(() => {
+    onDraftChange?.(profile);
+  }, [profile, onDraftChange]);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const [conflict, setConflict] = useState(false);

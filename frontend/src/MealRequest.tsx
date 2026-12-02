@@ -1,5 +1,12 @@
 import { useApiRequest } from "./apiRequest";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useImperativeHandle,
+  type Ref,
+  type FormEvent,
+} from "react";
 import { ChatResponseError, readChatReply } from "./chatResponse";
 import { loadProfile } from "./profileStorage";
 import type { DietaryDraft } from "./DietaryFields";
@@ -195,7 +202,9 @@ const maxRequestLength = 2000;
 export default function MealRequest({
   dietary,
   onLogMeal,
+  composerRef,
 }: {
+  composerRef?: Ref<{ fill(text: string): void }>;
   dietary?: DietaryDraft;
   onLogMeal?: (meal: MenuItemRecord) => void;
 } = {}) {
@@ -213,6 +222,16 @@ export default function MealRequest({
   const [pending, setPending] = useState(false);
   const activeRequest = useRef<AbortController | null>(null);
   const description = useRef<HTMLTextAreaElement>(null);
+  useImperativeHandle(
+    composerRef,
+    () => ({
+      fill(value: string) {
+        setText(value);
+        description.current?.focus();
+      },
+    }),
+    [],
+  );
   const latestMessage = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState<
     "sending" | "thinking" | "correcting"

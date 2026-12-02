@@ -33,6 +33,7 @@ const account = {
   signIn: vi.fn(),
   signUp: vi.fn(),
   signOut: vi.fn(),
+  resendConfirmation: vi.fn(),
   requestPasswordReset: vi.fn(),
   updatePassword: vi.fn(),
   loadProfile: vi.fn(),
@@ -167,7 +168,7 @@ describe("issue #24 accounts and synced profiles", () => {
     enterCredentials();
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
     expect(
-      await screen.findByText("Check your email to confirm your account."),
+      await screen.findByRole("heading", { name: "Check your email" }),
     ).toBeVisible();
     expect(account.signUp).toHaveBeenCalledWith(
       user.email,
@@ -517,4 +518,20 @@ it("issue #37 opens and closes logging for an authenticated chat recommendation"
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   vi.unstubAllGlobals();
+});
+
+it("issue #42 can reveal a password without changing it and conceals it when switching forms", async () => {
+  openAccount();
+  const password = await screen.findByLabelText("Password");
+  fireEvent.change(password, { target: { value: "private-test-password" } });
+  expect(password).toHaveAttribute("type", "password");
+  fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+  expect(password).toHaveAttribute("type", "text");
+  expect(password).toHaveValue("private-test-password");
+  fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
+  expect(password).toHaveAttribute("type", "password");
+  fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+  fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+  expect(screen.getByLabelText("Password")).toHaveAttribute("type", "password");
+  expect(screen.getByLabelText("Password")).toHaveValue("");
 });

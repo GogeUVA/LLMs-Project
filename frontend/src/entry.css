@@ -1,0 +1,538 @@
+/* Account and tutorial styling is independent of the landing page and workspace. */
+.account-page {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 60rem);
+  margin: clamp(1.5rem, 5vh, 4rem) auto;
+  border: 1px solid #e3e5eb;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 16px 60px rgb(35 45 75 / 6%);
+}
+.account-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.75rem 2.5rem 2rem;
+  background: var(--navy);
+  color: white;
+}
+.entry-eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.account-visual > .entry-eyebrow {
+  margin: 0 0 2rem;
+  color: #d9dfed;
+}
+.account-visual h2 {
+  margin: 0;
+  font:
+    400 clamp(2rem, 3.5vw, 2.7rem)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.account-visual h2 em {
+  color: #ffa650;
+  font-weight: 400;
+}
+.dining-artwork {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+.account-visual-caption {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #d9dfed;
+}
+.account-content {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  min-width: 0;
+}
+.account-heading > .entry-eyebrow {
+  color: #596278;
+}
+.account-heading h1 {
+  margin: 1.4rem 0 0.75rem;
+  font:
+    400 clamp(2rem, 4vw, 2.65rem)/1.08 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.account-heading > p {
+  margin: 0 0 2rem;
+  color: #596278;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.account-form {
+  display: grid;
+  gap: 1.15rem;
+}
+.account-form label,
+.account-password-field {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.account-form input,
+.account-form input[type="text"] {
+  min-height: 50px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #c7cbd5;
+  border-radius: 8px;
+  font:
+    400 1rem "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--navy);
+  background: #fcfcfd;
+  width: 100%;
+}
+.account-form input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+.account-password-input {
+  position: relative;
+}
+.account-password-input input {
+  padding-right: 3rem !important;
+}
+.account-password-input .password-toggle {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #596278;
+}
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+.password-hint {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #596278;
+}
+.account-form > button,
+.confirmation-panel > button {
+  justify-self: stretch;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 50px;
+  margin-top: 0.25rem;
+  border-radius: 8px;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  color: white;
+  font:
+    500 0.9rem "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+.account-form > button:hover,
+.confirmation-panel > button:hover {
+  background: #354266;
+}
+.account-form > p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.account-form > p:empty,
+.confirmation-panel > p:empty {
+  display: none;
+}
+.account-options {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding-top: 0.5rem;
+}
+.account-options button {
+  padding: 0.25rem 0;
+  min-height: 44px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--navy);
+  background: transparent;
+  border: 0;
+}
+.account-options button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.entry-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: entry-spin 0.7s linear infinite;
+}
+@keyframes entry-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.confirmation-panel > p {
+  font-size: 0.9rem;
+  color: #596278;
+  line-height: 1.6;
+}
+.confirmation-panel .confirmation-address {
+  color: var(--navy);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  padding: 0.8rem 1rem;
+  margin: 1.25rem 0;
+  background: #f4f5f8;
+  border-radius: 8px;
+}
+.confirmation-panel .account-options {
+  margin-top: 0.5rem;
+}
+.profile-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.profile-account > p {
+  flex-basis: 100%;
+}
+.tour-welcome,
+.onboarding-coach,
+.tour-feedback {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+.tour-welcome {
+  position: fixed;
+  width: min(50rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  color: var(--navy);
+  background: white;
+  box-shadow: 0 28px 100px rgb(10 15 30 / 22%);
+}
+.tour-welcome[open] {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+}
+.tour-welcome::backdrop {
+  background: rgb(17 23 40 / 55%);
+  backdrop-filter: blur(6px);
+}
+.tour-welcome-visual {
+  background: var(--navy);
+  color: white;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.tour-welcome-visual .entry-eyebrow {
+  color: #d9dfed;
+}
+.tour-welcome-visual p {
+  font:
+    400 2.4rem/1.05 Georgia,
+    serif;
+  margin: 0;
+  letter-spacing: -0.045em;
+}
+.tour-welcome-visual em {
+  color: #ffa650;
+}
+.tour-welcome-content {
+  padding: 3.25rem 2.5rem 2.5rem;
+  min-width: 0;
+  align-self: center;
+}
+.tour-welcome h2 {
+  font:
+    400 2.4rem/1.05 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.75rem 0 1rem;
+}
+.tour-welcome-content > p:not(.tour-progress) {
+  color: #596278;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin: 0 0 1.75rem;
+}
+.tour-progress {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #596278;
+  margin: 0;
+  white-space: nowrap;
+}
+.tour-track {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+}
+.tour-track li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #596278;
+  font-size: 0.75rem;
+}
+.tour-track li[aria-current="step"] {
+  color: var(--navy);
+  font-weight: 600;
+}
+.tour-track-mark {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eff0f4;
+  font-size: 0.65rem;
+  flex: none;
+}
+.tour-track [aria-current="step"] .tour-track-mark {
+  background: var(--navy);
+  color: white;
+  box-shadow: 0 0 0 3px #e9ebf1;
+}
+.tour-track [data-complete] .tour-track-mark {
+  background: #ffe5cc;
+  color: var(--navy);
+}
+.tour-welcome .tour-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.tour-welcome .tour-actions {
+  margin-top: 2rem;
+}
+.tour-actions button,
+.tour-feedback button {
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border: 1px solid #d8dce5;
+  border-radius: 8px;
+  background: white;
+  color: var(--navy);
+  font:
+    500 0.8rem "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+.tour-actions .tour-primary {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+  min-width: 90px;
+}
+.tour-actions button:last-child:not(.tour-primary) {
+  border-color: transparent;
+  color: #596278;
+}
+.tour-actions button:hover {
+  background: #f1f2f6;
+}
+.tour-actions .tour-primary:hover {
+  background: #354266;
+}
+.tour-actions button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.tour-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  padding: 11px;
+  color: #596278;
+  background: transparent;
+}
+.tour-close svg {
+  width: 20px;
+  height: 20px;
+}
+.tour-close:hover {
+  background: #eff0f4;
+}
+.onboarding-coach {
+  position: relative;
+  flex-shrink: 0;
+  margin: 1.5rem auto;
+  width: 100%;
+  max-width: 64rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e0e3eb;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 4px 24px rgb(35 45 75 / 4%);
+}
+.tour-coach-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-right: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eff0f4;
+}
+.tour-coach-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.15rem;
+}
+.tour-coach-copy {
+  min-width: 0;
+}
+.onboarding-coach h2 {
+  font:
+    500 1.1rem/1.25 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.tour-coach-copy > p {
+  font-size: 0.85rem;
+  color: #596278;
+  margin: 0.4rem 0 0;
+  max-width: 31rem;
+  line-height: 1.6;
+}
+.onboarding-coach .tour-actions {
+  flex-shrink: 0;
+}
+.tour-example {
+  margin-top: 0.8rem;
+  border: 1px solid #d8dce5;
+  border-radius: 8px;
+  background: #f8f9fb;
+  color: var(--navy);
+  font-size: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  min-height: 44px;
+  text-align: left;
+}
+.tour-example:hover {
+  border-color: var(--navy);
+}
+.tour-highlight {
+  outline: none;
+}
+.tour-feedback {
+  margin: 1rem auto;
+  padding: 1rem;
+  max-width: 48rem;
+  border-left: 3px solid var(--orange);
+}
+.home-page main:has(.onboarding-coach) {
+  flex-direction: column;
+}
+.home-page main:has(.onboarding-coach) .meal-request {
+  flex: 1;
+}
+@media (max-width: 800px) {
+  .tour-coach-body {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 700px) {
+  .account-page {
+    grid-template-columns: 1fr;
+    max-width: 28rem;
+    border-radius: 16px;
+  }
+  .account-visual {
+    display: none;
+  }
+  .account-content {
+    padding: 2rem 1.5rem;
+  }
+}
+@media (max-width: 600px) {
+  .tour-welcome[open] {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+  }
+  .tour-welcome-visual {
+    display: none;
+  }
+  .tour-welcome-content {
+    padding: 3rem 1.75rem 2rem;
+  }
+  .tour-welcome h2 {
+    font-size: 2.2rem;
+  }
+  .onboarding-coach {
+    margin-block: 0.75rem;
+    padding: 1rem;
+    border-radius: 12px;
+  }
+  .tour-track {
+    gap: 0.7rem;
+  }
+  .onboarding-coach .tour-track li > span:last-child {
+    display: none;
+  }
+  .tour-coach-top {
+    padding-right: 2rem;
+  }
+  .tour-coach-copy > p {
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry-spinner {
+    animation: none;
+  }
+}
+/* The guide receives programmatic focus; its controls retain keyboard rings. */
+.onboarding-coach:focus {
+  outline: none;
+}

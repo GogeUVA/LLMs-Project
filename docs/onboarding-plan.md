@@ -1,8 +1,9 @@
 # Authenticated onboarding implementation plan
 
 Research and repository assessment: 2026-12-01. Related issues: #41 (account-only
-access), then #42 (interactive onboarding). The #41 test commit is `c64d70d`; its implementation is awaiting review.
-The #42 tour remains planned. No hosted database changes have been made.
+access), then #42 (interactive onboarding). Approved local commits:
+`c64d70d` (#41 tests), `ba3967f` (#41 implementation), and `4be05b6` (#42 tests).
+The user approved opening the pull request after reviewing the account and tutorial design.
 
 ## Current foundation and gaps
 
@@ -14,9 +15,8 @@ layouts. Reuse those screens, tokens, forms and tests rather than make an onboar
 copy of each screen.
 
 Private profiles and diary rows already use authenticated ownership RLS and optimistic
-versions. However, unauthenticated visitors can open Profile and Chat, and the FastAPI
-meal-request, nutrition-calculation and food APIs have no verified-session dependency.
-Browser requests to those APIs currently carry no access token. A public health check
+versions. At initial assessment, unauthenticated visitors could open Profile and Chat, and the
+FastAPI feature APIs lacked verified-session checks. These gaps are addressed by #41. A public health check
 is appropriate; a UI-only gate would not meet the new access requirement.
 
 This request explicitly replaces the earlier guest-core-feature policy. Preserve old
@@ -38,7 +38,7 @@ since been merged into main; the PR branch now includes that main baseline. The 
   Use brief, skippable guidance at the real control, followed by an opportunity to act.
 - NN/G's [Help and Documentation](https://www.nngroup.com/articles/help-and-documentation/)
   (Alita Kendrick, 2020-12-13) supports concise task-focused contextual help and user
-  control. The proposed profile replay action makes help available later.
+  control. Users can dismiss the guidance without blocking normal app use.
 - [WAI-ARIA dialog guidance](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
   distinguishes modal focus containment from interaction outside a modal. Use a native
   modal only for Welcome; Profile/Nutrition/Chat guidance must remain non-modal so users
@@ -102,7 +102,7 @@ real form edits where possible. Keyboard focus follows deliberate step navigatio
 Escape exits; focus restores appropriately; statuses are announced; reduced-motion
 preferences disable animated scrolling/transitions. Keep copy short and existing tokens.
 
-Add Restart tutorial in Profile for voluntary replay. Never force existing users to
+The user removed the Profile restart action. Existing users are not forced to
 replay after adding this feature or incrementing a tour version.
 
 ## Persistence proposal and safeguards
@@ -110,8 +110,8 @@ replay after adding this feature or incrementing a tour version.
 Use a separate `user_onboarding` record keyed to authenticated `auth.users.id`, not
 browser-only storage or user-editable auth metadata. Keep status, current step, tour
 version, optimistic row version and timestamps. Proposed states distinguish pending,
-in-progress, completed, skipped and legacy/not-required users. Exact migration is
-written after test review, following the Supabase Postgres skill.
+in-progress, completed, skipped and legacy/not-required users. The implementation uses migrations 003 and 004, written after the test checkpoint
+and following the Supabase Postgres skill.
 
 Migration creates state for newly created Auth users via a narrowly scoped trigger;
 existing users are explicitly marked not-required. Do not infer “new user” from an
@@ -138,11 +138,13 @@ subscription. Existing Supabase/Groq/USDA access is sufficient. Backend will add
 need `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; reuse securely configured project
 values, never copy credentials into committed docs or tests.
 
-A reviewed versioned migration must be applied to the configured Supabase project for
-cross-device onboarding. No Supabase management tool is currently exposed in this
-session. Prepare and test the migration locally first; do not claim hosted verification
-or apply a blind migration. Arrange approved secure database/MCP access or a reviewed
-SQL-editor application when the concrete migration is ready.
+Migrations 003 and 004 have been applied through the reconnected Supabase MCP after
+checking the existing schema and Auth triggers. Transactional SQL checks passed on
+the hosted project. Four existing accounts were backfilled as not-required; no
+synthetic test accounts were retained. The browser verified that the signed-in
+application loads progress. The three exact local
+confirmation redirects are saved in Auth settings with the user's approval;
+Site URL and email-confirmation settings remain unchanged.
 
 ## Release ordering
 
@@ -164,7 +166,7 @@ exercise verification, not bypass it globally. Guest-flow expectations need deli
 updates because the user changed the access policy, not weaker assertions.
 
 #42 tests will cover new vs legacy eligibility, signup/confirmation, four-step order,
-real feature interaction, optional fields, backward navigation, skip/X/replay, refresh,
+real feature interaction, optional fields, backward navigation, skip/X, refresh,
 two-device persistence/conflicts, network failures, missing anchors, account isolation,
 keyboard/focus/reduced motion and desktop/tablet/mobile. Add SQL ownership/transition
 checks before the migration. Retain 100% application line coverage and existing frontend
@@ -255,32 +257,51 @@ unpublished test commit was rebased onto that main without a merge commit. Its S
 is now `c64d70d`. Greeting regression tests use the same authenticated business-logic
 fixtures as the other feature tests; the greeting implementation is unchanged.
 
-## Signup/onboarding follow-up (#42): test checkpoint
+## Signup/onboarding follow-up (#42): implementation review
 
-PR creation is on hold at the user's request. The #41 implementation remains staged
-and uncommitted; the #42 test files are separate, unstaged additions. No tour code,
-migration, or hosted auth setting has been changed during this checkpoint.
+The approved test commit is `4be05b6`. Initial Red results were 19 failing UI/auth
+cases and one passing case; the gateway suite could not collect before the module
+existed. SQL checks failed on the expected missing user_onboarding relation.
+Tests were reviewed and refined before implementation. An additional account-switch
+race reproduced a failure before its fix; it now prevents a pending save for one
+account from blocking or overwriting another account's progress.
 
-The current account screen leaves the signup form visible with a confirmation
-status line. Signup callbacks target a hash route, and there is no onboarding
-controller or durable eligibility table. The proposed confirmation screen replaces
-the submitted form with a clear next step, resend and change-email actions. A
-query-based callback must handle restored sessions and expired links without
-rendering tokens or provider diagnostics. Confirmation settings remain unchanged.
+Implemented a dedicated confirmation screen, resend/change-email actions, expired
+link recovery, and a query-based callback. The native Welcome dialog leads into
+nonmodal guidance on the real Profile, Nutrition, and Chat screens. Back retains
+unsaved optional profile edits within the active tour. Examples fill the chat draft
+without submitting. Completion, skip, close, network retries, concurrent
+writes, and account isolation use the owner-scoped progress gateway.
 
-The new tests cover confirmation-required and immediate-session signup, confirmation
-return/sign-in handoff, resend failure, expired links, all four real tour screens,
-optional profile answers, example prompts that fill rather than submit chat,
-completion/skip/close/replay, saved progress, legacy users, account-switch isolation,
-and network failures. Gateway tests specify verified ownership, record validation,
-optimistic writes, and safe errors. SQL tests specify signup-created eligibility,
-owner RLS, state checks, stale-save rejection and anonymous denial.
+Migration 003 seeds eligibility at signup and backfills existing accounts as
+not-required. Migration 004 removes Supabase's default direct execute grants on
+trigger functions. A matching privilege test first failed locally under those
+default grants, then passed after the fix. Both migrations are applied hosted;
+the SQL suite passed in a rolled-back transaction. Existing account profiles and
+food logs were not modified.
 
-A temporary isolated PostgreSQL 14 fixture was started using already-installed
-binaries. The SQL test failed for the expected missing user_onboarding relation;
-the temporary server was stopped. This is local Red evidence, not hosted validation.
-Supabase management tools and a saved database connection are unavailable in this
-session. Hosted schema/redirect verification and migration application remain pending.
+Validation: 303 frontend tests pass with 100% line/function coverage; statements
+98.56% and branches 92.33%. All 38 desktop/mobile Playwright checks pass, including
+the signup confirmation handoff, keyboard focus, real-screen tour interaction,
+unsaved drafts, skip, refresh, and expired links. ESLint, TypeScript, and the
+production build pass. All 164 backend tests pass with 100% line coverage. Prettier, Ruff,
+and the final diff whitespace check pass. Browser Auth fixtures do not verify actual email
+delivery. Issue closure and merging require separate approval.
 
-Required commit order: finish the staged #41 feature commit, then commit the reviewed
-#42 tests before implementing the signup/tour changes. Do not open a PR yet.
+## Account and tutorial design refinement
+
+At the user's request, the homepage remains unchanged. The account and tutorial
+screens use a separate scoped stylesheet, an original dining illustration,
+editorial headings, a navy visual panel, quiet form controls, and compact step
+guidance. Profile has no tutorial restart action. The public Melius homepage and
+its login modal were observed directly on 2026-12-02: the useful patterns were
+focused form content, generous spacing, restrained controls, and a distinct visual
+panel. This adapts those layout principles without copying its assets or adding
+unconfigured Google or passwordless authentication.
+
+A password visibility regression test failed before implementation and passes
+afterward, including password clearing/concealment when changing forms. Current
+validation passes 304 frontend tests with 100% line/function coverage and all 38
+browser checks; the eight tutorial checks were repeated after a focus-style
+refinement. ESLint, TypeScript, and the production build pass. Desktop and phone
+screenshots were inspected. No new dependency was added.

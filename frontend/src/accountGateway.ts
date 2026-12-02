@@ -16,6 +16,7 @@ export interface AccountGateway {
     email: string,
     password: string,
   ): Promise<{ needsEmailConfirmation: boolean }>;
+  resendConfirmation(email: string): Promise<void>;
   signOut(): Promise<void>;
   requestPasswordReset(email: string): Promise<void>;
   updatePassword(password: string): Promise<void>;
@@ -148,10 +149,18 @@ export function createAccountGateway(client: SupabaseClient): AccountGateway {
       const { data, error } = await client.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: window.location.origin + "/#profile" },
+        options: { emailRedirectTo: window.location.origin + "/?auth=confirm" },
       });
       if (error) throw safeError();
       return { needsEmailConfirmation: !data.session };
+    },
+    async resendConfirmation(email) {
+      const { error } = await client.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: window.location.origin + "/?auth=confirm" },
+      });
+      if (error) throw safeError();
     },
     async signOut() {
       const { error } = await client.auth.signOut({ scope: "local" });

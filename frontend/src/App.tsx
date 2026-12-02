@@ -22,8 +22,18 @@ import {
   supabaseClient,
   type AccountGateway,
 } from "./accountGateway";
-import { emptyProfile, loadProfile } from "./profileStorage";
+import { emptyProfile, loadProfile, type ProfileDraft } from "./profileStorage";
 import { useAccount } from "./useAccount";
+
+import Onboarding from "./Onboarding";
+import { useOnboarding } from "./useOnboarding";
+import {
+  createOnboardingGateway,
+  type OnboardingGateway,
+} from "./onboardingGateway";
+const defaultOnboarding = supabaseClient
+  ? createOnboardingGateway(supabaseClient)
+  : undefined;
 
 function subscribeToNavigation(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
@@ -40,9 +50,40 @@ function currentPage() {
 export default function App({
   account = defaultAccount,
   diary = defaultDiary,
-}: { account?: AccountGateway; diary?: DiaryGateway } = {}) {
+  onboarding = account === defaultAccount ? defaultOnboarding : undefined,
+}: {
+  account?: AccountGateway;
+  diary?: DiaryGateway;
+  onboarding?: OnboardingGateway;
+} = {}) {
   const page = useSyncExternalStore(subscribeToNavigation, currentPage);
   const session = useAccount(account);
+  const tour = useOnboarding(session.user?.id ?? null, onboarding);
+  const [profileDraft, setProfileDraft] = useState<{
+    owner: string;
+    profile: ProfileDraft;
+  } | null>(null);
+  const composer = useRef<{ fill(text: string): void }>(null);
+  const [confirmationExpired] = useState(
+    () =>
+      new URLSearchParams(window.location.search).get("auth") === "confirm" &&
+      new URLSearchParams(window.location.hash.slice(1)).get("error_code") ===
+        "otp_expired",
+  );
+  useEffect(() => {
+    if (
+      !session.ready ||
+      new URLSearchParams(window.location.search).get("auth") !== "confirm"
+    )
+      return;
+    const destination = session.user ? "#profile" : "#account";
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + destination,
+    );
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }, [session.ready, session.user]);
   const [signOutPending, setSignOutPending] = useState(false);
   const [signOutError, setSignOutError] = useState("");
   const [importError, setImportError] = useState("");
@@ -95,6 +136,12 @@ export default function App({
     }
   }, [page, session.ready, session.user, signOutPending, rememberDestination]);
   const userId = session.user?.id;
+  const rememberDraft = useCallback(
+    (profile: ProfileDraft) => {
+      if (userId) setProfileDraft({ owner: userId, profile });
+    },
+    [userId],
+  );
   const { invalidate } = session;
   const isCurrent = useCallback(
     () => !!userId && activeUserId.current === userId,
@@ -161,6 +208,7 @@ export default function App({
         }
         account={account}
         recovery={session.recovery}
+        confirmationExpired={confirmationExpired}
         initialMode={page === "#signup" ? "signup" : "signin"}
         onRecoveryFinished={session.finishRecovery}
         onSignedIn={afterSignIn}
@@ -212,9 +260,12 @@ export default function App({
             key={session.user?.id ?? "guest"}
             initialProfile={
               session.user
-                ? (session.record?.profile ?? emptyProfile)
+                ? tour.active && profileDraft?.owner === session.user.id
+                  ? profileDraft.profile
+                  : (session.record?.profile ?? emptyProfile)
                 : undefined
             }
+            onDraftChange={tour.active ? rememberDraft : undefined}
             onSave={session.user ? session.saveProfile : undefined}
             onReload={session.user ? session.reloadProfile : undefined}
           />
@@ -224,6 +275,7 @@ export default function App({
   } else {
     content = (
       <MealRequest
+        composerRef={composer}
         key={session.user?.id ?? "guest"}
         onLogMeal={
           session.user && diary
@@ -312,6 +364,13 @@ export default function App({
         >
           {!session.user && session.error && (
             <p role="status">{session.error}</p>
+          )}
+          {session.user && (
+            <Onboarding
+              page={page}
+              tour={tour}
+              onExample={(text) => composer.current?.fill(text)}
+            />
           )}
           {content}
           {session.user && showingProfile && (

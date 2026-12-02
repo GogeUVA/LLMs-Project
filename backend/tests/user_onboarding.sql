@@ -11,6 +11,9 @@ select set_config('request.jwt.claim.sub', current_setting('test.student_a'), tr
 do $test$
 declare affected integer;
 begin
+    if has_function_privilege(current_user, 'public.seed_user_onboarding()', 'execute') then
+        raise exception 'App roles must not execute the signup trigger function directly';
+    end if;
     if (select count(*) from public.user_onboarding) != 1 then
         raise exception 'A user must see exactly their own signup-created state';
     end if;
@@ -70,6 +73,9 @@ $test$;
 set local role anon;
 do $test$
 begin
+    if has_function_privilege(current_user, 'public.seed_user_onboarding()', 'execute') then
+        raise exception 'App roles must not execute the signup trigger function directly';
+    end if;
     begin
         perform * from public.user_onboarding;
         raise exception 'Anonymous onboarding access must fail';

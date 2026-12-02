@@ -24,10 +24,17 @@ backend/migrations/001_student_profiles.sql. The migration creates
 student_profiles and its policies. It fails if the table already exists.
 
 In Supabase Auth settings, enable email/password sign-in and email confirmation.
-Allow the local frontend origin as an authentication redirect URL, including
-the URL patterns for /#profile and /#account. Password-reset links return to
-the account page, where a recovery session can set a new password. Use the
-actual development port, such as http://localhost:5173.
+Allow the exact confirmation callback URL for each frontend origin, for example
+`http://localhost:5173/?auth=confirm`. The current preview uses
+`http://127.0.0.1:4176/?auth=confirm`. Password-reset links use `/#account`,
+which must also be allowed when testing recovery. A callback outside the allowlist
+falls back to Supabase's Site URL.
+
+The configured project now allows confirmation callbacks for localhost:5173,
+127.0.0.1:5173, and 127.0.0.1:4176. Its existing Site URL is unchanged.
+After registration, a dedicated confirmation screen offers resend, change-email,
+and sign-in actions. Confirmation callbacks restore the session and open Profile;
+expired links offer a new confirmation email without displaying provider diagnostics.
 
 The backend also needs these process environment variables:
 
@@ -59,6 +66,24 @@ An expired session closes private controls and requests sign-in. Direct visits t
 protected pages resume at the requested page after sign-in.
 Account profiles are not copied into guest browser storage.
 
+## New-account onboarding
+
+Apply `backend/migrations/003_user_onboarding.sql`, followed by
+`backend/migrations/004_restrict_onboarding_functions.sql`, after reviewing the
+project's existing schema. Both are applied to the configured project.
+
+A signup trigger creates pending tutorial progress for future accounts. Existing
+accounts are marked not-required, including accounts created before the migration
+that have an empty profile. Profile does not include a tutorial restart action.
+Welcome, Profile, Nutrition, and Chat use the existing application screens.
+Profile answers are optional; Next does not save them automatically. Chat examples
+fill the composer without sending a request.
+
+Authenticated users can read and update only their own progress. Version checks
+protect against stale writes, and account changes discard obsolete results.
+Completion, Skip, and Close persist; a load or save failure does not block the app.
+A failed dismissal stays hidden locally with a retry action for persistence.
+
 ## Verification
 
 Component tests use mocked account services. Before declaring hosted sync
@@ -81,3 +106,15 @@ They verified profile ownership, version conflicts, schema validation, and
 anonymous-access restrictions on both the local database and the configured
 Supabase project. Email confirmation and password-recovery delivery require a
 separate browser check with an authorized email address.
+
+Run the onboarding SQL checks with:
+
+```sh
+psql "$TEST_DATABASE_URL" -f backend/tests/user_onboarding.sql
+```
+
+These transactional checks passed locally and on the configured Supabase project.
+They cover signup eligibility, owner isolation, state validation, optimistic
+versions, anonymous access, and restricted trigger-function privileges. Synthetic
+accounts are rolled back. Browser tests cover confirmation handoffs with a mocked
+Auth provider; actual email delivery remains a separate live check.
