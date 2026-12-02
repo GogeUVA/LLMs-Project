@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "location": "Blenz Bowls",
+      "name": "Bowl toppings",
+      "minimum": 5,
+      "maximum": 5,
+      "variant_labels": ["Bowl topping"],
+      "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/instagrambowl_1024x1024.jpg?v=1722539477",
+      "source_note": "Official menu: pick 5 free toppings. Prices are not imported as UVA meal-exchange eligibility."
+    },
+    {
+      "location": "Blenz Bowls",
+      "name": "Optional protein add-in",
+      "minimum": 0,
+      "maximum": 1,
+      "variant_labels": ["Add-in"],
+      "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+      "source_note": "Supported configuration uses at most one listed 1-scoop add-in. Other quantities require separately sourced rules."
+    }
+  ]
+}

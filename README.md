@@ -41,14 +41,15 @@ Open [localhost:5173](http://localhost:5173). API docs are at [localhost:8000/do
 For sign-in and profile sync, see [account setup](docs/accounts.md).
 Use **Nutrition** to search foods and track your daily food diary. See [diary details](docs/nutrition-diary.md).
 
-Try “Find a meal at The Halal Shack with at least 30 grams of protein.” The app
-checks recommendations against the supplied menu. The current flow assumes
-students use a meal exchange. Check Grubhub for item eligibility while the
-exchange menu data is being added. See the [meal constraint policy](docs/meal-constraints.md).
+Try “Find a vegetarian meal on Grounds” or “Find the highest-protein meal at The Halal Shack.”
+Chat searches the imported menu, asks relevant follow-up questions, and checks
+recommendations against your dietary needs and request. You can reopen recent
+chats and log a recommended meal to your diary.
 
-The recommendation model receives only the eligible meals' menu facts, without
-per-field source provenance, so broad requests stay within the provider's token
-limit. Validation and the displayed result still use the full sourced records.
+Groq interprets unfamiliar requests; PostgreSQL filters and ranks meals, and Python
+calculates supported custom bowls. Nutrition comes from menu records rather than
+model-generated values. Unverified nutrition and unknown meal-exchange eligibility
+are labeled. See [menu operations](docs/menu-discovery/operations.md).
 
 Greetings such as “Hi” ask what meal you’re looking for before recommending food.
 

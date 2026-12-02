@@ -1,0 +1,274 @@
+{
+  "halal-shack-falafel-pita": {
+    "dietary": {
+      "vegetarian": true,
+      "vegan": false
+    },
+    "allergens": [
+      "milk",
+      "sesame",
+      "wheat",
+      "soy"
+    ],
+    "allergen_complete": false,
+    "source_url": "https://images.elevate-dxp.com/adobe/assets/urn%3Aaaid%3Aaem%3Ae0acb7c7-6f6c-411e-96c1-e1b6caaa7cf3/original/as/THS_Allergen%26NutritionChart_F26-S27.pdf",
+    "source_page": 1,
+    "collected_at": "2026-12-02",
+    "note": "The chart explicitly labels the complete pita vegetarian and lists milk, sesame and wheat. The dagger warns of possible soy. No complete ingredient list or allergen-free guarantee is provided."
+  },
+  "41a5169fc23a4cc1515f86b2f574d90f": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "b6924da711ecc332a7bc56cd02ffc3bd": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "2c64f8581bde7d5fdb93531d028201d1": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "0a47a933fb2e87cb8bfad5f4f35178cc": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "172b963f137eac95b238ec61bfe3e6b0": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "2e95993d59a5f6e0559a34265338ee0b": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "5864cca7e68f30b2239d0b138329e769": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "7e92b1bde11d4af90d99df8959373a99": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "be01f84365c9409ca663cc850386c734": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "86e25b4460f3147865590795034eb910": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "cf7804eebc986feb6eebceedaabefc56": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "d2fcc8402352ebde79b59bcb03b9f4c1": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "2362240d1fe097bb534f0316a9013c60": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "fd574ec17d29753304f6c713602de16c": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "b9b6c9cd237058b2012b8f32a182dba4": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "39fef289e9e9df546933432135c241e3": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "1a3b159ec22b2179789c251a27a69737": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "8aaa4e1288fafa4530a513dfaa3651c8": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established."
+  },
+  "7f506ceb151bba6f3eba3e19587d7dc1": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established.",
+    "ingredients": [
+      "pineapple",
+      "mango",
+      "banana"
+    ]
+  },
+  "ddb911e73aa9ccc2306d5389327461cd": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established.",
+    "ingredients": [
+      "strawberry",
+      "mango",
+      "banana"
+    ]
+  },
+  "b3e604ec88456e46f56999edcd965627": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established.",
+    "ingredients": [
+      "blueberry",
+      "peanut butter powder",
+      "banana"
+    ]
+  },
+  "9934c8a900961f3c988bea02c737cfc8": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established.",
+    "ingredients": [
+      "strawberry",
+      "pineapple",
+      "banana"
+    ]
+  },
+  "0f05d04fb87714934c39459eaedfdd13": {
+    "dietary": {
+      "vegan": true,
+      "vegetarian": true,
+      "gluten-free": true
+    },
+    "source_url": "https://cdn.shopify.com/s/files/1/0258/5064/2498/files/Nutrition_Facts.pdf?v=1784862267",
+    "collected_at": "2026-12-02",
+    "note": "Official chart GF & V classification for the named base/component only. Imported nutrition and assumed serving mappings remain unverified. Allergen completeness is not established.",
+    "ingredients": [
+      "strawberry",
+      "blueberry",
+      "banana"
+    ]
+  }
+}

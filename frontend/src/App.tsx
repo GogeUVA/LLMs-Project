@@ -1,3 +1,7 @@
+import {
+  createConversationGateway,
+  type ConversationGateway,
+} from "./conversationGateway";
 import NutritionDiary from "./NutritionDiary";
 import LogMeal from "./LogMeal";
 import { createDiaryGateway, type DiaryGateway } from "./diaryGateway";
@@ -31,6 +35,9 @@ import {
   createOnboardingGateway,
   type OnboardingGateway,
 } from "./onboardingGateway";
+const defaultConversations = supabaseClient
+  ? createConversationGateway(supabaseClient)
+  : undefined;
 const defaultOnboarding = supabaseClient
   ? createOnboardingGateway(supabaseClient)
   : undefined;
@@ -51,10 +58,12 @@ export default function App({
   account = defaultAccount,
   diary = defaultDiary,
   onboarding = account === defaultAccount ? defaultOnboarding : undefined,
+  conversations = account === defaultAccount ? defaultConversations : undefined,
 }: {
   account?: AccountGateway;
   diary?: DiaryGateway;
   onboarding?: OnboardingGateway;
+  conversations?: ConversationGateway;
 } = {}) {
   const page = useSyncExternalStore(subscribeToNavigation, currentPage);
   const session = useAccount(account);
@@ -275,6 +284,9 @@ export default function App({
   } else {
     content = (
       <MealRequest
+        userId={session.user?.id ?? null}
+        conversations={conversations}
+        discovery
         composerRef={composer}
         key={session.user?.id ?? "guest"}
         onLogMeal={

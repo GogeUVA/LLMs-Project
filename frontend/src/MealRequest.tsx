@@ -1,3 +1,5 @@
+import { useConversationSync } from "./useConversationSync";
+import type { ConversationGateway } from "./conversationGateway";
 import { useApiRequest } from "./apiRequest";
 import {
   useEffect,
@@ -19,7 +21,12 @@ import {
   recordMealSelection,
 } from "./selectionStorage";
 
+type SearchState = Record<string, unknown>;
+type RefinementChoice = { field: string; value: string; label: string };
 interface Review {
+  message?: string;
+  choices?: RefinementChoice[];
+  state?: SearchState;
   status: "ready" | "needs_clarification";
   constraints: {
     goal?: string;
@@ -43,7 +50,15 @@ const currency = new Intl.NumberFormat("en-US", {
   currency: "USD",
 });
 
-function RequestReview({ review }: { review: Review }) {
+function RequestReview({
+  review,
+  onChoice,
+  disabled,
+}: {
+  review: Review;
+  onChoice?: (choice: RefinementChoice) => void;
+  disabled?: boolean;
+}) {
   const { goal, max_budget_cents, location, meal_time, nutrition, dietary } =
     review.constraints;
   const details = [
@@ -74,6 +89,22 @@ function RequestReview({ review }: { review: Review }) {
 
   return (
     <div className="meal-review">
+      {review.message && <p>{review.message}</p>}
+      {review.choices && onChoice && (
+        <div className="chat-choices" aria-label="Refine your meal">
+          {review.choices.map((choice) => (
+            <button
+              type="button"
+              key={`${choice.field}-${choice.value}`}
+              disabled={disabled}
+              onClick={() => onChoice(choice)}
+            >
+              {choice.label}
+              <span aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+      )}
       {review.clarifications.map(({ field, question }, index) => (
         <p key={`${field}-${index}`}>{question}</p>
       ))}
@@ -144,6 +175,11 @@ interface RecommendedMeal {
   meal: MenuItemRecord;
   explanation: string;
   unsupported_details?: string[];
+  state?: SearchState;
+  alternatives?: MenuItemRecord[];
+  nutrition_notes?: string[];
+  remaining?: Record<string, number | null>;
+  goals?: Record<string, number | null>;
 }
 
 const recoveryMessages = {
@@ -159,6 +195,7 @@ const recoveryMessages = {
 interface RecommendationFailure {
   status: "recommendation_failed";
   reason: keyof typeof recoveryMessages;
+  state?: SearchState;
 }
 
 function failure(
@@ -203,7 +240,13 @@ export default function MealRequest({
   dietary,
   onLogMeal,
   composerRef,
+  discovery = false,
+  userId = null,
+  conversations,
 }: {
+  userId?: string | null;
+  conversations?: ConversationGateway;
+  discovery?: boolean;
   composerRef?: Ref<{ fill(text: string): void }>;
   dietary?: DietaryDraft;
   onLogMeal?: (meal: MenuItemRecord) => void;
@@ -218,6 +261,22 @@ export default function MealRequest({
   );
   const [text, setText] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
+  const chatHistory = useConversationSync(userId, conversations, (saved) => {
+    const restored = saved
+      .filter(
+        (value): value is Turn =>
+          !!value &&
+          typeof value === "object" &&
+          typeof (value as Turn).text === "string" &&
+          typeof (value as Turn).body === "string",
+      )
+      .map((turn) => ({
+        ...turn,
+        reply: turn.reply ? recoveryReply(turn.reply) : undefined,
+      }));
+    setTurns(restored);
+    setText("");
+  });
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const activeRequest = useRef<AbortController | null>(null);
@@ -239,8 +298,10 @@ export default function MealRequest({
 
   useEffect(() => {
     if (turns.length)
-      latestMessage.current?.scrollIntoView?.({ block: "nearest" });
-  }, [turns, pending]);
+      latestMessage.current?.scrollIntoView?.({
+        block: discovery ? "start" : "nearest",
+      });
+  }, [turns, pending, discovery]);
 
   useEffect(() => () => activeRequest.current?.abort(), []);
 
@@ -258,6 +319,16 @@ export default function MealRequest({
   }
 
   function requestAlternative(turn: Turn, index: number, mealId: string) {
+    if (discovery) {
+      const body = JSON.stringify({
+        text: "What other options are there?",
+        discovery: true,
+        recommend: true,
+        state: turn.reply?.state,
+      });
+      void send({ text: "Show me another option.", body }, turns);
+      return;
+    }
     const request = JSON.parse(turn.body);
     const excludedMealIds = Array.isArray(request.excluded_meal_ids)
       ? request.excluded_meal_ids
@@ -271,6 +342,7 @@ export default function MealRequest({
   }
 
   function startNewChat() {
+    chatHistory.reset();
     setTurns([]);
     editMessage("");
     description.current?.focus();
@@ -278,7 +350,7 @@ export default function MealRequest({
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (activeRequest.current) return;
+    if (activeRequest.current || chatHistory.loading) return;
     if (!text.trim()) {
       setMessage("Describe the meal you want.");
       return;
@@ -310,14 +382,34 @@ export default function MealRequest({
       }
       return [];
     });
-    const body = JSON.stringify({
-      text,
-      history,
-      dietary: dietary ?? loadProfile().dietary,
-      recommend: true,
-    });
+    const body = JSON.stringify(
+      discovery
+        ? {
+            text,
+            discovery: true,
+            recommend: true,
+            state: turns.at(-1)?.reply?.state,
+          }
+        : {
+            text,
+            history,
+            dietary: dietary ?? loadProfile().dietary,
+            recommend: true,
+          },
+    );
     editMessage("");
     await send({ text, body }, turns);
+  }
+
+  function choose(choice: RefinementChoice) {
+    if (activeRequest.current || turns.length >= 20) return;
+    const body = JSON.stringify({
+      text: choice.value === "any" ? "No preference" : choice.label,
+      discovery: true,
+      recommend: true,
+      state: turns.at(-1)?.reply?.state,
+    });
+    void send({ text: choice.label, body }, turns);
   }
 
   async function send(turn: Turn, previousTurns: Turn[]) {
@@ -339,7 +431,10 @@ export default function MealRequest({
       });
       const reply = await readChatReply<Turn["reply"]>(response, setProgress);
       controller.signal.throwIfAborted();
-      setTurns([...previousTurns, { ...turn, reply: recoveryReply(reply) }]);
+      const resolved = recoveryReply(reply);
+      const completed = [...previousTurns, { ...turn, reply: resolved }];
+      setTurns(completed);
+      chatHistory.save(completed, resolved.state ?? {}, completed[0].text);
     } catch (error) {
       if (controller.signal.aborted) {
         setTurns(turn.reply ? [...previousTurns, turn] : previousTurns);
@@ -360,32 +455,80 @@ export default function MealRequest({
   }
 
   return (
-    <section className="meal-request" aria-labelledby="meal-request-title">
+    <section
+      className={`meal-request${discovery ? " discovery-chat" : ""}`}
+      data-empty={turns.length === 0 || undefined}
+      aria-labelledby="meal-request-title"
+    >
       <div className="chat-heading">
         <h1 id="meal-request-title">Find a meal on Grounds</h1>
-        {turns.length > 0 && (
-          <button
-            className="chat-icon chat-reset"
-            type="button"
-            aria-label="New chat"
-            title="New chat"
-            disabled={pending}
-            onClick={startNewChat}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+        <div className="chat-heading-actions">
+          {conversations && (
+            <details
+              className="chat-history"
+              open={chatHistory.open}
+              onToggle={(event) =>
+                chatHistory.setOpen(event.currentTarget.open)
+              }
             >
-              <path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M10 14l1-4 7-7 3 3-7 7-4 1Z" />
-            </svg>
-          </button>
-        )}
+              <summary>Recent chats</summary>
+              <nav aria-label="Saved meal conversations">
+                {chatHistory.summaries.length ? (
+                  chatHistory.summaries.map((chat) => (
+                    <button
+                      type="button"
+                      key={chat.id}
+                      disabled={pending || chatHistory.loading}
+                      onClick={() => void chatHistory.load(chat.id)}
+                    >
+                      {chat.title}
+                    </button>
+                  ))
+                ) : (
+                  <p>No saved chats yet.</p>
+                )}
+              </nav>
+            </details>
+          )}
+          {turns.length > 0 && (
+            <button
+              className="chat-icon chat-reset"
+              type="button"
+              aria-label="New chat"
+              title="New chat"
+              disabled={pending}
+              onClick={startNewChat}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M13 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M10 14l1-4 7-7 3 3-7 7-4 1Z" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
+      {chatHistory.loading && (
+        <p className="chat-history-feedback" role="status">
+          Loading chat…
+        </p>
+      )}
+      {chatHistory.error && (
+        <div className="chat-history-feedback" role="status">
+          <p>{chatHistory.error}</p>
+          {chatHistory.error.includes("save") && (
+            <button type="button" onClick={chatHistory.retry}>
+              Retry saving chat
+            </button>
+          )}
+        </div>
+      )}
       <div className="chat-log" role="log" aria-label="Meal conversation">
         {turns.length === 0 && (
           <p className="meal-request-intro">
@@ -394,7 +537,15 @@ export default function MealRequest({
           </p>
         )}
         {turns.map((turn, index) => (
-          <div className="chat-turn" key={index}>
+          <div
+            className="chat-turn"
+            key={index}
+            ref={
+              discovery && index === turns.length - 1
+                ? latestMessage
+                : undefined
+            }
+          >
             <p className="chat-message">
               <span className="request-announcement">You: </span>
               {turn.text}
@@ -402,7 +553,17 @@ export default function MealRequest({
             {turn.reply && (
               <div className="chat-reply">
                 <span className="chat-avatar" aria-hidden="true">
-                  HE
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    aria-hidden="true"
+                  >
+                    <circle cx="13" cy="12" r="7" />
+                    <circle cx="13" cy="12" r="4" />
+                    <path d="M3 4v16M1 4v5h4V4" />
+                  </svg>
                 </span>
                 <div>
                   <span className="request-announcement">Hoos Eating: </span>
@@ -438,10 +599,32 @@ export default function MealRequest({
                   ) : turn.reply.status === "recommended" ? (
                     <div className="meal-review">
                       <p>{turn.reply.explanation}</p>
+                      {turn.reply.nutrition_notes?.map((note) => (
+                        <p className="chat-target-note" key={note}>
+                          {note}
+                        </p>
+                      ))}
                       <RecommendationDetails
                         validation={{ valid: true, mealId: turn.reply.meal.id }}
                         menuItems={[turn.reply.meal]}
+                        remaining={turn.reply.remaining}
                       />
+                      {turn.reply.alternatives?.map((meal) => (
+                        <div className="chat-comparison" key={meal.id}>
+                          <RecommendationDetails
+                            validation={{ valid: true, mealId: meal.id }}
+                            menuItems={[meal]}
+                          />
+                          {onLogMeal && (
+                            <button
+                              type="button"
+                              onClick={() => onLogMeal(meal)}
+                            >
+                              Log {meal.name}
+                            </button>
+                          )}
+                        </div>
+                      ))}
                       {onLogMeal && (
                         <button
                           className="nutrition-edit-action"
@@ -466,7 +649,15 @@ export default function MealRequest({
                       />
                     </div>
                   ) : (
-                    <RequestReview review={turn.reply} />
+                    <RequestReview
+                      review={turn.reply}
+                      onChoice={
+                        discovery && index === turns.length - 1
+                          ? choose
+                          : undefined
+                      }
+                      disabled={pending}
+                    />
                   )}
                 </div>
               </div>
@@ -476,7 +667,17 @@ export default function MealRequest({
         {pending && (
           <div className="chat-reply">
             <span className="chat-avatar" aria-hidden="true">
-              HE
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <circle cx="13" cy="12" r="7" />
+                <circle cx="13" cy="12" r="4" />
+                <path d="M3 4v16M1 4v5h4V4" />
+              </svg>
             </span>
             <p className="chat-pending" role="status">
               <span className="chat-pulse" aria-hidden="true" />
@@ -490,7 +691,7 @@ export default function MealRequest({
             </p>
           </div>
         )}
-        <div ref={latestMessage} />
+        {!discovery && <div ref={latestMessage} />}
       </div>
       <form className="request-form" onSubmit={submit}>
         <p role="status" className="request-message">
