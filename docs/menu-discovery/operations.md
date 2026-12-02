@@ -35,6 +35,34 @@ and combination rules. Complete combo totals never receive implicit sides.
 
 ## Runtime configuration
 
+### Vercel
+
+The root `vercel.json` deploys the Vite frontend and FastAPI backend as two
+services in one project. Keep the project's Framework Preset set to Services
+and its Root Directory at the repository root. Clear project-wide install,
+build and output overrides; the frontend service defines `npm ci`,
+`npm run build` and `dist`. The backend service uses `app.main:app` relative
+to `backend/`, its requirements file, and Python 3.12. Set Node.js to 22.x.
+Top-level rewrites send `/api/*` to FastAPI and other paths to Vite, preserving
+the existing API paths and shared origin.
+
+Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`,
+`SUPABASE_PUBLISHABLE_KEY`, `GROQ_API_KEY`, and `USDA_API_KEY` in the Vercel
+project's Preview and Production environments. `GROQ_MODEL` is optional and
+defaults to `openai/gpt-oss-120b`. Only the publishable Supabase configuration
+belongs in `VITE_` variables. Enter private provider keys directly in Vercel;
+no database password or service-role key is needed by this application.
+
+In Supabase Authentication URL Configuration, set the production Site URL and
+allow the actual frontend origin's `/?auth=confirm` and `/#account` callbacks.
+Add exact preview callback URLs when testing previews. The existing project's
+migrations and menu import are already applied; do not reapply them blindly.
+
+Preview `feature/menu-discovery` to test the current changes. Main will include
+them only after the dependency PR #43 and this feature PR are merged in order.
+After deployment, check `/api/health`, account confirmation/recovery, profile
+and diary sync, food search, and chat recommendations from the hosted origin.
+
 Use the existing ignored environment files or process environment:
 `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `GROQ_API_KEY`, and optional
 `GROQ_MODEL` for the backend. The frontend uses its existing
