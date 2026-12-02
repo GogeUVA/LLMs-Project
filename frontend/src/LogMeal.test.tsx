@@ -143,3 +143,13 @@ it("issue #37 blocks invalid and duplicate submissions and escape during a save"
   resolve();
   expect(await screen.findByText("Meal logged.")).toBeVisible();
 });
+
+it("issue #44 logs the source serving basis without scaling a purchased package", () => {
+  const snapshot = snapshotMenuItem({
+    ...meal,
+    serving_description: "1/6 package (1 serving)",
+    serving_size: { amount: 1, unit: "source serving" },
+  });
+  expect(snapshot?.serving).toBe("1/6 package (1 serving)");
+  expect(snapshot?.nutrients.calories_kcal).toBe(400);
+});

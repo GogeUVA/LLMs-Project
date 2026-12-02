@@ -1,0 +1,564 @@
+"""Deterministic discovery and refinement contracts for #44."""
+
+import importlib
+import unittest
+from unittest.mock import AsyncMock
+
+
+def meal(id="meal-a", **fields):
+    return {
+        "id": id,
+        "item_id": id,
+        "location": "Cafe",
+        "location_id": "cafe",
+        "item_name": "Veg Bowl",
+        "variant": "Regular",
+        "kind": "meal",
+        "category": "bowl",
+        "serving_description": "1 bowl",
+        "total_basis": "complete",
+        "calories_kcal": 450,
+        "protein_g": 30,
+        "carbs_g": 50,
+        "fat_g": 12,
+        "nutrition_status": "unverified",
+        "meal_exchange_status": "unknown",
+        "dietary": {"vegetarian": True},
+        "metadata_source": "https://example.invalid/menu",
+        "allergens": None,
+        "allergen_complete": False,
+        "ingredients": None,
+        "quality_warnings": [],
+        **fields,
+    }
+
+
+def results(rows, count=None, facets=None):
+    return {
+        "import_id": "v1",
+        "distinct_count": len(rows) if count is None else count,
+        "variant_count": len(rows),
+        "candidates": rows,
+        "facets": facets or {"category": [], "location": []},
+        "unknown_dietary_count": 0,
+    }
+
+
+class DiscoveryTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.api = importlib.import_module("app.meal_discovery")
+        self.store = AsyncMock()
+        self.store.context.return_value = {
+            "dietary": {},
+            "remaining": {},
+            "preferred_locations": [],
+        }
+        self.store.search.return_value = results([meal()])
+        self.interpret = AsyncMock()
+
+    async def ask(self, text, **kwargs):
+        return await self.api.discover(
+            text=text, store=self.store, interpreter=self.interpret, **kwargs
+        )
+
+    async def test_us56_broad_vegetarian_search_is_cross_location_and_needs_no_model(
+        self,
+    ):
+        reply = await self.ask("Find a vegetarian meal on Grounds.")
+        query = self.store.search.call_args.args[0]
+        self.assertEqual(query["restrictions"], ["vegetarian"])
+        self.assertNotIn("location", query)
+        self.assertEqual(reply["status"], "recommended")
+        self.assertEqual(reply["meal"]["nutrition"]["protein_g"], 30)
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_distinct_candidates_drive_real_choices_and_preserve_constraints(
+        self,
+    ):
+        self.store.search.return_value = results(
+            [meal()],
+            12,
+            {
+                "category": [
+                    {"value": "bowl", "count": 6},
+                    {"value": "sandwich", "count": 6},
+                ],
+                "location": [],
+            },
+        )
+        first = await self.ask("Find a vegetarian meal on Grounds.")
+        self.assertEqual(first["status"], "needs_clarification")
+        self.assertEqual(
+            [c["value"] for c in first["choices"]], ["bowl", "sandwich", "any"]
+        )
+        self.store.search.return_value = results([meal()], 3)
+        second = await self.ask("Bowl.", state=first["state"])
+        q = self.store.search.call_args.args[0]
+        self.assertEqual(q["category"], "bowl")
+        self.assertEqual(q["restrictions"], ["vegetarian"])
+        self.assertEqual(second["status"], "recommended")
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_numeric_boundaries_macros_and_no_silent_relaxation(self):
+        await self.ask(
+            "Find a meal under 600 calories with at least 35 grams of protein."
+        )
+        q = self.store.search.call_args.args[0]
+        self.assertEqual(
+            q["ranges"]["calories_kcal"], {"max": 600, "max_exclusive": True}
+        )
+        self.assertEqual(q["ranges"]["protein_g"], {"min": 35, "min_exclusive": False})
+        self.interpret.assert_not_awaited()
+        self.store.search.return_value = results([])
+        reply = await self.ask(
+            "Find a meal under 600 calories with at least 35 grams of protein."
+        )
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertIn("adjust", reply["message"].lower())
+        self.assertEqual(reply["state"]["intent"]["ranges"]["protein_g"]["min"], 35)
+
+    async def test_us56_saved_dietary_is_hard_but_daily_remaining_is_soft(self):
+        self.store.context.return_value = {
+            "dietary": {"allergies": ["peanuts"], "restrictions": ["vegetarian"]},
+            "remaining": {
+                "calories_kcal": 300,
+                "protein_g": 20,
+                "carbs_g": 40,
+                "fat_g": 8,
+            },
+            "preferred_locations": ["Other Cafe"],
+        }
+        reply = await self.ask("Find a meal on Grounds.")
+        q = self.store.search.call_args.args[0]
+        self.assertEqual(q["allergies"], ["peanut"])
+        self.assertEqual(q["restrictions"], ["vegetarian"])
+        self.assertNotIn("ranges", q)
+        self.assertEqual(q["remaining"]["calories_kcal"], 300)
+        # The stub violates the allergy evidence boundary; do not trust retrieved rows.
+        self.assertNotEqual(reply["status"], "recommended")
+        self.store.context.return_value["dietary"] = {}
+        reply = await self.ask("Find a meal on Grounds.")
+        self.assertEqual(reply["status"], "recommended")
+        self.assertIn("calories", reply["nutrition_notes"][0].lower())
+        self.assertIn("150", reply["nutrition_notes"][0])
+
+    async def test_us56_greeting_never_recommends_or_calls_model(self):
+        for text in ["Hi", "hello!", "Hey there 👋", "good morning"]:
+            reply = await self.ask(text)
+            self.assertEqual(reply["status"], "needs_clarification")
+        self.store.search.assert_not_awaited()
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_malformed_interpretation_and_database_errors_are_safe(self):
+        self.interpret.return_value = {
+            "sort": "DROP TABLE",
+            "ranges": {"password": {"min": 1}},
+        }
+        reply = await self.ask("Could I have a crunchy savory option?")
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertNotIn("DROP", str(reply))
+        self.store.search.side_effect = RuntimeError("private connection password")
+        reply = await self.ask("Find a meal on Grounds.")
+        self.assertEqual(reply["status"], "recommendation_failed")
+        self.assertNotIn("password", str(reply))
+
+    async def test_us56_relative_followups_replace_only_the_requested_dimension(self):
+        first = await self.ask("Find a vegetarian meal on Grounds.")
+        await self.ask("Something with more protein.", state=first["state"])
+        q = self.store.search.call_args.args[0]
+        self.assertEqual(q["sort"], "protein_desc")
+        self.assertEqual(q["restrictions"], ["vegetarian"])
+        await self.ask("From a different location.", state=first["state"])
+        self.assertEqual(
+            self.store.search.call_args.args[0]["excluded_locations"], ["Cafe"]
+        )
+        await self.ask("Actually, I want a sandwich.", state=first["state"])
+        self.assertEqual(self.store.search.call_args.args[0]["category"], "sandwich")
+
+    async def test_us56_unknown_metadata_does_not_become_a_dietary_match(self):
+        self.store.search.return_value = results(
+            [meal(dietary={}, metadata_source=None)]
+        )
+        reply = await self.ask("Find me a vegan meal.")
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertNotIn("meal", reply)
+
+    async def test_us56_complete_meals_never_return_a_topping_or_double_count_combo(
+        self,
+    ):
+        self.store.search.return_value = results(
+            [meal(kind="component", calories_kcal=15)]
+        )
+        reply = await self.ask("Find a meal on Grounds.")
+        self.assertNotEqual(reply["status"], "recommended")
+        self.store.search.return_value = results(
+            [meal(item_name="Pork dumpling combo", calories_kcal=655)]
+        )
+        reply = await self.ask("Find a meal on Grounds.")
+        self.assertEqual(reply["meal"]["nutrition"]["calories_kcal"], 655)
+
+    async def test_us56_no_preference_ends_refinement_and_explicit_multiple_are_honored(
+        self,
+    ):
+        self.store.search.return_value = results(
+            [meal(), meal("b"), meal("c")],
+            10,
+            {
+                "category": [
+                    {"value": "bowl", "count": 5},
+                    {"value": "sandwich", "count": 5},
+                ],
+                "location": [],
+            },
+        )
+        reply = await self.ask("Find a meal on Grounds.")
+        reply = await self.ask("No preference", state=reply["state"])
+        self.assertEqual(reply["status"], "recommended")
+        reply = await self.ask("Show me three meal options on Grounds.")
+        self.assertEqual(len(reply["alternatives"]), 2)
+
+    async def test_us56_location_aliases_and_typos_resolve_without_dropping_restrictions(
+        self,
+    ):
+        self.store.context.return_value = {
+            "dietary": {},
+            "remaining": {},
+            "locations": [
+                {"name": "The Halal Shack", "aliases": ["halal shack"]},
+                {"name": "Saxbys at Shannon Library", "aliases": ["saxbys"]},
+            ],
+        }
+        self.store.search.return_value = results([meal(location="The Halal Shack")])
+        await self.ask("Find the highest-protein meal at The Halal Shak.")
+        self.assertEqual(
+            self.store.search.call_args.args[0]["location"], "The Halal Shack"
+        )
+        self.interpret.assert_not_awaited()
+        self.store.search.return_value = results(
+            [meal(location="Saxbys at Shannon Library")]
+        )
+        await self.ask("Find a vegetarian meal at Saxbys.")
+        self.assertEqual(
+            self.store.search.call_args.args[0]["location"], "Saxbys at Shannon Library"
+        )
+        self.assertEqual(
+            self.store.search.call_args.args[0]["restrictions"], ["vegetarian"]
+        )
+
+    async def test_us56_provider_schema_uses_compact_allowlisted_nutrient_bounds(
+        self,
+    ):
+        schema = self.api.intent_schema()
+        ranges = schema["properties"]["ranges"]
+        self.assertEqual(ranges["type"], "array")
+        self.assertEqual(
+            set(ranges["items"]["properties"]["nutrient"]["enum"]),
+            set(self.api.NUTRIENTS),
+        )
+        self.assertIs(ranges["items"]["additionalProperties"], False)
+
+    async def test_us56_bounded_search_does_not_claim_no_match_or_global_optimality(
+        self,
+    ):
+        self.store.search.return_value = {**results([]), "search_complete": False}
+        reply = await self.ask("Find a meal on Grounds.")
+        self.assertIn("narrow", reply["message"].lower())
+        self.assertNotIn("couldn’t find", reply["message"].lower())
+        self.store.search.return_value = {**results([meal()]), "search_complete": False}
+        reply = await self.ask("Find the highest-protein meal.")
+        self.assertNotIn("highest-protein matching", reply["explanation"])
+        self.assertFalse(reply["search_complete"])
+        self.assertTrue(
+            any("weren’t checked" in note for note in reply["nutrition_notes"])
+        )
+
+    async def test_us56_saved_needs_are_applied_fresh_instead_of_baked_into_chat_state(
+        self,
+    ):
+        self.store.context.return_value = {
+            "dietary": {"restrictions": ["vegetarian"]},
+            "remaining": {},
+        }
+        first = await self.ask("Find a meal on Grounds.")
+        self.assertEqual(first["state"]["intent"]["restrictions"], [])
+        self.store.context.return_value = {"dietary": {}, "remaining": {}}
+        await self.ask("Something lighter.", state=first["state"])
+        self.assertNotIn("restrictions", self.store.search.call_args.args[0])
+
+    async def test_us56_budget_and_service_time_are_not_silently_dropped(self):
+        reply = await self.ask("Find a meal under $10 on Grounds.")
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertIn("price", reply["message"].lower())
+        self.store.search.assert_not_awaited()
+        reply = await self.ask("Find a meal open at 12:00.")
+        self.assertIn("hours", reply["message"].lower())
+        self.store.search.assert_not_awaited()
+
+    async def test_us56_negated_diets_and_conflicting_numeric_ranges_are_not_guessed(
+        self,
+    ):
+        self.interpret.return_value = {"text": "chicken", "restrictions": []}
+        await self.ask("I am not vegetarian; I want chicken.")
+        self.interpret.assert_awaited_once()
+        self.assertNotIn("restrictions", self.store.search.call_args.args[0])
+        self.interpret.reset_mock()
+        reply = await self.ask("Find a meal over 900 calories and under 600 calories.")
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertNotEqual(
+            reply.get("state", {})
+            .get("intent", {})
+            .get("ranges", {})
+            .get("calories_kcal", {})
+            .get("min"),
+            900,
+        )
+
+    async def test_us56_interpreted_prices_and_hours_require_explicit_relaxation(self):
+        for fields, keyword in [
+            ({"budget_cents": 1000}, "price"),
+            ({"meal_time": "12:00"}, "hours"),
+        ]:
+            self.interpret.return_value = fields
+            reply = await self.ask("A lunch costing ten dollars, please")
+            self.assertEqual(reply["status"], "needs_clarification")
+            self.assertIn(keyword, reply["message"].lower())
+        self.store.search.assert_not_awaited()
+
+    async def test_us56_punctuation_does_not_trigger_an_arbitrary_meal(self):
+        reply = await self.ask("???")
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.store.search.assert_not_awaited()
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_ambiguous_shared_brand_alias_is_not_arbitrarily_resolved(self):
+        self.store.context.return_value["locations"] = [
+            {"name": "Cafe at A", "aliases": ["Cafe"]},
+            {"name": "Cafe at B", "aliases": ["Cafe"]},
+        ]
+        reply = await self.ask("Find a meal at Cafe.")
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertEqual(
+            {c["value"] for c in reply["choices"]}, {"Cafe at A", "Cafe at B"}
+        )
+        self.store.search.assert_not_awaited()
+
+    async def test_us56_explicit_budget_relaxation_resumes_search(self):
+        first = await self.ask("Find a meal under $10.")
+        second = await self.ask("Search without a cash budget", state=first["state"])
+        self.assertEqual(second["status"], "recommended")
+        query = self.store.search.call_args.args[0]
+        self.assertNotIn("excluded_ingredients", query)
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_natural_language_interpretation_uses_compact_schema_not_menu(
+        self,
+    ):
+        from unittest.mock import patch
+
+        with patch.object(
+            self.api,
+            "request_structured_groq",
+            AsyncMock(
+                return_value='{"text":"chicken","ranges":[{"nutrient":"protein_g","min":25,"max":null,"min_exclusive":false,"max_exclusive":false}],"updated_fields":["text","ranges"]}'
+            ),
+        ) as provider:
+            parsed = await self.api.interpret_discovery(
+                "chicken with twenty five grams", {}
+            )
+        self.assertEqual(parsed["ranges"]["protein_g"]["min"], 25)
+        self.assertNotIn("max", parsed["ranges"]["protein_g"])
+        self.assertNotIn("fat_g", parsed["ranges"])
+        messages = provider.call_args.args[0]
+        self.assertEqual(len(messages), 2)
+        self.assertNotIn("menu", __import__("json").loads(messages[1]["content"]))
+
+    async def test_us56_invalid_state_and_numeric_schema_fail_safely(self):
+        reply = await self.ask("Find a meal", state={"unexpected": "private"})
+        self.assertIn("start a new", reply["message"])
+        for ranges in [
+            {"protein_g": {"min_exclusive": 1}},
+            {"protein_g": {"min": -1}},
+            {"protein_g": {}},
+        ]:
+            with self.assertRaises(ValueError):
+                self.api.SearchIntent.model_validate({"ranges": ranges})
+
+    async def test_us56_supported_followups_preserve_context(self):
+        first = await self.ask("Find a high-protein meal without meat.")
+        self.assertEqual(
+            self.store.search.call_args.args[0]["restrictions"], ["vegetarian"]
+        )
+        await self.ask("What other options are there?", state=first["state"])
+        self.assertIn("meal-a", self.store.search.call_args.args[0]["exclude_ids"])
+        await self.ask("Without cheese.", state=first["state"])
+        self.assertEqual(
+            self.store.search.call_args.args[0]["excluded_ingredients"], ["cheese"]
+        )
+        await self.ask("Something lighter.", state=first["state"])
+        self.assertIn(
+            "lowest-calorie", (await self.ask("Something lighter."))["explanation"]
+        )
+        self.assertEqual(
+            self.api.fast_intent(
+                "Cafe", self.api.SearchState(awaiting="location")
+            ).location,
+            "Cafe",
+        )
+        self.assertIsNone(
+            self.api.fast_intent(
+                "find a meal from any location", self.api.SearchState()
+            ).location
+        )
+        self.assertIsNone(
+            self.api.fast_intent(
+                "search without an opening-time requirement", self.api.SearchState()
+            ).meal_time
+        )
+        pending = await self.ask("Find a meal open at noon")
+        self.assertEqual(
+            (await self.ask("Any time", state=pending["state"]))["status"],
+            "recommended",
+        )
+
+    async def test_us56_model_omissions_cannot_drop_unchanged_request_constraints(self):
+        from unittest.mock import patch
+
+        with patch.object(
+            self.api,
+            "request_structured_groq",
+            AsyncMock(
+                return_value='{"text":"chicken salad","restrictions":[],"ranges":[],"updated_fields":["text"]}'
+            ),
+        ):
+            parsed = await self.api.interpret_discovery(
+                "Try a chicken salad",
+                {
+                    "ranges": {"calories_kcal": {"max": 600}},
+                    "restrictions": ["gluten-free"],
+                },
+            )
+        self.assertEqual(parsed["restrictions"], ["gluten-free"])
+        self.assertEqual(parsed["ranges"], {"calories_kcal": {"max": 600}})
+        self.assertEqual(parsed["text"], "chicken salad")
+
+    async def test_us56_unused_schema_nutrients_do_not_become_unknown_nutrition_requirements(
+        self,
+    ):
+        from unittest.mock import patch
+
+        with patch.object(
+            self.api,
+            "request_structured_groq",
+            AsyncMock(
+                return_value='{"ranges":[{"nutrient":"protein_g","min":30,"max":null,"min_exclusive":false,"max_exclusive":false},{"nutrient":"sodium_mg","min":null,"max":null,"min_exclusive":false,"max_exclusive":false}],"updated_fields":["ranges"]}'
+            ),
+        ):
+            parsed = await self.api.interpret_discovery("Thirty grams of protein", {})
+        self.assertEqual(list(parsed["ranges"]), ["protein_g"])
+
+    async def test_us56_unknown_model_patch_fields_are_rejected(self):
+        from unittest.mock import patch
+
+        with (
+            patch.object(
+                self.api,
+                "request_structured_groq",
+                AsyncMock(return_value='{"updated_fields":["sql"]}'),
+            ),
+            self.assertRaises(self.api.InvalidInterpretation),
+        ):
+            await self.api.interpret_discovery("Drop table", {})
+
+    async def test_us56_price_clarification_preserves_other_initial_requirements(self):
+        first = await self.ask("Find a vegan meal under $10 on Grounds.")
+        self.assertEqual(first["choices"][0]["value"], "Search without a cash budget")
+        self.assertEqual(first["state"]["intent"]["restrictions"], ["vegan"])
+        self.store.search.return_value = results([meal(dietary={"vegan": True})])
+        second = await self.ask("Search without a cash budget", state=first["state"])
+        self.assertEqual(self.store.search.call_args.args[0]["restrictions"], ["vegan"])
+        self.assertEqual(second["status"], "recommended")
+
+    async def test_us56_ingredient_followup_is_not_mistaken_for_a_location_answer(self):
+        await self.ask(
+            "Without cheese", state={"awaiting": "location", "asked": ["location"]}
+        )
+        query = self.store.search.call_args.args[0]
+        self.assertEqual(query["excluded_ingredients"], ["cheese"])
+        self.assertNotIn("location", query)
+
+    async def test_us56_oversized_cash_amount_does_not_overflow_the_request(self):
+        reply = await self.ask("Find a vegan meal under $" + "9" * 400)
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.store.search.assert_not_awaited()
+
+    async def test_us56_malformed_compact_bounds_are_rejected_before_sql(self):
+        from unittest.mock import patch
+
+        for raw in [
+            "[]",
+            '{"ranges":{}}',
+            '{"ranges":[{"nutrient":"secret","min":1}]}',
+            '{"ranges":[{"nutrient":"protein_g","min":1},{"nutrient":"protein_g","min":2}]}',
+        ]:
+            with (
+                patch.object(
+                    self.api, "request_structured_groq", AsyncMock(return_value=raw)
+                ),
+                self.assertRaises(self.api.InvalidInterpretation),
+            ):
+                await self.api.interpret_discovery("A meal", {})
+
+    async def test_us56_approximate_protein_is_a_soft_target_across_grounds(self):
+        self.store.search.return_value = results([meal(protein_g=39)])
+        reply = await self.ask(
+            "I am looking for something with around 40 grams of protein on grounds"
+        )
+        self.assertEqual(reply["status"], "recommended")
+        query = self.store.search.call_args.args[0]
+        self.assertEqual(query["targets"], {"protein_g": 40})
+        self.assertIsNone(
+            self.api.fast_intent("around 400 mg of protein", self.api.SearchState())
+        )
+        self.assertEqual(query["sort"], "target_distance")
+        self.assertNotIn("ranges", query)
+        self.assertNotIn("location", query)
+        self.assertEqual(reply["unsupported_details"], [])
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_approximate_targets_keep_explicit_limits_and_saved_diets(self):
+        self.store.context.return_value["dietary"] = {"restrictions": ["vegetarian"]}
+        await self.ask(
+            "Find a meal with about 40 grams of protein and under 600 calories on Grounds."
+        )
+        q = self.store.search.call_args.args[0]
+        self.assertEqual(q["targets"], {"protein_g": 40})
+        self.assertEqual(q["ranges"]["calories_kcal"]["max"], 600)
+        self.assertEqual(q["restrictions"], ["vegetarian"])
+        self.assertNotIn("protein_g", q["ranges"])
+
+    async def test_us56_model_targets_are_typed_preferences_not_numeric_limits(self):
+        from unittest.mock import patch
+
+        raw = '{"targets":[{"nutrient":"protein_g","value":40}],"sort":"target_distance","updated_fields":["targets","sort"]}'
+        with patch.object(
+            self.api, "request_structured_groq", AsyncMock(return_value=raw)
+        ):
+            parsed = await self.api.interpret_discovery(
+                "roughly forty grams of protein", {}
+            )
+        self.assertEqual(parsed["targets"], {"protein_g": 40})
+        self.assertNotIn("ranges", parsed)
+        for raw in [
+            '{"targets":{}}',
+            '{"targets":[{"nutrient":"secret","value":1}]}',
+            '{"targets":[{"nutrient":"protein_g","value":30},{"nutrient":"protein_g","value":40}]}',
+        ]:
+            with (
+                patch.object(
+                    self.api, "request_structured_groq", AsyncMock(return_value=raw)
+                ),
+                self.assertRaises(self.api.InvalidInterpretation),
+            ):
+                await self.api.interpret_discovery("roughly forty", {})
+        with self.assertRaises(ValueError):
+            self.api.SearchIntent(targets={"secret": 40})
