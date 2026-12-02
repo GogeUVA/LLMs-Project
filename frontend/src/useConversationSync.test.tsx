@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, afterEach, expect, it, vi } from "vitest";
 import { useConversationSync } from "./useConversationSync";
-import type { ConversationGateway, SavedChat } from "./conversationGateway";
+import type { SavedChat } from "./conversationGateway";
 const owner = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const saved: SavedChat = {
   id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
