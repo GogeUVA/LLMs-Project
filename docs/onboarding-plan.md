@@ -254,3 +254,33 @@ Before opening the PR, fetched main included the merged #40 greeting fix. The lo
 unpublished test commit was rebased onto that main without a merge commit. Its SHA
 is now `c64d70d`. Greeting regression tests use the same authenticated business-logic
 fixtures as the other feature tests; the greeting implementation is unchanged.
+
+## Signup/onboarding follow-up (#42): test checkpoint
+
+PR creation is on hold at the user's request. The #41 implementation remains staged
+and uncommitted; the #42 test files are separate, unstaged additions. No tour code,
+migration, or hosted auth setting has been changed during this checkpoint.
+
+The current account screen leaves the signup form visible with a confirmation
+status line. Signup callbacks target a hash route, and there is no onboarding
+controller or durable eligibility table. The proposed confirmation screen replaces
+the submitted form with a clear next step, resend and change-email actions. A
+query-based callback must handle restored sessions and expired links without
+rendering tokens or provider diagnostics. Confirmation settings remain unchanged.
+
+The new tests cover confirmation-required and immediate-session signup, confirmation
+return/sign-in handoff, resend failure, expired links, all four real tour screens,
+optional profile answers, example prompts that fill rather than submit chat,
+completion/skip/close/replay, saved progress, legacy users, account-switch isolation,
+and network failures. Gateway tests specify verified ownership, record validation,
+optimistic writes, and safe errors. SQL tests specify signup-created eligibility,
+owner RLS, state checks, stale-save rejection and anonymous denial.
+
+A temporary isolated PostgreSQL 14 fixture was started using already-installed
+binaries. The SQL test failed for the expected missing user_onboarding relation;
+the temporary server was stopped. This is local Red evidence, not hosted validation.
+Supabase management tools and a saved database connection are unavailable in this
+session. Hosted schema/redirect verification and migration application remain pending.
+
+Required commit order: finish the staged #41 feature commit, then commit the reviewed
+#42 tests before implementing the signup/tour changes. Do not open a PR yet.
