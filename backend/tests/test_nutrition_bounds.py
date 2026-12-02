@@ -3,7 +3,7 @@
 import unittest
 from unittest.mock import AsyncMock
 
-from fastapi.testclient import TestClient
+from authenticated_client import AuthenticatedTestClient as TestClient
 from pydantic import ValidationError
 
 from app import groq_interpreter, meal_requests

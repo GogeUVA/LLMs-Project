@@ -1,3 +1,4 @@
+import { useApiRequest } from "./apiRequest";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   defaultRatios,
@@ -48,6 +49,7 @@ export default function NutritionGoalEditor({
   onPendingChange,
   needsRecalculation,
 }: Props) {
+  const apiRequest = useApiRequest();
   const [opened, setOpened] = useState(!!value);
   const [editing, setEditing] = useState(false);
   const [mode, setMode] = useState<"estimate" | "custom">(
@@ -105,7 +107,7 @@ export default function NutritionGoalEditor({
       setPending(true);
       onPendingChange(true);
       try {
-        const response = await fetch("/api/nutrition/goals/calculate", {
+        const response = await apiRequest("/api/nutrition/goals/calculate", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body,
@@ -166,7 +168,7 @@ export default function NutritionGoalEditor({
         }
       }
     },
-    [onCalculated, onPendingChange],
+    [apiRequest, onCalculated, onPendingChange],
   );
 
   useEffect(() => {

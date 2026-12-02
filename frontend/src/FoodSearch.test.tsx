@@ -1,7 +1,7 @@
+import { render } from "./component.test-utils";
 import {
   act,
   fireEvent,
-  render,
   screen,
   waitFor,
   within,

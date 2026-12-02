@@ -28,10 +28,12 @@ const profile = {
 let onSession: (user: User | null, event?: AuthEvent) => void;
 const account = {
   getSession: vi.fn(),
+  getAccessToken: vi.fn(),
   subscribe: vi.fn(),
   signIn: vi.fn(),
   signUp: vi.fn(),
   signOut: vi.fn(),
+  resendConfirmation: vi.fn(),
   requestPasswordReset: vi.fn(),
   updatePassword: vi.fn(),
   loadProfile: vi.fn(),
@@ -65,6 +67,7 @@ beforeEach(() => {
   Object.values(account).forEach((mock) => mock.mockReset());
   onSession = () => {};
   account.getSession.mockResolvedValue(null);
+  account.getAccessToken.mockResolvedValue("fixture-user-token");
   account.subscribe.mockImplementation((listener) => {
     onSession = listener;
     return vi.fn();
@@ -165,7 +168,7 @@ describe("issue #24 accounts and synced profiles", () => {
     enterCredentials();
     fireEvent.click(screen.getByRole("button", { name: "Create account" }));
     expect(
-      await screen.findByText("Check your email to confirm your account."),
+      await screen.findByRole("heading", { name: "Check your email" }),
     ).toBeVisible();
     expect(account.signUp).toHaveBeenCalledWith(
       user.email,
@@ -367,7 +370,7 @@ describe("issue #24 accounts and synced profiles", () => {
 });
 
 describe("issue #37 account recovery and safe failures", () => {
-  it("restores a usable guest page when session restoration fails", async () => {
+  it("restores a public landing page when session restoration fails", async () => {
     account.getSession.mockRejectedValue(new Error("private diagnostic"));
     render(<App account={account} />);
     expect(
@@ -376,7 +379,9 @@ describe("issue #37 account recovery and safe failures", () => {
       ),
     ).toBeVisible();
     expect(
-      screen.getByRole("heading", { name: "Find a meal on Grounds" }),
+      screen.getByRole("heading", {
+        name: "Find meals for your day on Grounds.",
+      }),
     ).toBeVisible();
   });
   it("shows a safe sign-out error without clearing the signed-in profile", async () => {
@@ -513,4 +518,20 @@ it("issue #37 opens and closes logging for an authenticated chat recommendation"
   fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   vi.unstubAllGlobals();
+});
+
+it("issue #42 can reveal a password without changing it and conceals it when switching forms", async () => {
+  openAccount();
+  const password = await screen.findByLabelText("Password");
+  fireEvent.change(password, { target: { value: "private-test-password" } });
+  expect(password).toHaveAttribute("type", "password");
+  fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+  expect(password).toHaveAttribute("type", "text");
+  expect(password).toHaveValue("private-test-password");
+  fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
+  expect(password).toHaveAttribute("type", "password");
+  fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+  fireEvent.click(screen.getByRole("button", { name: "Create account" }));
+  expect(screen.getByLabelText("Password")).toHaveAttribute("type", "password");
+  expect(screen.getByLabelText("Password")).toHaveValue("");
 });

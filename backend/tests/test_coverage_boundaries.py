@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 from unittest.mock import AsyncMock, patch
 
 import httpx
+from authenticated_client import AuthenticatedTestClient as TestClient
 from fastapi import HTTPException
-from fastapi.testclient import TestClient
 from pydantic import ValidationError
 from starlette.requests import Request
 

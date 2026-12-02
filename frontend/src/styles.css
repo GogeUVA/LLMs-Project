@@ -1,3 +1,5 @@
+@import "./entry.css";
+
 :root {
   --navy: #232d4b;
   --orange: #e57200;
@@ -466,44 +468,27 @@ button:disabled {
   align-items: center;
   flex-wrap: wrap;
 }
-.header-account {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+.profile-account {
+  max-width: 46rem;
+  margin-block: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
 }
-.account-page {
-  max-width: 30rem;
-}
-.account-form {
-  display: grid;
-  gap: 1rem;
-}
-.account-form label {
-  display: grid;
-  gap: 0.35rem;
-}
-.account-form input {
+.account-signout {
   min-height: 44px;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--control);
-  border-radius: var(--radius);
-  font: inherit;
-  width: 100%;
-}
-.account-form > button {
-  justify-self: start;
-}
-.account-form p {
-  margin: 0;
-}
-.account-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.account-options button {
-  color: var(--navy);
+  padding: 0.6rem 1rem;
   background: var(--white);
+  color: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.account-signout:hover {
+  background: var(--surface);
+}
+.account-signout:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 .profile-import {
   margin-block: 1rem;
@@ -1064,5 +1049,325 @@ button:disabled {
   }
   .food-nutrition-preview {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Public homepage styles are scoped away from the signed-in workspace. */
+[data-public] .site-header {
+  background: var(--white);
+  color: var(--navy);
+  border-bottom: 1px solid var(--line);
+}
+[data-public] .header-inner {
+  max-width: 80rem;
+  min-height: 80px;
+}
+[data-public] .wordmark {
+  font-size: 1.25rem;
+  letter-spacing: -0.04em;
+}
+[data-public] .site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+[data-public] .public-signin,
+[data-public] .public-signup {
+  justify-content: center;
+  padding-inline: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-transform: capitalize;
+}
+[data-public] .public-signup {
+  color: var(--white);
+  background: var(--navy);
+  border-color: var(--navy);
+}
+[data-public] .public-signup:hover {
+  background: #364468;
+}
+.home-page[data-public] main {
+  display: block;
+  height: auto;
+  max-width: 80rem;
+}
+.landing {
+  width: 100%;
+  padding: 0;
+}
+.home-page[data-public] main {
+  max-width: none;
+  padding-inline: 0;
+}
+.landing-hero {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  text-align: center;
+}
+.landing-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+.landing-hero h1 {
+  position: relative;
+  font-size: clamp(2.25rem, 4.2vw, 3.4rem);
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.hero-reservation {
+  display: block;
+  visibility: hidden;
+}
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+}
+.hero-morph {
+  margin-inline: 0.06em;
+  display: inline-block;
+  position: relative;
+  color: #bd5700;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.hero-morph canvas {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-morph[data-ready="true"] canvas {
+  display: block;
+}
+.hero-morph[data-ready="true"] .hero-morph-text {
+  visibility: hidden;
+}
+.landing-description {
+  max-width: 36rem;
+  margin: 1.5rem auto;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.landing-primary,
+.landing-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.5rem;
+  min-height: 52px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 650;
+}
+.landing-primary {
+  color: var(--white);
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  box-shadow: 0 3px 0 var(--orange);
+}
+.landing-primary:hover {
+  background: #364468;
+}
+.orbit-stage {
+  position: relative;
+  isolation: isolate;
+  height: calc(100svh - 80px);
+  min-height: 680px;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  background: var(--white);
+}
+.orbit-stage[data-dragging] {
+  cursor: grabbing;
+}
+.orbit-ring {
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 50%;
+  top: 50%;
+}
+.orbit-card {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  text-decoration: none;
+  color: var(--navy);
+  will-change: transform;
+  cursor: pointer;
+  user-select: none;
+}
+.orbit-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10%;
+  background: transparent;
+  overflow: hidden;
+}
+.orbit-art svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orbit-open {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  translate: -50%;
+  padding: 0.25rem 0.55rem;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  opacity: 0;
+}
+.orbit-card[data-active] .orbit-open {
+  opacity: 1;
+}
+.orbit-content {
+  position: absolute;
+  z-index: 400;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(960px, 92vw);
+  cursor: auto;
+}
+.orbit-content .landing-eyebrow {
+  margin-bottom: 1rem;
+}
+.landing-balance {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  color: var(--white);
+  background: var(--navy);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  margin: 2rem auto 0;
+  max-width: 76rem;
+  border-radius: 6px;
+  border-top: 4px solid var(--orange);
+}
+.landing-balance .landing-eyebrow {
+  color: #cbd2e1;
+}
+.balance-statement h2 {
+  margin: 0;
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+}
+.balance-statement h2 span {
+  color: #ffa34d;
+}
+.balance-details {
+  align-self: center;
+}
+.balance-details > div {
+  padding-block: 1.25rem;
+  border-top: 1px solid #5b657e;
+}
+.balance-details h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+.balance-details p {
+  font-size: 1rem;
+  color: #d9deea;
+  line-height: 1.7;
+  margin: 0;
+}
+.landing-secondary {
+  color: var(--navy);
+  background: var(--white);
+  margin-top: 0.75rem;
+}
+.landing-secondary:hover {
+  background: #e8ecf4;
+}
+.landing-footer {
+  max-width: 76rem;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 2rem;
+}
+.landing-footer p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+@media (max-width: 700px) {
+  [data-public] .header-inner {
+    min-height: 72px;
+  }
+  .orbit-stage {
+    height: calc(100svh - 72px);
+    min-height: 800px;
+  }
+  .landing-hero h1 {
+    font-size: clamp(2.15rem, 9.8vw, 3rem);
+  }
+  .hero-leading,
+  .hero-trailing {
+    display: block;
+  }
+  .landing-description {
+    font-size: 1rem;
+    max-width: 26rem;
+    margin-block: 1.25rem;
+  }
+  .landing-balance {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-inline: 1rem;
+  }
+  .balance-statement h2 {
+    font-size: clamp(3rem, 11vw, 4.5rem);
+  }
+  .landing-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-inline: 1rem;
+  }
+}
+@media (max-width: 400px) {
+  [data-public] .header-inner {
+    gap: 0.4rem;
+    padding-inline: 1rem;
+  }
+  [data-public] .wordmark {
+    font-size: 1.05rem;
+  }
+  [data-public] .public-signin,
+  [data-public] .public-signup {
+    padding-inline: 0.75rem;
+    font-size: 0.85rem;
   }
 }

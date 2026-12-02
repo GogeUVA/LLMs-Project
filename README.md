@@ -23,6 +23,7 @@ npm ci
 Start the backend from the repository root:
 
 Set `GROQ_API_KEY` for meal recommendations and `USDA_API_KEY` for food search.
+Configure Supabase for account access using [account setup](docs/accounts.md).
 
 ```sh
 .venv/bin/python -m uvicorn app.main:app --app-dir backend --reload

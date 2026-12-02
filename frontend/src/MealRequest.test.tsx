@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render } from "./component.test-utils";
+import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import App from "./App";
+import MealRequest from "./MealRequest";
 
 const fetchRequest = vi.fn();
 
@@ -25,7 +26,7 @@ function enterRequest(text: string) {
 
 describe("issue #2 meal request", () => {
   it("uses an accessible icon control and disables it for an empty draft", () => {
-    render(<App />);
+    render(<MealRequest />);
     const send = screen.getByRole("button", { name: "Send message" });
     expect(send).toBeDisabled();
     expect(send).toHaveTextContent(/^$/);
@@ -43,7 +44,7 @@ describe("issue #2 meal request", () => {
           );
         }),
     );
-    render(<App />);
+    render(<MealRequest />);
     enterRequest("Lunch under $10");
     fireEvent.click(screen.getByRole("button", { name: "Stop response" }));
     expect(await screen.findByText("Response stopped.")).toBeVisible();
@@ -63,7 +64,7 @@ describe("issue #2 meal request", () => {
         unsupported_details: [],
       }),
     });
-    render(<App />);
+    render(<MealRequest />);
     enterRequest("Lunch under $10");
     expect(await screen.findByText("$10.00")).toBeVisible();
     expect(fetchRequest).toHaveBeenCalledTimes(1);
@@ -86,7 +87,7 @@ describe("issue #2 meal request", () => {
         unsupported_details: [],
       }),
     });
-    render(<App />);
+    render(<MealRequest />);
     enterRequest("Lunch near the library");
     expect(await screen.findByText("Which dining location?")).toBeVisible();
     expect(screen.getByText("Lunch near the library")).toBeVisible();
@@ -108,7 +109,7 @@ describe("issue #2 meal request", () => {
   });
 
   it("does not send a whitespace-only request", () => {
-    render(<App />);
+    render(<MealRequest />);
     enterRequest("   ");
     expect(fetchRequest).not.toHaveBeenCalled();
   });
@@ -133,7 +134,7 @@ describe("issue #3 request progress", () => {
             });
         }),
     );
-    render(<App />);
+    render(<MealRequest />);
 
     enterRequest("Lunch under $10");
 
@@ -159,7 +160,7 @@ describe("issue #3 request progress", () => {
           rejectRequest = reject;
         }),
     );
-    render(<App />);
+    render(<MealRequest />);
     enterRequest("Lunch under $10");
     expect(screen.getByText("Sending…")).toHaveAttribute("role", "status");
 
@@ -184,7 +185,7 @@ describe("issue #37 chat session boundaries", () => {
         unsupported_details: [],
       }),
     });
-    render(<App />);
+    render(<MealRequest />);
     enterRequest("lunch");
     await screen.findByText("Here’s what I have for your meal.");
     fireEvent.click(screen.getByRole("button", { name: "New chat" }));
@@ -206,7 +207,7 @@ describe("issue #37 chat session boundaries", () => {
         unsupported_details: [],
       }),
     });
-    render(<App />);
+    render(<MealRequest />);
     const input = screen.getByRole("textbox", { name: "Describe your meal" });
     fireEvent.submit(input.closest("form")!);
     expect(screen.getByText("Describe the meal you want.")).toBeVisible();
@@ -222,7 +223,7 @@ describe("issue #37 chat session boundaries", () => {
       ok: true,
       json: async () => ({ status: "unrecognized" }),
     });
-    render(<App />);
+    render(<MealRequest />);
     enterRequest("lunch");
     await screen.findByRole("button", { name: "Retry" });
     enterRequest("dinner");
@@ -237,7 +238,7 @@ describe("issue #37 chat session boundaries", () => {
         reason: "no_match",
       }),
     });
-    render(<App />);
+    render(<MealRequest />);
     for (let index = 0; index < 20; index++) {
       enterRequest(`meal ${index}`);
       await screen.findByText(`meal ${index}`);

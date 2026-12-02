@@ -4,7 +4,7 @@ import importlib
 import unittest
 from unittest.mock import AsyncMock
 
-from fastapi.testclient import TestClient
+from authenticated_client import AuthenticatedTestClient as TestClient
 
 from app import meal_requests
 from app.main import app
