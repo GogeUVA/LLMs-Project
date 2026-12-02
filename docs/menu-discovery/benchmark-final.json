@@ -1,0 +1,78 @@
+{
+  "migration": "008_menu_query_validation",
+  "samples_note": "Warm PostgreSQL 14 local RPC; 10 samples/scenario; frontend/browser test jobs ran during part of this benchmark. Excludes auth/network/construction/inference/rendering.",
+  "results": [
+    {
+      "scale": 1,
+      "p50_ms": 5.786,
+      "p95_ms": 6.683,
+      "p99_ms": 6.987,
+      "samples": 10,
+      "scenario": "broad"
+    },
+    {
+      "scale": 1,
+      "p50_ms": 2.608,
+      "p95_ms": 2.902,
+      "p99_ms": 2.968,
+      "samples": 10,
+      "scenario": "location-protein"
+    },
+    {
+      "scale": 1,
+      "p50_ms": 5.015,
+      "p95_ms": 10.237,
+      "p99_ms": 10.42,
+      "samples": 10,
+      "scenario": "vegetarian"
+    },
+    {
+      "scale": 10,
+      "p50_ms": 52.272,
+      "p95_ms": 89.647,
+      "p99_ms": 106.041,
+      "samples": 10,
+      "scenario": "broad"
+    },
+    {
+      "scale": 10,
+      "p50_ms": 10.061,
+      "p95_ms": 10.708,
+      "p99_ms": 10.809,
+      "samples": 10,
+      "scenario": "location-protein"
+    },
+    {
+      "scale": 10,
+      "p50_ms": 21.504,
+      "p95_ms": 23.653,
+      "p99_ms": 23.952,
+      "samples": 10,
+      "scenario": "vegetarian"
+    },
+    {
+      "scale": 100,
+      "p50_ms": 320.119,
+      "p95_ms": 321.615,
+      "p99_ms": 321.769,
+      "samples": 10,
+      "scenario": "broad"
+    },
+    {
+      "scale": 100,
+      "p50_ms": 32.836,
+      "p95_ms": 35.046,
+      "p99_ms": 35.357,
+      "samples": 10,
+      "scenario": "location-protein"
+    },
+    {
+      "scale": 100,
+      "p50_ms": 138.162,
+      "p95_ms": 139.878,
+      "p99_ms": 140.088,
+      "samples": 10,
+      "scenario": "vegetarian"
+    }
+  ]
+}

@@ -8,7 +8,7 @@ from functools import partial
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from .dietary import DietaryRequirements
@@ -19,12 +19,13 @@ from .groq_interpreter import (
     interpret_with_groq,
 )
 from .location_matching import resolve_location
+from .meal_discovery import SearchState, discover
+from .menu_store import MenuUnavailable, get_discovery_store
 from .recommendations import (
     Recommendation,
     RecommendationFailure,
     Recommender,
     get_recommender,
-    load_menu,
     recommend_meal,
 )
 
@@ -43,6 +44,8 @@ class MealRequest(BaseModel):
     text: Annotated[str, Field(max_length=2000)]
     dietary: DietaryRequirements = Field(default_factory=DietaryRequirements)
     recommend: bool = False
+    discovery: bool = False
+    state: SearchState | None = None
     excluded_meal_ids: list[Annotated[str, Field(min_length=1, max_length=200)]] = (
         Field(default_factory=list, max_length=20)
     )
@@ -103,12 +106,12 @@ class ReviewedRequest(StrictModel):
 MealReply = ReviewedRequest | Recommendation | RecommendationFailure
 
 
-def get_menu(request: MealRequest) -> list[dict] | None:
-    if not request.recommend:
+async def get_menu(request: MealRequest, http_request: Request) -> list[dict] | None:
+    if not request.recommend or request.discovery:
         return []
     try:
-        return load_menu()
-    except (OSError, ValueError, KeyError, TypeError):
+        return await get_discovery_store(http_request).legacy_menu()
+    except (MenuUnavailable, HTTPException, ValueError, KeyError, TypeError):
         return None
 
 
@@ -257,6 +260,35 @@ async def interpret_request(
     recommender: Annotated[Recommender, Depends(get_recommender)],
     menu: Annotated[list[dict] | None, Depends(get_menu)],
 ) -> MealReply | StreamingResponse:
+    if request.discovery:
+
+        async def discovery_events():
+            yield json.dumps({"type": "progress", "stage": "searching"}) + "\n"
+            try:
+                reply = await discover(
+                    text=request.text,
+                    state=request.state.model_dump(mode="json")
+                    if request.state
+                    else None,
+                    store=get_discovery_store(http_request),
+                )
+            except HTTPException:
+                reply = {
+                    "status": "recommendation_failed",
+                    "reason": "model_unavailable",
+                }
+            yield json.dumps({"type": "reply", "reply": reply}) + "\n"
+
+        if http_request.headers.get("accept") == "application/x-ndjson":
+            return StreamingResponse(
+                discovery_events(),
+                media_type="application/x-ndjson",
+                headers={"Cache-Control": "no-store"},
+            )
+        async for event in discovery_events():
+            data = json.loads(event)
+            if data["type"] == "reply":
+                return JSONResponse(data["reply"])
     if http_request.headers.get("accept") == "application/x-ndjson":
         return StreamingResponse(
             stream_review(request, interpreter, recommender, menu),

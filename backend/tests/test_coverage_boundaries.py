@@ -175,20 +175,28 @@ class ProviderBoundaryTests(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_us37_request_dependency_and_missing_menu(self):
+        http_request = Request({"type": "http", "headers": []})
         self.assertEqual(
-            meal_requests.get_menu(meal_requests.MealRequest(text="lunch")), []
+            await meal_requests.get_menu(
+                meal_requests.MealRequest(text="lunch"), http_request
+            ),
+            [],
         )
-        with patch.object(meal_requests, "load_menu", return_value=[{"id": "fixture"}]):
+        store = AsyncMock()
+        store.legacy_menu.return_value = [{"id": "fixture"}]
+        with patch.object(meal_requests, "get_discovery_store", return_value=store):
             self.assertEqual(
-                meal_requests.get_menu(
-                    meal_requests.MealRequest(text="lunch", recommend=True)
+                await meal_requests.get_menu(
+                    meal_requests.MealRequest(text="lunch", recommend=True),
+                    http_request,
                 ),
                 [{"id": "fixture"}],
             )
-        with patch.object(meal_requests, "load_menu", side_effect=ValueError):
+            store.legacy_menu.side_effect = ValueError
             self.assertIsNone(
-                meal_requests.get_menu(
-                    meal_requests.MealRequest(text="lunch", recommend=True)
+                await meal_requests.get_menu(
+                    meal_requests.MealRequest(text="lunch", recommend=True),
+                    http_request,
                 )
             )
         interpreter = meal_requests.get_interpreter()

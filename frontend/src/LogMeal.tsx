@@ -43,7 +43,7 @@ export function snapshotMenuItem(
     source: "campus",
     sourceId: meal.id,
     name: meal.name,
-    serving: `${serving.amount} ${serving.unit}`,
+    serving: meal.serving_description || `${serving.amount} ${serving.unit}`,
     nutrients,
   };
 }

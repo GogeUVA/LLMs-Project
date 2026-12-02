@@ -1,0 +1,1249 @@
+Location,Menu item,Variant,Row type,Serving size,Calories (kcal),Protein (g),Carbohydrates (g),Total fat (g),Saturated fat (g),Fiber (g),Total sugar (g),Sodium (mg)
+Otto Turkish Street Food,Chicken Pasta Platter,Chicken doner,Menu item,~400 g,820,44,89,32,7,6,12,1450
+Otto Turkish Street Food,Istanbowl,Chicken,Menu item,1 menu serving; weight not stated,610,39,68,20,4,7,13,800
+Otto Turkish Street Food,Istanbowl,Beef,Menu item,1 menu serving; weight not stated,650,36,69,26,8,7,13,840
+Otto Turkish Street Food,Istanbowl,Falafel,Menu item,1 menu serving; weight not stated,620,17,88,24,4,13,14,760
+Otto Turkish Street Food,Veggie Bowl (With Free Drink),Bowl only,Menu item,1 bowl; weight not stated,760,24,96,31,5,18,8,1250
+Otto Turkish Street Food,Veggie Bowl (With Free Drink),With regular soda,Menu item,1 bowl + 12 fl oz soda,910,24,136,31,5,18,48,1280
+Otto Turkish Street Food,Loaded Fries,No protein,Menu item,1 order; weight not stated,650,12,58,42,10.5,5,2,1050
+Otto Turkish Street Food,Loaded Fries,Chicken,Menu item,1 order; weight not stated,870,43,61,51,13,5,3,1570
+Otto Turkish Street Food,Loaded Fries,Beef chili,Menu item,1 order; weight not stated,910,40,62,57,16.5,5,3,1610
+Otto Turkish Street Food,Loaded Fries,Falafel,Supplemental option,1 order; weight not stated,880,20,81,55,12.5,11,4,1530
+Otto Turkish Street Food,Classic Wrap,Guide default,Menu item,1 wrap; weight not stated,430,13,66,14,2.5,11,10,1000
+Otto Turkish Street Food,Classic Wrap,Chicken,Supplemental option,1 wrap + assumed protein portion,650,44,69,23,5,11,11,1520
+Otto Turkish Street Food,Classic Wrap,Beef,Supplemental option,1 wrap + assumed protein portion,690,41,70,29,8.5,11,11,1560
+Otto Turkish Street Food,Classic Wrap,Falafel,Supplemental option,1 wrap + assumed protein portion,660,21,89,27,4.5,17,12,1480
+Otto Turkish Street Food,Alaturca Wrap,Guide default,Menu item,1 wrap; weight not stated,760,41,79,30,7,6,7,1900
+Otto Turkish Street Food,Ottobun Pita Sandwich,Chicken,Menu item,~300‚Äì350 g,650,39,66,25,5,8,8,1300
+Otto Turkish Street Food,Ottobun Pita Sandwich,Beef,Menu item,~300‚Äì350 g,690,36,67,31,9,8,8,1340
+Otto Turkish Street Food,Ottobun Pita Sandwich,Falafel,Menu item,~300‚Äì350 g,660,16,86,29,5,14,9,1260
+Otto Turkish Street Food,Turkish Hummus With Pita Chips,Guide Hummus & Pita proxy,Menu item,1 order; weight not stated,340,11,52,11,1.5,6,2,630
+Otto Turkish Street Food,Drink,Regular soda,Supplemental option,12 fl oz,150,0,40,0,0,0,40,30
+Got Dumplings,Solo Dumplings,Pork,Menu item,5 pieces assumed; official count unstated,420,18,43,20,6,2,3,800
+Got Dumplings,Solo Dumplings,Chicken,Menu item,5 pieces assumed; official count unstated,375,19,42,15,3,2,3,800
+Got Dumplings,Solo Dumplings,Tofu,Menu item,5 pieces assumed; official count unstated,280,10,39,9,1.5,3,3,650
+Got Dumplings,Solo Dumplings,Steamed pork,Menu item,5 pieces assumed; official count unstated,300,16,40,9,3,2,3,700
+Got Dumplings,Solo Dumplings,Steamed chicken,Menu item,5 pieces assumed; official count unstated,260,17,37,5,1,2,3,700
+Got Dumplings,Solo Dumplings,Shrimp & chive,Supplemental option,5 pieces assumed,300,15,42,8,2,2,3,750
+Got Dumplings,Sides,Peanut noodles,Menu item,~140 g,290,9,36,12,2,3,4,540
+Got Dumplings,Sides,Fried rice,Menu item,~150 g,220,5,35,7,1.5,1,2,500
+Got Dumplings,Sides,Edamame,Menu item,~75 g shelled,90,8,7,4,0.5,4,2,150
+Got Dumplings,Sides,Seaweed salad,Menu item,~80 g,70,1,11,3,0.5,2,6,350
+Got Dumplings,Sides,Kimchi,Menu item,~100 g,40,2,7,0.5,0,2,3,650
+Got Dumplings,Sides,Steamed rice,Menu item,~150 g,195,4,42,0.5,0,1,0,5
+Got Dumplings,Dumpling dipping sauce,Soy-based assumption,Supplemental option,1 tbsp / 15 mL,15,1,2,0,0,0,1,600
+Got Dumplings,5-Piece Dumplings & 1 Side,Pork + Fried rice,Menu item,5 dumplings + 1 side(s) + 1 tbsp sauce,655,24,80,27,7.5,3,6,1900
+Got Dumplings,5-Piece Dumplings & 1 Side,Chicken + Fried rice,Menu item,5 dumplings + 1 side(s) + 1 tbsp sauce,610,25,79,22,4.5,3,6,1900
+Got Dumplings,5-Piece Dumplings & 1 Side,Tofu + Fried rice,Menu item,5 dumplings + 1 side(s) + 1 tbsp sauce,515,16,76,16,3,4,6,1750
+Got Dumplings,5-Piece Dumplings & 1 Side,Steamed pork + Fried rice,Menu item,5 dumplings + 1 side(s) + 1 tbsp sauce,535,22,77,16,4.5,3,6,1800
+Got Dumplings,5-Piece Dumplings & 1 Side,Steamed chicken + Fried rice,Menu item,5 dumplings + 1 side(s) + 1 tbsp sauce,495,23,74,12,2.5,3,6,1800
+Got Dumplings,5-Piece Dumplings & 1 Side,Shrimp & chive + Fried rice,Menu item,5 dumplings + 1 side(s) + 1 tbsp sauce,535,21,79,15,3.5,3,6,1850
+Got Dumplings,5-Piece Dumplings & 2 Sides,Pork + Fried rice + Seaweed salad,Menu item,5 dumplings + 2 side(s) + 1 tbsp sauce,725,25,91,30,8,5,12,2250
+Got Dumplings,5-Piece Dumplings & 2 Sides,Chicken + Fried rice + Seaweed salad,Menu item,5 dumplings + 2 side(s) + 1 tbsp sauce,680,26,90,25,5,5,12,2250
+Got Dumplings,5-Piece Dumplings & 2 Sides,Tofu + Fried rice + Seaweed salad,Menu item,5 dumplings + 2 side(s) + 1 tbsp sauce,585,17,87,19,3.5,6,12,2100
+Got Dumplings,5-Piece Dumplings & 2 Sides,Steamed pork + Fried rice + Seaweed salad,Menu item,5 dumplings + 2 side(s) + 1 tbsp sauce,605,23,88,19,5,5,12,2150
+Got Dumplings,5-Piece Dumplings & 2 Sides,Steamed chicken + Fried rice + Seaweed salad,Menu item,5 dumplings + 2 side(s) + 1 tbsp sauce,565,24,85,15,3,5,12,2150
+Got Dumplings,5-Piece Dumplings & 2 Sides,Shrimp & chive + Fried rice + Seaweed salad,Menu item,5 dumplings + 2 side(s) + 1 tbsp sauce,605,22,90,18,4,5,12,2200
+Got Dumplings,*New* House Drinks,Thai tea,Menu item,~16‚Äì20 fl oz; size unknown,350,4,59,11,7,0,55,110
+Got Dumplings,*New* House Drinks,Mango lemonade,Menu item,~16‚Äì20 fl oz; size unknown,390,0,98,0,0,0,92,15
+Got Dumplings,*New* House Drinks,Peach lemonade,Menu item,~16‚Äì20 fl oz; size unknown,320,0,80,0,0,0,75,15
+Got Dumplings,Drinks,Orange Gatorade example,Menu item,20 fl oz assumed,140,0,36,0,0,0,34,270
+Rookies,Vanilla,Ice cream,Menu item,~120 g (one generous scoop),280,5,28,16,11,0,26,60
+Rookies,Espresso Chip,Ice cream,Menu item,~120 g (one generous scoop),280,5,31,16,10,1,27,80
+Rookies,Chocolate,Ice cream,Menu item,~120 g (one generous scoop),260,5,28,16,10,1,26,60
+Rookies,Black Raspberry,Ice cream,Menu item,~120 g (one generous scoop),250,4,31,12,8,1,28,65
+Rookies,Strawberry,Ice cream,Menu item,~120 g (one generous scoop),240,4,30,12,8,1,28,65
+Rookies,S'mores,Ice cream,Menu item,~120 g (one generous scoop),310,5,38,15,9,1,32,125
+Rookies,Vegan- Coconut Chip,Ice cream,Menu item,~120 g (one generous scoop),300,3,32,19,15,2,26,75
+Rookies,Cookies & Cream,Ice cream,Menu item,~120 g (one generous scoop),310,5,35,17,10,1,29,130
+Rookies,Cookies & Dough,Ice cream,Menu item,~120 g (one generous scoop),320,5,37,17,10,1,30,125
+Rookies,Ice Cream Sandwich,Default example,Menu item,1 order,760,11,94,38,23,2,64,340
+Rookies,Affogato,Default example,Menu item,1 order,285,5,29,16,11,0,26,65
+Rookies,Ice Cream Sandwich (Half),Default example,Menu item,1 order,380,5.5,47,19,11.5,1,32,170
+Rookies,Cookie & A Scoop,Default example,Menu item,1 order,520,8,61,27,17,1,45,200
+Rookies,The O.G,Default example,Menu item,1 order,760,11,94,38,23,2,64,340
+Rookies,Go-To,Default example,Menu item,1 order,760,11,97,38,22,3,65,360
+Rookies,Shortcake,Default example,Menu item,1 order,680,8,94,32,18,1,62,325
+Rookies,Crinkleberry,Default example,Menu item,1 order,710,8,99,32,18,1,68,305
+Rookies,Blondie,Default example,Menu item,1 order,740,11,96,36,21,2,64,360
+Rookies,Single Cookie,Chocolate chip-style proxy,Menu item,1 cookie (~54 g),240,3,33,11,6,1,19,140
+Rookies,Half Dozen,Chocolate chip-style proxy,Menu item,6 cookies (~324 g),1440,18,198,66,36,6,114,840
+Rookies,Dozen,Chocolate chip-style proxy,Menu item,12 cookies (~648 g),2880,36,396,132,72,12,228,1680
+Rookies,Single Cookie Vegan,Chocolate chip-style proxy,Menu item,1 cookie (~54‚Äì57 g),250,3,35,12,5,1,20,120
+Rookies,Single Cookie Gluten Free,Chocolate chip-style proxy,Menu item,1 cookie (~54 g),240,3,34,11,5,1,19,150
+Rookies,3 Cookies & 12oz Milk,Whole dairy milk assumed,Menu item,3 cookies + 12 fl oz milk,945,21,117,45,24.8,3,75,577.5
+Rookies,3 Cookies & 16oz Milk,Whole dairy milk assumed,Menu item,3 cookies + 16 fl oz milk,1020,25,123,49,27,3,81,630
+Rookies,3 Gluten Free Cookies & 12oz Milk,Whole dairy milk assumed,Menu item,3 cookies + 12 fl oz milk,945,21,120,45,21.8,3,75,607.5
+Rookies,3 Gluten Free Cookies & 16oz Milk,Whole dairy milk assumed,Menu item,3 cookies + 16 fl oz milk,1020,25,126,49,24,3,81,660
+Rookies,3 Vegan Cookies & 12oz Milk,Whole dairy milk assumed,Menu item,3 cookies + 12 fl oz milk,975,21,123,48,21.8,3,78,517.5
+Rookies,3 Vegan Cookies & 16oz Milk,Whole dairy milk assumed,Menu item,3 cookies + 16 fl oz milk,1050,25,129,52,24,3,84,570
+Rookies,Cookie Skillet,Cookie only,Menu item,~150 g,666.7,8.3,91.7,30.6,16.7,2.8,52.8,388.9
+Rookies,Brewed Coffee 12oz,Standard example,Menu item,12 fl oz,5,0,0,0,0,0,0,10
+Rookies,Brewed Coffee 16oz,Standard example,Menu item,16 fl oz,5,0,0,0,0,0,0,15
+Rookies,Doppio,Standard example,Menu item,2 fl oz,5,0,1,0,0,0,0,10
+Rookies,Americano,Standard example,Menu item,~12‚Äì16 fl oz,10,0,2,0,0,0,0,15
+Rookies,Latte 12oz,Standard example,Menu item,12 fl oz,150,10,15,6,3.5,0,14,135
+Rookies,Latte 16oz,Standard example,Menu item,16 fl oz,190,13,19,7,4.5,0,18,170
+Rookies,Cappuccino 12oz,Standard example,Menu item,12 fl oz,100,7,10,4,2.5,0,9,100
+Rookies,Cappuccino 16oz,Standard example,Menu item,16 fl oz,140,9,14,5,3,0,12,125
+Rookies,Numi Hot Tea 12oz,Standard example,Menu item,12 fl oz,0,0,0,0,0,0,0,0
+Rookies,Numi Hot Tea 16oz,Standard example,Menu item,16 fl oz,0,0,0,0,0,0,0,0
+Rookies,Hot Chocolate 12oz,Standard example,Menu item,12 fl oz,280,10,34,12,8,2,29,125
+Rookies,Hot Chocolate 16oz,Standard example,Menu item,16 fl oz,370,14,45,16,10,4,37,170
+Rookies,Iced Latte 12oz,Standard example,Menu item,12 fl oz,100,6,10,4,2.5,0,9,90
+Rookies,Iced Latte 16oz,Standard example,Menu item,16 fl oz,130,8,13,4.5,2.5,0,11,115
+Rookies,Iced Doppio,Standard example,Menu item,2 shots + ice,5,0,1,0,0,0,0,10
+Rookies,Iced Americano,Standard example,Menu item,~12‚Äì16 fl oz,10,0,2,0,0,0,0,15
+Rookies,Chocolate Milk 12oz,Standard example,Menu item,12 fl oz,285,12,45,7,4.5,2,39,270
+Rookies,Chocolate Milk 16oz,Standard example,Menu item,16 fl oz,380,16,60,9,6,2,52,360
+Rookies,Iced Coffee 12oz,Standard example,Menu item,12 fl oz,5,0,0,0,0,0,0,10
+Rookies,Iced Coffee 16oz,Standard example,Menu item,16 fl oz,5,0,0,0,0,0,0,15
+Rookies,Aquafina Water,Plain,Menu item,1 bottle,0,0,0,0,0,0,0,0
+Rookies,Celsius of Choice,Sparkling Orange example,Menu item,12 fl oz,10,0,2,0,0,0,0,5
+Rookies,Alani of Choice,Cherry Slush example,Menu item,12 fl oz,10,0,3,0,0,0,0,180
+Rookies,Poppi of Choice,Strawberry Lemon example,Menu item,12 fl oz,30,0,9,0,0,3,5,0
+Rookies,Muscle Milk- Vanilla,Pro Series pictured,Menu item,14 fl oz,210,40,10,2.5,0,6,1,230
+Rookies,Muscle Milk- Chocolate,Pro Series pictured,Menu item,14 fl oz,220,40,12,2.5,0.5,6,1,230
+Rookies,Flavored syrup,Optional addition,Supplemental option,1 pump assumed,20,0,5,0,0,0,5,0
+Rookies,Whole milk,Optional addition,Supplemental option,8 fl oz,150,8,12,8,4.5,0,12,105
+Saxbys at Shannon Library,Gingerbread House Latte,Medium example,Menu item,~16 fl oz assumed,360,10,49,14,8,1,44,180
+Saxbys at Shannon Library,Iced Gingerbread House Latte,Medium example,Menu item,~16 fl oz assumed,330,8,46,13,7,1,40,170
+Saxbys at Shannon Library,Iced Gingerbread House Matcha,Medium example,Menu item,~16 fl oz assumed,330,7,48,12,7,1,42,160
+Saxbys at Shannon Library,Gingerbread House Matcha,Medium example,Menu item,~16 fl oz assumed,360,9,50,13,8,1,45,180
+Saxbys at Shannon Library,Boston Cream Cold Brew,Medium example,Menu item,~16 fl oz assumed,240,2,38,9,2,2,30,115
+Saxbys at Shannon Library,Iced Boston Cream Latte,Medium example,Menu item,~16 fl oz assumed,320,3,45,14,3,2,32,160
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Whole milk / Small,Menu item,Small; exact oz not specified,220,9,31,9,6,0,20,140
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,315,13,47,13,8,0,30,200
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Whole milk / Large,Menu item,Large; exact oz not specified,460,17,62,17,11,0,39,260
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Skim milk / Small,Menu item,Small; exact oz not specified,190,6,9,6,1,0,25,85
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,273,8,13,8,2,0,35,115
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Skim milk / Large,Menu item,Large; exact oz not specified,369,17,25,0,0,0,52,210
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Almond milk / Small,Menu item,Small; exact oz not specified,190,6,9,6,1,0,25,85
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,273,8,13,8,2,0,35,115
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Almond milk / Large,Menu item,Large; exact oz not specified,369,17,25,0,0,0,52,210
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Oat milk / Small,Menu item,Small; exact oz not specified,220,9,31,9,6,0,20,140
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,315,13,47,13,8,0,30,200
+Saxbys at Shannon Library,Iced Ube Matcha Latte,Oat milk / Large,Menu item,Large; exact oz not specified,460,17,62,17,11,0,39,260
+Saxbys at Shannon Library,Ube Matcha Latte,Medium example,Menu item,~16 fl oz assumed,360,10,52,12,7,1,38,170
+Saxbys at Shannon Library,Iced Ube Latte,Medium example,Menu item,~16 fl oz assumed,310,8,42,12,7,0,35,150
+Saxbys at Shannon Library,Ube Latte,Medium example,Menu item,~16 fl oz assumed,310,10,42,11,6,0,35,160
+Saxbys at Shannon Library,Southwest Breakfast Burrito,Standard,Menu item,1 item; weight not stated,640,29,54,35,14,3,2,1550
+Saxbys at Shannon Library,Southwest Breakfast Burrito,With avocado ranch,Supplemental option,1 item + 2 oz sauce,800,30,57,52,16.5,4,2,1810
+Saxbys at Shannon Library,Southwest Grilled Cheese,Standard,Menu item,1 item; weight not stated,400,36,35,13,8,4,3,1890
+Saxbys at Shannon Library,Southwest Grilled Cheese,With avocado ranch,Supplemental option,1 item + 2 oz sauce,560,37,38,30,10.5,5,3,2150
+Saxbys at Shannon Library,Southwest Chicken Wrap,Standard,Menu item,1 item; weight not stated,430,20,43,22,9,2,1,1000
+Saxbys at Shannon Library,Southwest Chicken Wrap,With avocado ranch,Supplemental option,1 item + 2 oz sauce,590,21,46,39,11.5,3,1,1260
+Saxbys at Shannon Library,Avocado Ranch Sauce,Add-on,Supplemental option,2 oz,160,1,3,17,2.5,1,0,260
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Whole milk / Small,Menu item,Small; exact oz not specified,140,6,9,6,3.5,0,9,85
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,185,8,13,8,4.5,0,12,115
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Whole milk / Large,Menu item,Large; exact oz not specified,260,13,21,14,8,0,21,190
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Skim milk / Small,Menu item,Small; exact oz not specified,105,6,9,6,1,0,9,85
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,145,8,13,8,2,0,12,115
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Skim milk / Large,Menu item,Large; exact oz not specified,170,17,25,0,0,0,24,210
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Almond milk / Small,Menu item,Small; exact oz not specified,105,2,15,4,0,1,12,125
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,145,3,22,5,0,1,18,170
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Almond milk / Large,Menu item,Large; exact oz not specified,170,3,25,6,0,2,20,230
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Oat milk / Small,Menu item,Small; exact oz not specified,140,2,9,6,3.5,0,9,85
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,185,3,13,8,4.5,0,12,115
+Saxbys at Shannon Library,Iced Strawberry Matcha Latte,Oat milk / Large,Menu item,Large; exact oz not specified,260,2,26,13,2,0,5,190
+Saxbys at Shannon Library,Matcha Latte,Whole milk / Small,Menu item,Small; exact oz not specified,135,6,9,6,3.5,0,9,85
+Saxbys at Shannon Library,Matcha Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,180,8,13,8,4.5,0,12,115
+Saxbys at Shannon Library,Matcha Latte,Whole milk / Large,Menu item,Large; exact oz not specified,260,13,21,14,8,0,21,190
+Saxbys at Shannon Library,Matcha Latte,Skim milk / Small,Menu item,Small; exact oz not specified,100,6,9,6,1,0,9,85
+Saxbys at Shannon Library,Matcha Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,140,8,13,8,2,0,12,115
+Saxbys at Shannon Library,Matcha Latte,Skim milk / Large,Menu item,Large; exact oz not specified,170,17,25,0,0,0,24,210
+Saxbys at Shannon Library,Matcha Latte,Almond milk / Small,Menu item,Small; exact oz not specified,100,2,9,6,1,0,9,85
+Saxbys at Shannon Library,Matcha Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,120,3,13,8,2,0,12,115
+Saxbys at Shannon Library,Matcha Latte,Almond milk / Large,Menu item,Large; exact oz not specified,140,2,3,6,0,2,9,310
+Saxbys at Shannon Library,Matcha Latte,Oat milk / Small,Menu item,Small; exact oz not specified,135,2,9,6,3.5,0,9,85
+Saxbys at Shannon Library,Matcha Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,180,3,13,8,4.5,0,12,115
+Saxbys at Shannon Library,Matcha Latte,Oat milk / Large,Menu item,Large; exact oz not specified,220,2,26,13,2,0,5,190
+Saxbys at Shannon Library,Iced Matcha Latte,Whole milk / Small,Menu item,Small; exact oz not specified,135,6,9,6,3.5,0,9,85
+Saxbys at Shannon Library,Iced Matcha Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,180,8,13,8,4.5,0,12,115
+Saxbys at Shannon Library,Iced Matcha Latte,Whole milk / Large,Menu item,Large; exact oz not specified,260,13,21,14,8,0,21,190
+Saxbys at Shannon Library,Iced Matcha Latte,Skim milk / Small,Menu item,Small; exact oz not specified,100,6,9,6,1,0,9,85
+Saxbys at Shannon Library,Iced Matcha Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,140,8,13,8,2,0,12,115
+Saxbys at Shannon Library,Iced Matcha Latte,Skim milk / Large,Menu item,Large; exact oz not specified,170,17,25,0,0,0,24,210
+Saxbys at Shannon Library,Iced Matcha Latte,Almond milk / Small,Menu item,Small; exact oz not specified,100,2,9,6,1,0,9,85
+Saxbys at Shannon Library,Iced Matcha Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,140,3,13,8,2,0,12,115
+Saxbys at Shannon Library,Iced Matcha Latte,Almond milk / Large,Menu item,Large; exact oz not specified,140,2,3,6,0,2,9,310
+Saxbys at Shannon Library,Iced Matcha Latte,Oat milk / Small,Menu item,Small; exact oz not specified,135,2,9,6,3.5,0,9,85
+Saxbys at Shannon Library,Iced Matcha Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,180,3,13,8,4.5,0,12,115
+Saxbys at Shannon Library,Iced Matcha Latte,Oat milk / Large,Menu item,Large; exact oz not specified,220,2,26,13,2,0,5,190
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Whole milk / Small,Menu item,Small; exact oz not specified,263,6,9,6,3.5,0,25,85
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,308,8,13,8,4.5,0,35,115
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Whole milk / Large,Menu item,Large; exact oz not specified,388,13,21,14,8,0,31,190
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Skim milk / Small,Menu item,Small; exact oz not specified,228,6,9,6,1,0,25,85
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,268,8,13,8,2,0,35,115
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Skim milk / Large,Menu item,Large; exact oz not specified,298,17,25,0,0,0,31,210
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Almond milk / Small,Menu item,Small; exact oz not specified,228,0.5,51,2.5,0,0.5,41,125
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,268,1,59,3,0,1,48,170
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Almond milk / Large,Menu item,Large; exact oz not specified,298,2,59,6,0,2,48,310
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Oat milk / Small,Menu item,Small; exact oz not specified,263,2,9,6,3.5,0,25,85
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,308,3,13,8,4.5,0,35,115
+Saxbys at Shannon Library,Iced Vanilla Bean Matcha Latte,Oat milk / Large,Menu item,Large; exact oz not specified,388,2,26,13,2,0,31,190
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Whole milk / Small,Menu item,Small; exact oz not specified,263,6,9,6,3.5,0,25,85
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,308,8,13,8,4.5,0,35,115
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Whole milk / Large,Menu item,Large; exact oz not specified,388,13,21,14,8,0,31,190
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Skim milk / Small,Menu item,Small; exact oz not specified,228,6,9,6,1,0,25,85
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,268,8,13,8,2,0,35,115
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Skim milk / Large,Menu item,Large; exact oz not specified,298,17,25,0,0,0,31,210
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Almond milk / Small,Menu item,Small; exact oz not specified,228,0.5,51,2.5,0,0.5,41,125
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,268,1,59,3,0,1,48,170
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Almond milk / Large,Menu item,Large; exact oz not specified,298,2,59,6,0,2,48,310
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Oat milk / Small,Menu item,Small; exact oz not specified,263,2,9,6,3.5,0,25,85
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,308,3,13,8,4.5,0,35,115
+Saxbys at Shannon Library,Vanilla Bean Matcha Latte,Oat milk / Large,Menu item,Large; exact oz not specified,388,2,26,13,2,0,31,190
+Saxbys at Shannon Library,Chai Fit Frolatte!,Standard,Menu item,16 fl oz,340,22,40,13,0,3,9,390
+Saxbys at Shannon Library,Cold Brew Fit Frolatte!,Standard,Menu item,16 fl oz,240,22,25,7,0,4,9,350
+Saxbys at Shannon Library,Matcha Fit Frolatte!,Standard,Menu item,16 fl oz,280,22,25,7,0,4,9,360
+Saxbys at Shannon Library,Green Goals,Standard,Menu item,16 fl oz,170,3,42,1,0,5,26,15
+Saxbys at Shannon Library,Bananas for Strawberries,Standard,Menu item,16 fl oz,210,3,45,4,0.5,5,21,55
+Saxbys at Shannon Library,The Daily Grind,Standard,Menu item,16 fl oz,360,8,44,19,3.5,5,22,75
+Saxbys at Shannon Library,Vacay All Day,Standard,Menu item,16 fl oz,130,2,31,0.5,0,3,26,120
+Saxbys at Shannon Library,Go-Getter Espresso,Small,Menu item,Small; exact oz not specified,0,0,0,0,0,0,0,0
+Saxbys at Shannon Library,Go-Getter Espresso,Medium,Menu item,Medium; exact oz not specified,5,0,1,0,0,0,0,10
+Saxbys at Shannon Library,Go-Getter Espresso,Large,Menu item,Large; exact oz not specified,10,0,1,0,0,0,0,10
+Saxbys at Shannon Library,Hot Red Eye,Small,Menu item,Small; exact oz not specified,5,0,0.5,0,0,0,0,10
+Saxbys at Shannon Library,Hot Red Eye,Medium,Menu item,Medium; exact oz not specified,5,0.5,0.5,0,0,0,0,15
+Saxbys at Shannon Library,Hot Red Eye,Large,Menu item,Large; exact oz not specified,10,0.5,0.5,0,0,0,0,15
+Saxbys at Shannon Library,Iced Red Eye,Small,Menu item,Small; exact oz not specified,5,0,0.5,0,0,0,0,15
+Saxbys at Shannon Library,Iced Red Eye,Medium,Menu item,Medium; exact oz not specified,5,0,0.5,0,0,0,0,20
+Saxbys at Shannon Library,Iced Red Eye,Large,Menu item,Large; exact oz not specified,5,0.5,0.5,0,0,0,0,25
+Saxbys at Shannon Library,Americano,Small,Menu item,Small; exact oz not specified,5,0,0.5,0,0,0,0,20
+Saxbys at Shannon Library,Americano,Medium,Menu item,Medium; exact oz not specified,10,0,1,0,0,0,0,25
+Saxbys at Shannon Library,Americano,Large,Menu item,Large; exact oz not specified,10,0,2,0,0,0,0,35
+Saxbys at Shannon Library,Iced Americano,Small,Menu item,Small; exact oz not specified,5,0,0.5,0,0,0,0,10
+Saxbys at Shannon Library,Iced Americano,Medium,Menu item,Medium; exact oz not specified,10,0,1,0,0,0,0,15
+Saxbys at Shannon Library,Iced Americano,Large,Menu item,Large; exact oz not specified,15,0,2,0,0,0,0,20
+Saxbys at Shannon Library,Cappuccino,Whole milk / Small,Menu item,Small; exact oz not specified,110,5,9,6,3,0,9,75
+Saxbys at Shannon Library,Cappuccino,Whole milk / Medium,Menu item,Medium; exact oz not specified,180,9,15,9,5,0,14,130
+Saxbys at Shannon Library,Cappuccino,Whole milk / Large,Menu item,Large; exact oz not specified,250,13,20,13,7,0,20,180
+Saxbys at Shannon Library,Cappuccino,Skim milk / Small,Menu item,Small; exact oz not specified,70,6,10,0,0,0,9,80
+Saxbys at Shannon Library,Cappuccino,Skim milk / Medium,Menu item,Medium; exact oz not specified,110,11,16,0,0,0,15,140
+Saxbys at Shannon Library,Cappuccino,Skim milk / Large,Menu item,Large; exact oz not specified,150,15,22,0,0,0,21,190
+Saxbys at Shannon Library,Cappuccino,Almond milk / Small,Menu item,Small; exact oz not specified,60,0.5,1,2.5,0,0.5,4,125
+Saxbys at Shannon Library,Cappuccino,Almond milk / Medium,Menu item,Medium; exact oz not specified,90,1,2,4,0,1,6,210
+Saxbys at Shannon Library,Cappuccino,Almond milk / Large,Menu item,Large; exact oz not specified,130,2,3,5,0,2,9,290
+Saxbys at Shannon Library,Cappuccino,Oat milk / Small,Menu item,Small; exact oz not specified,100,0.5,11,5,1,0,2,85
+Saxbys at Shannon Library,Cappuccino,Oat milk / Medium,Menu item,Medium; exact oz not specified,170,1,19,9,1.5,0,4,140
+Saxbys at Shannon Library,Cappuccino,Oat milk / Large,Menu item,Large; exact oz not specified,240,2,26,13,2,0,5,190
+Saxbys at Shannon Library,Flat White,Whole milk example,Menu item,~5 fl oz assumed,70,3.8,5.7,3.2,1.9,0,5.1,45
+Saxbys at Shannon Library,Latte,Whole milk / Small,Menu item,Small; exact oz not specified,110,6,9,6,3.5,0,9,85
+Saxbys at Shannon Library,Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,150,8,13,8,4.5,0,12,115
+Saxbys at Shannon Library,Latte,Whole milk / Large,Menu item,Large; exact oz not specified,260,13,21,14,8,0,21,190
+Saxbys at Shannon Library,Latte,Skim milk / Small,Menu item,Small; exact oz not specified,70,7,10,0,0,0,10,85
+Saxbys at Shannon Library,Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,100,9,14,0,0,0,13,120
+Saxbys at Shannon Library,Latte,Skim milk / Large,Menu item,Large; exact oz not specified,170,17,25,0,0,0,24,210
+Saxbys at Shannon Library,Latte,Almond milk / Small,Menu item,Small; exact oz not specified,60,0.5,1,2.5,0,0.5,4,125
+Saxbys at Shannon Library,Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,80,1,2,3,0,1,5,170
+Saxbys at Shannon Library,Latte,Almond milk / Large,Menu item,Large; exact oz not specified,140,2,3,6,0,2,9,310
+Saxbys at Shannon Library,Latte,Oat milk / Small,Menu item,Small; exact oz not specified,100,0.5,11,5,1,0,2,85
+Saxbys at Shannon Library,Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,140,1,15,7,1,0,3,115
+Saxbys at Shannon Library,Latte,Oat milk / Large,Menu item,Large; exact oz not specified,250,2,28,13,2,0,6,210
+Saxbys at Shannon Library,Iced Latte,Whole milk / Small,Menu item,Small; exact oz not specified,80,4,6,4,2.5,0,6,60
+Saxbys at Shannon Library,Iced Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,230,12,19,12,7,0,18,170
+Saxbys at Shannon Library,Iced Latte,Whole milk / Large,Menu item,Large; exact oz not specified,340,17,28,18,10,0,28,270
+Saxbys at Shannon Library,Iced Latte,Skim milk / Small,Menu item,Small; exact oz not specified,50,5,7,0,0,0,6,65
+Saxbys at Shannon Library,Iced Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,140,14,21,0,0,0,19,190
+Saxbys at Shannon Library,Iced Latte,Skim milk / Large,Menu item,Large; exact oz not specified,210,20,31,0,0,0,29,280
+Saxbys at Shannon Library,Iced Latte,Almond milk / Small,Menu item,Small; exact oz not specified,40,0.5,1,1.5,0,0.5,3,90
+Saxbys at Shannon Library,Iced Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,110,2,3,4.5,0,2,8,260
+Saxbys at Shannon Library,Iced Latte,Almond milk / Large,Menu item,Large; exact oz not specified,170,2,4,7,0,2,11,400
+Saxbys at Shannon Library,Iced Latte,Oat milk / Small,Menu item,Small; exact oz not specified,70,0.5,8,3.5,0.5,0,2,60
+Saxbys at Shannon Library,Iced Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,200,2,22,11,1.5,0,5,180
+Saxbys at Shannon Library,Iced Latte,Oat milk / Large,Menu item,Large; exact oz not specified,300,2,33,16,2.5,0,7,270
+Saxbys at Shannon Library,Vanilla Latte,Whole milk / Small,Menu item,Small; exact oz not specified,150,4,24,4,2.5,0,23,60
+Saxbys at Shannon Library,Vanilla Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,330,12,43,12,7,0,41,170
+Saxbys at Shannon Library,Vanilla Latte,Whole milk / Large,Menu item,Large; exact oz not specified,470,17,58,18,10,0,56,270
+Saxbys at Shannon Library,Vanilla Latte,Skim milk / Small,Menu item,Small; exact oz not specified,150,7,28,0,0,0,27,85
+Saxbys at Shannon Library,Vanilla Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,200,9,38,0,0,0,36,120
+Saxbys at Shannon Library,Vanilla Latte,Skim milk / Large,Menu item,Large; exact oz not specified,220,9,44,0,0,0,42,120
+Saxbys at Shannon Library,Vanilla Latte,Almond milk / Small,Menu item,Small; exact oz not specified,130,0.5,19,2.5,0,0.5,21,125
+Saxbys at Shannon Library,Vanilla Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,180,1,26,3,0,1,28,170
+Saxbys at Shannon Library,Vanilla Latte,Almond milk / Large,Menu item,Large; exact oz not specified,260,2,33,6,0,2,38,310
+Saxbys at Shannon Library,Vanilla Latte,Oat milk / Small,Menu item,Small; exact oz not specified,180,0.5,29,5,1,0,20,85
+Saxbys at Shannon Library,Vanilla Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,240,1,39,7,1,0,26,115
+Saxbys at Shannon Library,Vanilla Latte,Oat milk / Large,Menu item,Large; exact oz not specified,380,2,58,13,2,0,34,210
+Saxbys at Shannon Library,Iced Vanilla Latte,Whole milk / Small,Menu item,Small; exact oz not specified,150,4,24,4,2.5,0,23,60
+Saxbys at Shannon Library,Iced Vanilla Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,330,12,43,12,7,0,41,170
+Saxbys at Shannon Library,Iced Vanilla Latte,Whole milk / Large,Menu item,Large; exact oz not specified,470,17,58,18,10,0,56,270
+Saxbys at Shannon Library,Iced Vanilla Latte,Skim milk / Small,Menu item,Small; exact oz not specified,120,5,25,0,0,0,24,65
+Saxbys at Shannon Library,Iced Vanilla Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,240,14,45,0,0,0,42,190
+Saxbys at Shannon Library,Iced Vanilla Latte,Skim milk / Large,Menu item,Large; exact oz not specified,340,20,61,0,0,0,58,280
+Saxbys at Shannon Library,Iced Vanilla Latte,Almond milk / Small,Menu item,Small; exact oz not specified,110,0.5,19,1.5,0,0.5,20,90
+Saxbys at Shannon Library,Iced Vanilla Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,210,2,27,4.5,0,2,31,260
+Saxbys at Shannon Library,Iced Vanilla Latte,Almond milk / Large,Menu item,Large; exact oz not specified,290,2,34,7,0,2,40,400
+Saxbys at Shannon Library,Iced Vanilla Latte,Oat milk / Small,Menu item,Small; exact oz not specified,140,0.5,26,3.5,0.5,0,19,60
+Saxbys at Shannon Library,Iced Vanilla Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,300,2,46,11,1.5,0,28,180
+Saxbys at Shannon Library,Iced Vanilla Latte,Oat milk / Large,Menu item,Large; exact oz not specified,480,2,75,16,2.5,0,47,270
+Saxbys at Shannon Library,Mocha,Whole milk / Small,Menu item,Small; exact oz not specified,190,6,26,6,3.5,0.5,25,85
+Saxbys at Shannon Library,Mocha,Whole milk / Medium,Menu item,Medium; exact oz not specified,140,2,27,2.5,1.5,0.5,24,35
+Saxbys at Shannon Library,Mocha,Whole milk / Large,Menu item,Large; exact oz not specified,390,14,50,14,8,1,47,190
+Saxbys at Shannon Library,Mocha,Skim milk / Small,Menu item,Small; exact oz not specified,150,7,27,1,0,0.5,26,90
+Saxbys at Shannon Library,Mocha,Skim milk / Medium,Menu item,Medium; exact oz not specified,130,3,27,1,0.5,0.5,24,35
+Saxbys at Shannon Library,Mocha,Skim milk / Large,Menu item,Large; exact oz not specified,300,16,52,1.5,0.5,1,49,200
+Saxbys at Shannon Library,Mocha,Almond milk / Small,Menu item,Small; exact oz not specified,140,2,19,3,0,1,20,135
+Saxbys at Shannon Library,Mocha,Almond milk / Medium,Menu item,Medium; exact oz not specified,190,2,26,4,0.5,2,27,180
+Saxbys at Shannon Library,Mocha,Almond milk / Large,Menu item,Large; exact oz not specified,270,3,32,7,0.5,3,36,300
+Saxbys at Shannon Library,Mocha,Oat milk / Small,Menu item,Small; exact oz not specified,90,0.5,19,1,0,0,16,15
+Saxbys at Shannon Library,Mocha,Oat milk / Medium,Menu item,Medium; exact oz not specified,250,2,39,8,1.5,0.5,25,125
+Saxbys at Shannon Library,Mocha,Oat milk / Large,Menu item,Large; exact oz not specified,380,3,55,14,2.5,1,32,210
+Saxbys at Shannon Library,Iced Mocha,Whole milk / Small,Menu item,Small; exact oz not specified,220,7,28,8,4,0.5,27,105
+Saxbys at Shannon Library,Iced Mocha,Whole milk / Medium,Menu item,Medium; exact oz not specified,260,8,35,8,5,0.5,33,115
+Saxbys at Shannon Library,Iced Mocha,Whole milk / Large,Menu item,Large; exact oz not specified,340,11,46,11,6,1,43,160
+Saxbys at Shannon Library,Iced Mocha,Skim milk / Small,Menu item,Small; exact oz not specified,160,8,29,1,0,0.5,27,100
+Saxbys at Shannon Library,Iced Mocha,Skim milk / Medium,Menu item,Medium; exact oz not specified,200,10,37,1,0.5,0.5,34,120
+Saxbys at Shannon Library,Iced Mocha,Skim milk / Large,Menu item,Large; exact oz not specified,270,13,48,1.5,0.5,1,44,170
+Saxbys at Shannon Library,Iced Mocha,Almond milk / Small,Menu item,Small; exact oz not specified,150,2,19,3.5,0,2,21,150
+Saxbys at Shannon Library,Iced Mocha,Almond milk / Medium,Menu item,Medium; exact oz not specified,190,2,26,4,0.5,2,27,180
+Saxbys at Shannon Library,Iced Mocha,Almond milk / Large,Menu item,Large; exact oz not specified,250,3,32,6,0.5,3,34,250
+Saxbys at Shannon Library,Iced Mocha,Oat milk / Small,Menu item,Small; exact oz not specified,200,2,31,7,1.5,0.5,19,105
+Saxbys at Shannon Library,Iced Mocha,Oat milk / Medium,Menu item,Medium; exact oz not specified,250,2,39,8,1.5,0.5,25,125
+Saxbys at Shannon Library,Iced Mocha,Oat milk / Large,Menu item,Large; exact oz not specified,330,3,50,11,2,1,31,170
+Saxbys at Shannon Library,Caramel Macchiato,Whole milk / Small,Menu item,Small; exact oz not specified,190,6,27,6,3.5,0,26,105
+Saxbys at Shannon Library,Caramel Macchiato,Whole milk / Medium,Menu item,Medium; exact oz not specified,250,8,36,8,5,0,35,135
+Saxbys at Shannon Library,Caramel Macchiato,Whole milk / Large,Menu item,Large; exact oz not specified,410,14,56,15,8,0,55,230
+Saxbys at Shannon Library,Caramel Macchiato,Skim milk / Small,Menu item,Small; exact oz not specified,150,7,28,1,0.5,0,27,110
+Saxbys at Shannon Library,Caramel Macchiato,Skim milk / Medium,Menu item,Medium; exact oz not specified,200,9,37,1,0.5,0,35,140
+Saxbys at Shannon Library,Caramel Macchiato,Skim milk / Large,Menu item,Large; exact oz not specified,320,16,59,1.5,1,0,56,250
+Saxbys at Shannon Library,Caramel Macchiato,Almond milk / Small,Menu item,Small; exact oz not specified,140,1,19,3,0.5,0.5,21,150
+Saxbys at Shannon Library,Caramel Macchiato,Almond milk / Medium,Menu item,Medium; exact oz not specified,180,2,26,4,0.5,1,28,200
+Saxbys at Shannon Library,Caramel Macchiato,Almond milk / Large,Menu item,Large; exact oz not specified,290,3,39,7,1,2,44,350
+Saxbys at Shannon Library,Caramel Macchiato,Oat milk / Small,Menu item,Small; exact oz not specified,180,1,29,6,1.5,0,20,110
+Saxbys at Shannon Library,Caramel Macchiato,Oat milk / Medium,Menu item,Medium; exact oz not specified,240,2,39,8,1.5,0,26,140
+Saxbys at Shannon Library,Caramel Macchiato,Oat milk / Large,Menu item,Large; exact oz not specified,400,3,62,14,3,0,40,250
+Saxbys at Shannon Library,Iced Caramel Macchiato,Whole milk / Small,Menu item,Small; exact oz not specified,200,7,28,7,4,0,27,115
+Saxbys at Shannon Library,Iced Caramel Macchiato,Whole milk / Medium,Menu item,Medium; exact oz not specified,240,9,39,8,5.5,0,26,140
+Saxbys at Shannon Library,Iced Caramel Macchiato,Whole milk / Large,Menu item,Large; exact oz not specified,330,11,47,11,7,0,45,190
+Saxbys at Shannon Library,Iced Caramel Macchiato,Skim milk / Small,Menu item,Small; exact oz not specified,180,8,35,1,0.5,0,34,125
+Saxbys at Shannon Library,Iced Caramel Macchiato,Skim milk / Medium,Menu item,Medium; exact oz not specified,200,9,37,1,0.5,0,35,140
+Saxbys at Shannon Library,Iced Caramel Macchiato,Skim milk / Large,Menu item,Large; exact oz not specified,260,13,49,1.5,1,0,46,200
+Saxbys at Shannon Library,Iced Caramel Macchiato,Almond milk / Small,Menu item,Small; exact oz not specified,150,1,20,3.5,0.5,0.5,22,170
+Saxbys at Shannon Library,Iced Caramel Macchiato,Almond milk / Medium,Menu item,Medium; exact oz not specified,180,2,26,4,0.5,1,28,200
+Saxbys at Shannon Library,Iced Caramel Macchiato,Almond milk / Large,Menu item,Large; exact oz not specified,240,2,33,5,1,1,36,280
+Saxbys at Shannon Library,Iced Caramel Macchiato,Oat milk / Small,Menu item,Small; exact oz not specified,200,1,31,7,1.5,0,20,125
+Saxbys at Shannon Library,Iced Caramel Macchiato,Oat milk / Medium,Menu item,Medium; exact oz not specified,240,2,39,8,1.5,0,26,140
+Saxbys at Shannon Library,Iced Caramel Macchiato,Oat milk / Large,Menu item,Large; exact oz not specified,320,2,51,11,2,0,33,200
+Saxbys at Shannon Library,Cold Brew,Small,Menu item,Small; exact oz not specified,0,0,0,0,0,0,0,10
+Saxbys at Shannon Library,Cold Brew,Medium,Menu item,Medium; exact oz not specified,5,0,1,0,0,0,0,15
+Saxbys at Shannon Library,Cold Brew,Large,Menu item,Large; exact oz not specified,5,0,1,0,0,0,0,20
+Saxbys at Shannon Library,Salted Caramel Cold Brew,Small,Menu item,Small; exact oz not specified,130,1,27,2,1,0,23,390
+Saxbys at Shannon Library,Salted Caramel Cold Brew,Medium,Menu item,Medium; exact oz not specified,170,2,35,2.5,1.5,0,30,510
+Saxbys at Shannon Library,Salted Caramel Cold Brew,Large,Menu item,Large; exact oz not specified,220,2,45,3,2,0,38,650
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Whole milk / Small,Menu item,Small; exact oz not specified,100,2,18,2.5,1.5,0,15,55
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Whole milk / Medium,Menu item,Medium; exact oz not specified,160,3,32,3.5,2,0,28,75
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Whole milk / Large,Menu item,Large; exact oz not specified,230,4,47,4.5,2.5,0,41,105
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Skim milk / Small,Menu item,Small; exact oz not specified,70,2,10,0,0,0,15,80
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Skim milk / Medium,Menu item,Medium; exact oz not specified,110,3,16,0,0,0,28,140
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Skim milk / Large,Menu item,Large; exact oz not specified,150,4,22,0,0,0,41,190
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Almond milk / Small,Menu item,Small; exact oz not specified,60,0.5,1,2.5,0,0.5,15,125
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Almond milk / Medium,Menu item,Medium; exact oz not specified,90,1,2,4,0,1,28,210
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Almond milk / Large,Menu item,Large; exact oz not specified,130,2,3,5,0,2,41,290
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Oat milk / Small,Menu item,Small; exact oz not specified,100,0.5,11,5,1,0,15,85
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Oat milk / Medium,Menu item,Medium; exact oz not specified,170,1,19,9,1.5,0,28,140
+Saxbys at Shannon Library,Milk & Honey Cold Brew,Oat milk / Large,Menu item,Large; exact oz not specified,240,2,26,13,2,0,41,190
+Saxbys at Shannon Library,Vanilla Bean Cold Brew,Small,Menu item,Small; exact oz not specified,80,0,19,0,0,0,16,35
+Saxbys at Shannon Library,Vanilla Bean Cold Brew,Medium,Menu item,Medium; exact oz not specified,120,0,28,0.5,0,0,23,45
+Saxbys at Shannon Library,Vanilla Bean Cold Brew,Large,Menu item,Large; exact oz not specified,160,0,38,0.5,0,0,31,60
+Saxbys at Shannon Library,Chai Cold Brew,Small,Menu item,Small; exact oz not specified,150,2,26,5,4,0.5,20,45
+Saxbys at Shannon Library,Chai Cold Brew,Medium,Menu item,Medium; exact oz not specified,220,2,37,7,6,1,30,55
+Saxbys at Shannon Library,Chai Cold Brew,Large,Menu item,Large; exact oz not specified,330,3,57,11,9,2,46,75
+Saxbys at Shannon Library,Pep Talk Brewed Coffee,Small,Menu item,Small; exact oz not specified,0,0.5,0,0,0,0,0,5
+Saxbys at Shannon Library,Pep Talk Brewed Coffee,Medium,Menu item,Medium; exact oz not specified,0,0.5,0,0,0,0,0,10
+Saxbys at Shannon Library,Pep Talk Brewed Coffee,Large,Menu item,Large; exact oz not specified,5,0.5,0,0,0,0,0,10
+Saxbys at Shannon Library,Liquid Courage Dark Roast Brewed Coffee,Small,Menu item,Small; exact oz not specified,0,0.5,0,0,0,0,0,5
+Saxbys at Shannon Library,Liquid Courage Dark Roast Brewed Coffee,Medium,Menu item,Medium; exact oz not specified,0,0.5,0,0,0,0,0,10
+Saxbys at Shannon Library,Liquid Courage Dark Roast Brewed Coffee,Large,Menu item,Large; exact oz not specified,5,0.5,0,0,0,0,0,10
+Saxbys at Shannon Library,Cafe Au Lait,Whole milk / Small,Menu item,Small; exact oz not specified,70,3,8,3,2,0,4,70
+Saxbys at Shannon Library,Cafe Au Lait,Whole milk / Medium,Menu item,Medium; exact oz not specified,100,4,11,4,2.5,0,6,90
+Saxbys at Shannon Library,Cafe Au Lait,Whole milk / Large,Menu item,Large; exact oz not specified,120,5,13,5,3,0,7,115
+Saxbys at Shannon Library,Cafe Au Lait,Skim milk / Small,Menu item,Small; exact oz not specified,50,3,8,0,0,0,5,70
+Saxbys at Shannon Library,Cafe Au Lait,Skim milk / Medium,Menu item,Medium; exact oz not specified,70,5,11,0.5,0,0,6,95
+Saxbys at Shannon Library,Cafe Au Lait,Skim milk / Large,Menu item,Large; exact oz not specified,60,5,9,0,0,0,8,75
+Saxbys at Shannon Library,Cafe Au Lait,Almond milk / Small,Menu item,Small; exact oz not specified,45,0.5,4,1.5,0,0,2,95
+Saxbys at Shannon Library,Cafe Au Lait,Almond milk / Medium,Menu item,Medium; exact oz not specified,60,0.5,6,2,0,0.5,3,125
+Saxbys at Shannon Library,Cafe Au Lait,Almond milk / Large,Menu item,Large; exact oz not specified,80,1,7,2.5,0,0.5,3,160
+Saxbys at Shannon Library,Cafe Au Lait,Oat milk / Small,Menu item,Small; exact oz not specified,70,0.5,9,3,0.5,0,1,70
+Saxbys at Shannon Library,Cafe Au Lait,Oat milk / Medium,Menu item,Medium; exact oz not specified,90,0.5,12,4,1,0,2,95
+Saxbys at Shannon Library,Cafe Au Lait,Oat milk / Large,Menu item,Large; exact oz not specified,120,1,15,5,1,0,2,120
+Saxbys at Shannon Library,Peach Rush Energy Drink,Small,Menu item,Small; exact oz not specified,270,0,35,0,0,0,29,150
+Saxbys at Shannon Library,Peach Rush Energy Drink,Medium,Menu item,Medium; exact oz not specified,290,0,40,0,0,0,31,180
+Saxbys at Shannon Library,Peach Rush Energy Drink,Large,Menu item,Large; exact oz not specified,325,0,58,0,0,0,45,200
+Saxbys at Shannon Library,Raspberry Rush Energy Drink,Small,Menu item,Small; exact oz not specified,270,0,35,0,0,0,29,150
+Saxbys at Shannon Library,Raspberry Rush Energy Drink,Medium,Menu item,Medium; exact oz not specified,290,0,40,0,0,0,31,180
+Saxbys at Shannon Library,Raspberry Rush Energy Drink,Large,Menu item,Large; exact oz not specified,325,0,58,0,0,0,45,200
+Saxbys at Shannon Library,Strawberry Rush Energy Drink,Small,Menu item,Small; exact oz not specified,110,0,33,0,0,0,29,200
+Saxbys at Shannon Library,Strawberry Rush Energy Drink,Medium,Menu item,Medium; exact oz not specified,130,0,36,0,0,0,31,300
+Saxbys at Shannon Library,Strawberry Rush Energy Drink,Large,Menu item,Large; exact oz not specified,185,0,51,0,0,0,45,400
+Saxbys at Shannon Library,Peach Sweet Tea,Small,Menu item,Small; exact oz not specified,150,0,36,0,0,0,36,0
+Saxbys at Shannon Library,Peach Sweet Tea,Medium,Menu item,Medium; exact oz not specified,200,0,49,0,0,0,48,4
+Saxbys at Shannon Library,Peach Sweet Tea,Large,Menu item,Large; exact oz not specified,250,0,61,0,0,0,60,13
+Saxbys at Shannon Library,Sweet Raspberry Tea,Small,Menu item,Small; exact oz not specified,150,0,36,0,0,0,36,0
+Saxbys at Shannon Library,Sweet Raspberry Tea,Medium,Menu item,Medium; exact oz not specified,200,0,49,0,0,0,48,4
+Saxbys at Shannon Library,Sweet Raspberry Tea,Large,Menu item,Large; exact oz not specified,250,0,61,0,0,0,60,13
+Saxbys at Shannon Library,Hot Tea,Small,Menu item,Small; exact oz not specified,0,0,1,0,0,0,0,10
+Saxbys at Shannon Library,Hot Tea,Medium,Menu item,Medium; exact oz not specified,0,0,1,0,0,0,0,15
+Saxbys at Shannon Library,Hot Tea,Large,Menu item,Large; exact oz not specified,5,0,2,0,0,0,0,15
+Saxbys at Shannon Library,Black Iced Tea,Small,Menu item,Small; exact oz not specified,0,0,0.5,0,0,0,0,5
+Saxbys at Shannon Library,Black Iced Tea,Medium,Menu item,Medium; exact oz not specified,0,0,0.5,0,0,0,0,10
+Saxbys at Shannon Library,Black Iced Tea,Large,Menu item,Large; exact oz not specified,0,0,1,0,0,0,0,10
+Saxbys at Shannon Library,Raspberry Iced Tea,Small,Menu item,Small; exact oz not specified,0,0,0.5,0,0,0,0,5
+Saxbys at Shannon Library,Raspberry Iced Tea,Medium,Menu item,Medium; exact oz not specified,0,0,0.5,0,0,0,0,10
+Saxbys at Shannon Library,Raspberry Iced Tea,Large,Menu item,Large; exact oz not specified,0,0,1,0,0,0,0,10
+Saxbys at Shannon Library,Green Iced Tea,Small,Menu item,Small; exact oz not specified,0,0,0.5,0,0,0,0,5
+Saxbys at Shannon Library,Green Iced Tea,Medium,Menu item,Medium; exact oz not specified,0,0,0.5,0,0,0,0,10
+Saxbys at Shannon Library,Green Iced Tea,Large,Menu item,Large; exact oz not specified,0,0,1,0,0,0,0,10
+Saxbys at Shannon Library,Iced Chai Latte,Whole milk / Small,Menu item,Small; exact oz not specified,240,6,33,11,8,1,23,95
+Saxbys at Shannon Library,Iced Chai Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,350,7,51,15,12,2,43,95
+Saxbys at Shannon Library,Iced Chai Latte,Whole milk / Large,Menu item,Large; exact oz not specified,500,9,72,21,17,3,53,135
+Saxbys at Shannon Library,Iced Chai Latte,Skim milk / Small,Menu item,Small; exact oz not specified,210,7,34,6,6,1,23,85
+Saxbys at Shannon Library,Iced Chai Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,320,7,52,11,10,2,38,100
+Saxbys at Shannon Library,Iced Chai Latte,Skim milk / Large,Menu item,Large; exact oz not specified,450,10,73,15,13,3,55,140
+Saxbys at Shannon Library,Iced Chai Latte,Almond milk / Small,Menu item,Small; exact oz not specified,200,2,27,8,6,2,19,120
+Saxbys at Shannon Library,Iced Chai Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,310,3,45,12,10,3,33,135
+Saxbys at Shannon Library,Iced Chai Latte,Almond milk / Large,Menu item,Large; exact oz not specified,440,4,63,17,13,4,49,190
+Saxbys at Shannon Library,Iced Chai Latte,Oat milk / Small,Menu item,Small; exact oz not specified,240,2,36,11,6,1,17,85
+Saxbys at Shannon Library,Iced Chai Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,350,3,53,15,10,2,33,100
+Saxbys at Shannon Library,Iced Chai Latte,Oat milk / Large,Menu item,Large; exact oz not specified,490,4,75,21,14,3,47,140
+Saxbys at Shannon Library,Chai Latte,Whole milk / Small,Menu item,Small; exact oz not specified,310,7,44,14,11,2,33,100
+Saxbys at Shannon Library,Chai Latte,Whole milk / Medium,Menu item,Medium; exact oz not specified,460,10,64,20,16,3,49,140
+Saxbys at Shannon Library,Chai Latte,Whole milk / Large,Menu item,Large; exact oz not specified,600,12,85,26,21,3,66,180
+Saxbys at Shannon Library,Chai Latte,Skim milk / Small,Menu item,Small; exact oz not specified,270,8,45,8,8,2,32,105
+Saxbys at Shannon Library,Chai Latte,Skim milk / Medium,Menu item,Medium; exact oz not specified,410,11,66,13,11,3,49,150
+Saxbys at Shannon Library,Chai Latte,Skim milk / Large,Menu item,Large; exact oz not specified,540,14,86,17,15,3,67,190
+Saxbys at Shannon Library,Chai Latte,Almond milk / Small,Menu item,Small; exact oz not specified,250,2,36,11,8,2,29,150
+Saxbys at Shannon Library,Chai Latte,Almond milk / Medium,Menu item,Medium; exact oz not specified,370,4,54,16,11,4,44,200
+Saxbys at Shannon Library,Chai Latte,Almond milk / Large,Menu item,Large; exact oz not specified,480,5,72,21,15,5,58,260
+Saxbys at Shannon Library,Chai Latte,Oat milk / Small,Menu item,Small; exact oz not specified,310,2,46,14,8,2,31,110
+Saxbys at Shannon Library,Chai Latte,Oat milk / Medium,Menu item,Medium; exact oz not specified,450,4,68,20,12,3,46,150
+Saxbys at Shannon Library,Chai Latte,Oat milk / Large,Menu item,Large; exact oz not specified,590,5,89,26,16,3,61,190
+Saxbys at Shannon Library,Hot Chocolate,Whole milk / Small,Menu item,Small; exact oz not specified,250,8,34,8,5,0.5,34,120
+Saxbys at Shannon Library,Hot Chocolate,Whole milk / Medium,Menu item,Medium; exact oz not specified,320,10,44,11,6,0.5,43,150
+Saxbys at Shannon Library,Hot Chocolate,Whole milk / Large,Menu item,Large; exact oz not specified,380,12,52,13,7,1,50,170
+Saxbys at Shannon Library,Hot Chocolate,Skim milk / Small,Menu item,Small; exact oz not specified,200,9,36,1,0.5,0.5,34,125
+Saxbys at Shannon Library,Hot Chocolate,Skim milk / Medium,Menu item,Medium; exact oz not specified,250,12,46,1.5,1,0.5,44,160
+Saxbys at Shannon Library,Hot Chocolate,Skim milk / Large,Menu item,Large; exact oz not specified,300,14,54,1.5,1,1,51,180
+Saxbys at Shannon Library,Hot Chocolate,Almond milk / Small,Menu item,Small; exact oz not specified,180,2,25,4,0.5,2,27,180
+Saxbys at Shannon Library,Hot Chocolate,Almond milk / Medium,Menu item,Medium; exact oz not specified,240,3,32,5,1,2,35,230
+Saxbys at Shannon Library,Hot Chocolate,Almond milk / Large,Menu item,Large; exact oz not specified,280,3,37,6,1,3,41,270
+Saxbys at Shannon Library,Hot Chocolate,Oat milk / Small,Menu item,Small; exact oz not specified,240,2,38,8,1.5,0.5,25,130
+Saxbys at Shannon Library,Hot Chocolate,Oat milk / Medium,Menu item,Medium; exact oz not specified,310,3,49,10,2,0.5,33,160
+Saxbys at Shannon Library,Hot Chocolate,Oat milk / Large,Menu item,Large; exact oz not specified,370,3,57,12,2.5,1,38,190
+Saxbys at Shannon Library,Steamer,Whole milk / Small,Menu item,Small; exact oz not specified,240,7,35,7,4,0,35,100
+Saxbys at Shannon Library,Steamer,Whole milk / Medium,Menu item,Medium; exact oz not specified,300,9,44,9,5,0,45,120
+Saxbys at Shannon Library,Steamer,Whole milk / Large,Menu item,Large; exact oz not specified,360,11,53,11,6,0,54,150
+Saxbys at Shannon Library,Steamer,Skim milk / Small,Menu item,Small; exact oz not specified,190,9,37,0,0,0,37,105
+Saxbys at Shannon Library,Steamer,Skim milk / Medium,Menu item,Medium; exact oz not specified,230,11,46,0,0,0,46,130
+Saxbys at Shannon Library,Steamer,Skim milk / Large,Menu item,Large; exact oz not specified,250,13,49,0,0,0,49,160
+Saxbys at Shannon Library,Steamer,Almond milk / Small,Menu item,Small; exact oz not specified,170,1,25,3,0,1,29,160
+Saxbys at Shannon Library,Steamer,Almond milk / Medium,Menu item,Medium; exact oz not specified,220,1,32,4,0,1,37,200
+Saxbys at Shannon Library,Steamer,Almond milk / Large,Menu item,Large; exact oz not specified,260,2,38,4.5,0,2,44,240
+Saxbys at Shannon Library,Steamer,Oat milk / Small,Menu item,Small; exact oz not specified,230,1,38,7,1,0,27,105
+Saxbys at Shannon Library,Steamer,Oat milk / Medium,Menu item,Medium; exact oz not specified,290,1,48,9,1.5,0,34,135
+Saxbys at Shannon Library,Steamer,Oat milk / Large,Menu item,Large; exact oz not specified,320,2,52,11,1.5,0,35,160
+Saxbys at Shannon Library,London Fog,Whole milk / Small,Menu item,Small; exact oz not specified,80,3,11,3,1.5,0,10,45
+Saxbys at Shannon Library,London Fog,Whole milk / Medium,Menu item,Medium; exact oz not specified,110,4,15,3.5,2,0,14,60
+Saxbys at Shannon Library,London Fog,Whole milk / Large,Menu item,Large; exact oz not specified,140,4,20,4.5,2.5,0,19,75
+Saxbys at Shannon Library,London Fog,Skim milk / Small,Menu item,Small; exact oz not specified,60,3,11,0,0,0,10,45
+Saxbys at Shannon Library,London Fog,Skim milk / Medium,Menu item,Medium; exact oz not specified,80,4,16,0,0,0,15,60
+Saxbys at Shannon Library,London Fog,Skim milk / Large,Menu item,Large; exact oz not specified,110,5,21,0,0,0,19,75
+Saxbys at Shannon Library,London Fog,Almond milk / Small,Menu item,Small; exact oz not specified,50,0.5,7,1,0,0,8,70
+Saxbys at Shannon Library,London Fog,Almond milk / Medium,Menu item,Medium; exact oz not specified,80,0.5,10,1.5,0,0.5,11,90
+Saxbys at Shannon Library,London Fog,Almond milk / Large,Menu item,Large; exact oz not specified,100,0.5,14,2,0,0.5,15,115
+Saxbys at Shannon Library,London Fog,Oat milk / Small,Menu item,Small; exact oz not specified,80,0.5,12,2.5,0,0,7,45
+Saxbys at Shannon Library,London Fog,Oat milk / Medium,Menu item,Medium; exact oz not specified,110,0.5,17,3.5,0.5,0,10,65
+Saxbys at Shannon Library,London Fog,Oat milk / Large,Menu item,Large; exact oz not specified,140,0.5,22,4.5,0.5,0,13,80
+Saxbys at Shannon Library,Air-Fried Tots,Standard,Menu item,~101 g estimated,200,3.5,24.7,9.4,1.8,2.4,1.2,541
+Saxbys at Shannon Library,Breakfast Burrito,Standard,Menu item,1 item; weight not stated,570,24,49,32,13,2,0,1490
+Saxbys at Shannon Library,Breakfast Burrito,Turkey sausage,Menu item,1 item; weight not stated,630,29,49,37,14,2,0,1680
+Saxbys at Shannon Library,Breakfast Burrito,Double turkey sausage,Menu item,1 item; weight not stated,690,33,49,42,15,2,0,1860
+Saxbys at Shannon Library,Breakfast Burrito,Bacon,Menu item,1 item; weight not stated,730,31,49,45,17,2,0,2060
+Saxbys at Shannon Library,Breakfast Burrito,Double bacon,Menu item,1 item; weight not stated,890,48,49,57,21,2,0,2620
+Saxbys at Shannon Library,Breakfast Burrito,Steak,Menu item,1 item; weight not stated,620,28,50,35,14,2,0.5,1650
+Saxbys at Shannon Library,Breakfast Burrito,Double steak,Menu item,1 item; weight not stated,850,44,54,51,18,2,1,2290
+Saxbys at Shannon Library,Breakfast Burrito,Gluten-free tortilla,Menu item,1 item; weight not stated,590,20,58,31,10,4,0,1550
+Saxbys at Shannon Library,Habanero Steak Breakfast Burrito,Standard,Menu item,1 item; weight not stated,620,28,50,35,14,2,0.5,1650
+Saxbys at Shannon Library,Habanero Steak Breakfast Burrito,Double steak,Menu item,1 item; weight not stated,850,44,54,51,18,2,1,2290
+Saxbys at Shannon Library,Breakfast Grilled Three Cheese,Standard,Menu item,1 item; weight not stated,620,23,54,33,13,4,4,1380
+Saxbys at Shannon Library,Breakfast Grilled Three Cheese,Bacon,Menu item,1 item; weight not stated,780,31,54,45,17,4,4,1940
+Saxbys at Shannon Library,Breakfast Grilled Three Cheese,Double bacon,Menu item,1 item; weight not stated,940,47,54,57,57,4,4,2510
+Saxbys at Shannon Library,Breakfast Grilled Three Cheese,Turkey sausage,Menu item,1 item; weight not stated,680,29,54,37,15,4,4,1560
+Saxbys at Shannon Library,Breakfast Grilled Three Cheese,Double turkey sausage,Menu item,1 item; weight not stated,730,32,54,42,16,4,4,1750
+Saxbys at Shannon Library,Breakfast Sandwich,Egg & cheese on bagel,Menu item,1 item; weight not stated,510,19,72,15,4,3,0,890
+Saxbys at Shannon Library,Breakfast Sandwich,"Bacon, egg & cheese on bagel",Menu item,1 item; weight not stated,550,22,72,18,6,3,0,1020
+Saxbys at Shannon Library,Breakfast Sandwich,"Turkey sausage, egg & cheese on bagel",Menu item,1 item; weight not stated,600,26,72,22,6,3,0,1170
+Saxbys at Shannon Library,Bagel,Plain,Menu item,1 item; weight not stated,360,10,70,2,0,3,0,700
+Saxbys at Shannon Library,Bagel,Butter,Menu item,1 item; weight not stated,450,10,70,12,6,3,0,770
+Saxbys at Shannon Library,Bagel,Cream cheese,Menu item,1 item; weight not stated,430,11,73,8,4,3,0,820
+Saxbys at Shannon Library,Bagel,Peanut butter,Menu item,1 item; weight not stated,480,14,75,12,2,5,1,790
+Saxbys at Shannon Library,Bacon Grilled Cheese,Standard,Menu item,1 item; weight not stated,740,32,54,42,17,4,4,1830
+Saxbys at Shannon Library,Bacon Grilled Cheese,Double bacon,Menu item,1 item; weight not stated,900,44,4,54,21,4,4,2400
+Saxbys at Shannon Library,Buffalo Chicken Grilled Cheese,Standard,Menu item,1 item; weight not stated,630,28,55,31,13,4,4,2000
+Saxbys at Shannon Library,Buffalo Chicken Grilled Cheese,Double chicken,Menu item,1 item; weight not stated,670,36,56,31,13,4,4,2270
+Saxbys at Shannon Library,Steak Grilled Cheese,Standard,Menu item,1 item; weight not stated,650,27,55,34,14,4,5,1510
+Saxbys at Shannon Library,Steak Grilled Cheese,Double steak,Menu item,1 item; weight not stated,700,31,56,37,15,4,6,1670
+Saxbys at Shannon Library,Breakfast Sandwich,Egg & cheese on wheatberry toast,Menu item,1 item; weight not stated,310,15,32,15,4,4,3,490
+Saxbys at Shannon Library,Breakfast Sandwich,"Bacon, egg & cheese on wheatberry toast",Menu item,1 item; weight not stated,350,18,32,18,6,4,3,620
+Saxbys at Shannon Library,Breakfast Sandwich,"Turkey sausage, egg & cheese on wheatberry toast",Menu item,1 item; weight not stated,400,22,32,22,6,4,3,770
+Saxbys at Shannon Library,Everything Avo Toast,Standard,Menu item,1 item; weight not stated,250,7,28,12,2,6,2,290
+Saxbys at Shannon Library,Grilled Three Cheese,Standard,Menu item,1 item; weight not stated,570,20,54,30,13,4,4,1270
+Saxbys at Shannon Library,Greens Grilled Cheese,Standard,Menu item,1 item; weight not stated,580,20,54,30,13,4,4,1270
+Saxbys at Shannon Library,Blueberry Muffin,Standard,Menu item,1 item; weight not stated,620,9,77,31,6,1,43,420
+Saxbys at Shannon Library,Chocolate Chip Muffin,Standard,Menu item,1 item; weight not stated,690,10,88,39,12,0,38,390
+Saxbys at Shannon Library,French Toast Muffin,Standard,Menu item,1 item; weight not stated,700,8,89,35,9,1,55,410
+Saxbys at Shannon Library,Brownie,Standard,Menu item,1 item; weight not stated,500,5,63,28,11,3,47,180
+Saxbys at Shannon Library,Crumb Cake,Standard,Menu item,1 item; weight not stated,520,4,80,30,28,2,58,780
+Saxbys at Shannon Library,Chicken Ranch Grilled Cheese,Standard,Menu item,1 item; weight not stated,750,28,57,43,15,4,5,2150
+Saxbys at Shannon Library,Chicken Bacon Ranch Grilled Cheese,Standard,Menu item,1 item; weight not stated,800,31,57,47,16.5,4,5,2350
+Saxbys at Shannon Library,Cheez-It,Standard,Menu item,1 pouch (42 g; assumed matching label),210,5,25,11,2.5,1,0,290
+Saxbys at Shannon Library,Oreo Cookies,Standard,Menu item,3 cookies (34 g; assumed),160,1,25,7,2,1,14,115
+Saxbys at Shannon Library,Cold Foam,Add-on,Supplemental option,1 standard serving,100,0,6,8,8,0,4,30
+Saxbys at Shannon Library,Cinnamon Toast Crunch Cereal Bar,Standard,Menu item,1 bar (40 g),160,2,30,3.5,0,3,8,120
+Saxbys at Shannon Library,Nut & Chocolate Trail Mix,Standard,Menu item,1 pouch (48 g),250,8,20,17,3.5,3,15,60
+Saxbys at Shannon Library,Greek Salad,Standard,Menu item,1 salad with dressing (~300 g),430,13,36,27,7,9,8,1050
+Saxbys at Shannon Library,Chicken Caesar Salad,Standard,Menu item,1 salad with dressing; weight not stated,520,22,33,37,8,9,5,960
+Saxbys at Shannon Library,Miss Vickie‚Äôs Sea Salt Chips,Standard,Menu item,1 bag (~53 g; assumed),290,4,32,17,2,2,1,170
+Saxbys at Shannon Library,Olli's Genoa & Fontina Snack Pack,Standard,Menu item,1 pack (2 oz / 57 g),210,13,9,13,6,0,0,550
+Saxbys at Shannon Library,Chobani Strawberry Greek Yogurt,Standard,Menu item,1 cup (5.3 oz / 150 g),110,11,15,0,0,0.5,14,55
+Saxbys at Shannon Library,Dutch Caramel & Vanilla Stroopwafel,Standard,Menu item,1 wafel (33 g),120,1,19,6,3.5,6,3,90
+Saxbys at Shannon Library,KIND Caramel Almond Sea Salt Bar,Standard,Menu item,1 bar (40 g),170,6,16,15,3,7,5,125
+Saxbys at Shannon Library,KIND Fruit & Nut Bar,Standard,Menu item,1 bar (40 g),200,6,17,13,1.5,3,9,10
+Saxbys at Shannon Library,Pepsi Cola Can,Standard,Menu item,12 fl oz,150,0,41,0,0,0,41,30
+Saxbys at Shannon Library,Pepsi Diet Cola Can,Standard,Menu item,12 fl oz,0,0,0,0,0,0,0,35
+Saxbys at Shannon Library,Gatorade Lemon Lime,Standard,Menu item,20 fl oz,140,0,36,0,0,0,34,270
+Saxbys at Shannon Library,Aquafina Can,Standard,Menu item,16.9 fl oz bottle,0,0,0,0,0,0,0,0
+Saxbys at Shannon Library,Tropicana Orange Juice,Standard,Menu item,12 fl oz bottle,170,3,39,0,0,0,34,0
+Sidley Austin Law Food Court,Coffee To-Go Traveler,Black coffee,Menu item,96 fl oz black coffee,25,3,0,0,0,0,0,30
+Sidley Austin Law Food Court,Frozen Caramel Latte,Standard,Menu item,16 fl oz (assumed),390,7,64,12,8,0,60,250
+Sidley Austin Law Food Court,Java Shake,Standard,Menu item,16 fl oz (assumed),430,8,66,15,10,1,60,230
+Sidley Austin Law Food Court,Matcha Shake,Standard,Menu item,16 fl oz (assumed),390,7,62,13,8,1,55,200
+Sidley Austin Law Food Court,Mocha Java Shake,Standard,Menu item,16 fl oz (assumed),460,8,70,17,10,2,63,260
+Sidley Austin Law Food Court,Frozen Vanilla Bean,Standard,Menu item,16 fl oz (assumed),400,7,61,14,9,0,59,240
+Sidley Austin Law Food Court,Espresso,Standard,Menu item,2 fl oz (assumed),5,0,1,0,0,0,0,5
+Sidley Austin Law Food Court,Strawberry Smoothie,Standard,Menu item,16 fl oz (assumed),290,3,65,2,1,3,56,60
+Sidley Austin Law Food Court,Strawberry Fusion,Standard,Menu item,16 fl oz (assumed),120,0,30,0,0,0,29,10
+Sidley Austin Law Food Court,Cold Brew Iced Coffee,Standard,Menu item,16 fl oz (assumed),5,0,1,0,0,0,0,10
+Sidley Austin Law Food Court,Mocha,Standard,Menu item,12 fl oz (assumed),300,10,37,12,7,2,32,125
+Sidley Austin Law Food Court,Iced Mocha,Standard,Menu item,16 fl oz (assumed),290,9,36,12,7,2,31,130
+Sidley Austin Law Food Court,Nitro,Standard,Menu item,16 fl oz (assumed),10,0,2,0,0,0,0,10
+Sidley Austin Law Food Court,Americano,Standard,Menu item,12 fl oz (assumed),10,0,2,0,0,0,0,10
+Sidley Austin Law Food Court,Mellow Mango Smoothie,Standard,Menu item,16 fl oz (assumed),290,2,69,0.5,0,3,58,35
+Sidley Austin Law Food Court,Blood Orange Fusion,Standard,Menu item,16 fl oz (assumed),120,0,30,0,0,0,29,10
+Sidley Austin Law Food Court,Nitro Cold Brew,Standard,Menu item,16 fl oz (assumed),10,0,2,0,0,0,0,10
+Sidley Austin Law Food Court,White Mocha,Standard,Menu item,12 fl oz (assumed),340,10,43,14,9,0,41,180
+Sidley Austin Law Food Court,Iced White Mocha,Standard,Menu item,16 fl oz (assumed),330,9,43,13,8,0,40,170
+Sidley Austin Law Food Court,Salted Caramel Nitro,Standard,Menu item,16 fl oz (assumed),130,1,20,5,3,0,19,120
+Sidley Austin Law Food Court,Vanilla Biscotti Latte,Standard,Menu item,12 fl oz (assumed),240,9,33,8,5,0,31,125
+Sidley Austin Law Food Court,Latte,Standard,Menu item,12 fl oz (assumed),170,10,15,8,5,0,14,115
+Sidley Austin Law Food Court,Aloha Pineapple,Standard,Menu item,16 fl oz (assumed),280,2,65,1,0,3,55,40
+Sidley Austin Law Food Court,Lemonade Sportea,Standard,Menu item,16 fl oz (assumed),120,0,30,0,0,0,28,10
+Sidley Austin Law Food Court,Hot Tea,Standard,Menu item,12 fl oz (assumed),0,0,0,0,0,0,0,0
+Sidley Austin Law Food Court,Caramel Vanilla,Standard,Menu item,12 fl oz (assumed),260,9,37,8,5,0,34,150
+Sidley Austin Law Food Court,Iced Caramel Vanilla,Standard,Menu item,16 fl oz (assumed),290,8,43,10,6,0,39,170
+Sidley Austin Law Food Court,Cold Brew,Standard,Menu item,16 fl oz (assumed),5,0,1,0,0,0,0,10
+Sidley Austin Law Food Court,Iced Americano,Standard,Menu item,16 fl oz (assumed),10,0,2,0,0,0,0,10
+Sidley Austin Law Food Court,Flat White,Standard,Menu item,12 fl oz (assumed),170,9,14,9,5,0,13,110
+Sidley Austin Law Food Court,Chai Tea Latte,Standard,Menu item,12 fl oz (assumed),240,7,39,6,4,0,36,110
+Sidley Austin Law Food Court,Cinnamon Vanilla,Standard,Menu item,12 fl oz (assumed),240,9,33,8,5,0,31,120
+Sidley Austin Law Food Court,Iced Cinnamon Vanilla,Standard,Menu item,16 fl oz (assumed),280,8,39,10,6,0,36,130
+Sidley Austin Law Food Court,Vanilla and Cream Cold Brew,Standard,Menu item,16 fl oz (assumed),130,1,19,6,4,0,18,50
+Sidley Austin Law Food Court,Cappuccino,Standard,Menu item,12 fl oz (assumed),120,7,11,5,3,0,10,80
+Sidley Austin Law Food Court,Tropical Harmony Smoothie,Standard,Menu item,16 fl oz (assumed),300,2,71,0.5,0,3,60,40
+Sidley Austin Law Food Court,Toffee & Cold Cream Brew,Standard,Menu item,16 fl oz (assumed),150,1,23,6,4,0,22,65
+Sidley Austin Law Food Court,Peppermint Mocha,Standard,Menu item,12 fl oz (assumed),340,10,47,12,7,2,42,135
+Sidley Austin Law Food Court,Hot Coffee,Standard,Menu item,12 fl oz (assumed),5,0,0,0,0,0,0,5
+Sidley Austin Law Food Court,Iced Tea,Standard,Menu item,16 fl oz (assumed),0,0,0,0,0,0,0,5
+Sidley Austin Law Food Court,White Chocolate,Standard,Menu item,12 fl oz (assumed),340,9,44,14,9,0,42,180
+Sidley Austin Law Food Court,Matcha Latte,Standard,Menu item,12 fl oz (assumed),200,8,25,7,4,1,22,100
+Sidley Austin Law Food Court,Hot Chocolate,Standard,Menu item,12 fl oz (assumed),300,9,39,12,7,2,34,160
+Sidley Austin Law Food Court,White Hot Chocolate,Standard,Menu item,12 fl oz (assumed),340,9,44,14,9,0,42,180
+Sidley Austin Law Food Court,Coffee To-Go Traveler,Creamer,Supplemental option,1 creamer portion (~15 ml),20,0,1,1.5,1,0,1,10
+Sidley Austin Law Food Court,Coffee To-Go Traveler,Sugar packet,Supplemental option,1 sugar packet (~4 g),15,0,4,0,0,0,4,0
+Sidley Austin Law Food Court,Jumbo Chocolate Chip Cookie,Standard,Menu item,1 item (~85 g; assumed),390,4,52,19,10,2,31,300
+Sidley Austin Law Food Court,Orange Date Nut Cake,Standard,Menu item,1 item (~110 g; assumed),390,5,58,16,4,4,37,240
+Sidley Austin Law Food Court,Smores Bar,Standard,Menu item,1 item (~100 g; assumed),430,4,61,19,10,2,40,300
+Sidley Austin Law Food Court,Black and White Cupcake,Standard,Menu item,1 item (~110 g; assumed),420,4,58,20,10,1,42,280
+Sidley Austin Law Food Court,Cinnamon Roll,Standard,Menu item,1 item (~140 g; assumed),520,8,77,21,10,3,38,500
+Sidley Austin Law Food Court,Cherry Cheese Danish,Standard,Menu item,1 item (~110 g; assumed),410,7,48,22,11,2,22,360
+Sidley Austin Law Food Court,Plain Croissant,Standard,Menu item,1 item (~70 g; assumed),280,6,30,15,8,2,6,330
+Sidley Austin Law Food Court,Chocolate Croissant,Standard,Menu item,1 item (~85 g; assumed),350,6,40,18,11,2,15,340
+Sidley Austin Law Food Court,Apricot Cardamom Scone,Standard,Menu item,1 item (~110 g; assumed),410,6,57,18,10,2,24,420
+Sidley Austin Law Food Court,Blueberry Streusel Muffin,Standard,Menu item,1 item (~125 g; assumed),470,6,67,20,5,2,35,400
+Sidley Austin Law Food Court,Jumbo MM Pretzel Cookie,Standard,Menu item,1 item (~85 g; assumed),400,5,55,18,9,2,33,370
+Sidley Austin Law Food Court,Lemon Blueberry Cake,Standard,Menu item,1 item (~130 g; assumed),470,5,67,21,10,2,46,330
+Sidley Austin Law Food Court,Chocolate Banana Caramel Tart,Standard,Menu item,1 item (~140 g; assumed),540,6,70,27,15,3,44,330
+Sidley Austin Law Food Court,Vanilla Bean Cheesecake Berry Compote,Standard,Menu item,1 item (~150 g; assumed),500,8,49,31,18,1,37,380
+Sidley Austin Law Food Court,Mango Coconut Tres Leches Cake,Standard,Menu item,1 item (~150 g; assumed),470,8,62,21,12,2,47,280
+Sidley Austin Law Food Court,Bacon and Swiss Quiche,Standard,Menu item,1 item (~160 g; assumed),500,19,29,35,17,1,3,790
+Sidley Austin Law Food Court,Cinnamon Raisin Bagel,Standard,Menu item,1 item (~110 g; assumed),300,10,61,2,0.5,3,11,420
+Sidley Austin Law Food Court,Plain Bagel,Standard,Menu item,1 item (~110 g; assumed),290,10,58,2,0.5,3,6,490
+Sidley Austin Law Food Court,Everything Bagel,Standard,Menu item,1 item (~110 g; assumed),310,11,57,4,0.5,3,5,650
+Sidley Austin Law Food Court,Jalapeno Bagel,Standard,Menu item,1 item (~110 g; assumed),290,10,58,2,0.5,3,5,540
+Sidley Austin Law Food Court,Almond Croissant,Standard,Menu item,1 item (~110 g; assumed),470,9,45,28,13,4,22,430
+Sidley Austin Law Food Court,Chicken Tenders w/ Honey Mustard Dipping Sauce,Standard,Menu item,3 tenders (~150 g) + sauce (~30 g),520,29,34,30,5,1,9,1100
+Sidley Austin Law Food Court,Small Soup of the Day,Broth-based soup (illustrative),Menu item,8 fl oz (assumed),110,6,15,3,1,2,3,760
+Sidley Austin Law Food Court,Small Soup of the Day,Cream-based soup (illustrative),Menu item,8 fl oz (assumed),220,6,20,13,7,2,5,800
+Sidley Austin Law Food Court,Medium Soup of the Day,Broth-based soup (illustrative),Menu item,12 fl oz (assumed),165,9,22.5,4.5,1.5,3,4.5,1140
+Sidley Austin Law Food Court,Medium Soup of the Day,Cream-based soup (illustrative),Menu item,12 fl oz (assumed),330,9,30,19.5,10.5,3,7.5,1200
+Sidley Austin Law Food Court,Large Soup of the Day,Broth-based soup (illustrative),Menu item,16 fl oz (assumed),220,12,30,6,2,4,6,1520
+Sidley Austin Law Food Court,Large Soup of the Day,Cream-based soup (illustrative),Menu item,16 fl oz (assumed),440,12,40,26,14,4,10,1600
+Whisk at Gaston,Drip Coffee,Small,Menu item,Small (volume not stated),0,0,0,0,0,0,0,5
+Whisk at Gaston,Drip Coffee,Medium,Menu item,Medium (volume not stated),0,0,0,0,0,0,0,5
+Whisk at Gaston,Drip Coffee,Large,Menu item,Large (volume not stated),5,0,0,0,0,0,0,5
+Whisk at Gaston,Americano,Small,Menu item,Small (volume not stated),10,0,2,0,0,0,0,10
+Whisk at Gaston,Americano,Medium,Menu item,Medium (volume not stated),15,0,3,0,0,0,0,15
+Whisk at Gaston,Americano,Large,Menu item,Large (volume not stated),25,0,5,0,0,0,0,25
+Whisk at Gaston,Cappuccino,Small,Menu item,Small (volume not stated),120,7,11,5,3,0,10,80
+Whisk at Gaston,Cappuccino,Medium,Menu item,Medium (volume not stated),140,8.2,12.8,5.8,3.5,0,11.7,95
+Whisk at Gaston,Cappuccino,Large,Menu item,Large (volume not stated),160,9.3,14.7,6.7,4,0,13.3,105
+Whisk at Gaston,Latte,Small,Menu item,Small (volume not stated),230,12,20,11,7,0,19,155
+Whisk at Gaston,Latte,Medium,Menu item,Medium (volume not stated),280,14.6,24.3,13.4,8.5,0,23.1,190
+Whisk at Gaston,Latte,Large,Menu item,Large (volume not stated),300,15.7,26.1,14.3,9.1,0,24.8,200
+Whisk at Gaston,Vanilla Latte,Small,Menu item,Small (volume not stated),170,6.4,23.4,5.7,3.5,0,22,90
+Whisk at Gaston,Vanilla Latte,Medium,Menu item,Medium (volume not stated),220,8.2,30.2,7.3,4.6,0,28.4,115
+Whisk at Gaston,Vanilla Latte,Large,Menu item,Large (volume not stated),240,9,33,8,5,0,31,125
+Whisk at Gaston,Caramel Macchiato,Small,Menu item,Small (volume not stated),240,9,33,8,5,0,30,145
+Whisk at Gaston,Caramel Macchiato,Medium,Menu item,Medium (volume not stated),320,12,44,10.7,6.7,0,40,195
+Whisk at Gaston,Caramel Macchiato,Large,Menu item,Large (volume not stated),370,13.9,50.9,12.3,7.7,0,46.2,225
+Whisk at Gaston,Mocha,Small,Menu item,Small (volume not stated),300,10,37,12,7,2,32,125
+Whisk at Gaston,Mocha,Medium,Menu item,Medium (volume not stated),350,11.7,43.2,14,8.2,2.3,37.3,145
+Whisk at Gaston,Mocha,Large,Menu item,Large (volume not stated),420,14,51.8,16.8,9.8,2.8,44.8,175
+Whisk at Gaston,White Chocolate Mocha,Small,Menu item,Small (volume not stated),360,10,45,15,9,0,42,180
+Whisk at Gaston,White Chocolate Mocha,Medium,Menu item,Medium (volume not stated),410,11.4,51.2,17.1,10.2,0,47.8,205
+Whisk at Gaston,White Chocolate Mocha,Large,Menu item,Large (volume not stated),480,13.3,60,20,12,0,56,240
+Whisk at Gaston,Espresso,Standard,Menu item,1 listed serving (volume not stated),10,0,2,0,0,0,0,5
+Whisk at Gaston,Whipped Cream,Add-on,Supplemental option,1 add-on portion (weight not stated),100,1,3,9,6,0,3,10
+Whisk at Gaston,Flavored Syrup,Regular syrup (upper listed calories),Supplemental option,1 add-on portion (amount not stated),30,0,7.5,0,0,0,7.5,0
+Whisk at Gaston,Flavored Syrup,Sugar-free syrup,Supplemental option,1 add-on portion (amount not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Flavored Sauce,Upper listed calories,Supplemental option,1 add-on portion (amount not stated),60,0.5,12,1,0.5,0,11,30
+Whisk at Gaston,Brewed Tea,Small,Menu item,Small (volume not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Brewed Tea,Medium,Menu item,Medium (volume not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Brewed Tea,Large,Menu item,Large (volume not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Matcha Latte,Small,Menu item,Small (volume not stated),210,8,28,7,4.5,1,24,100
+Whisk at Gaston,Matcha Latte,Medium,Menu item,Medium (volume not stated),300,11.4,40,10,6.4,1.4,34.3,145
+Whisk at Gaston,Matcha Latte,Large,Menu item,Large (volume not stated),340,13,45.3,11.3,7.3,1.6,38.9,160
+Whisk at Gaston,Iced Tea,Small,Menu item,Small (volume not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Iced Tea,Medium,Menu item,Medium (volume not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Iced Tea,Large,Menu item,Large (volume not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Iced Tea Lemonade,Small,Menu item,Small (volume not stated),40,0,10,0,0,0,10,5
+Whisk at Gaston,Iced Tea Lemonade,Medium,Menu item,Medium (volume not stated),50,0,12.5,0,0,0,12.5,5
+Whisk at Gaston,Iced Tea Lemonade,Large,Menu item,Large (volume not stated),90,0,22.5,0,0,0,22.5,10
+Whisk at Gaston,Cocoa,Small,Menu item,Small (volume not stated),420,12,62,14,9,3,54,190
+Whisk at Gaston,Cocoa,Medium,Menu item,Medium (volume not stated),530,15.1,78.2,17.7,11.4,3.8,68.1,240
+Whisk at Gaston,Cocoa,Large,Menu item,Large (volume not stated),600,17.1,88.6,20,12.9,4.3,77.1,270
+Whisk at Gaston,Vanilla Frappe,Small,Menu item,Small (volume not stated),370,7,52,15,9,0,47,190
+Whisk at Gaston,Vanilla Frappe,Medium,Menu item,Medium (volume not stated),470,8.9,66.1,19.1,11.4,0,59.7,240
+Whisk at Gaston,Vanilla Frappe,Large,Menu item,Large (volume not stated),600,11.4,84.3,24.3,14.6,0,76.2,310
+Whisk at Gaston,Chai Latte,Small,Menu item,Small (volume not stated),200,5,35,5,3,0,32,110
+Whisk at Gaston,Chai Latte,Medium,Menu item,Medium (volume not stated),240,6,42,6,3.6,0,38.4,130
+Whisk at Gaston,Chai Latte,Large,Menu item,Large (volume not stated),290,7.2,50.8,7.2,4.3,0,46.4,160
+Whisk at Gaston,Cold Brew,Small,Menu item,Small (volume not stated),0,0,0,0,0,0,0,5
+Whisk at Gaston,Cold Brew,Medium,Menu item,Medium (volume not stated),0,0,0,0,0,0,0,5
+Whisk at Gaston,Cold Brew,Large,Menu item,Large (volume not stated),0,0,0,0,0,0,0,5
+Whisk at Gaston,Nitro Cold Brew,Small,Menu item,Small (volume not stated),20,1,4,0,0,0,0,10
+Whisk at Gaston,Nitro Cold Brew,Medium,Menu item,Medium (volume not stated),25,1.2,5,0,0,0,0,10
+Whisk at Gaston,Nitro Cold Brew,Large,Menu item,Large (volume not stated),30,1.5,6,0,0,0,0,15
+Whisk at Gaston,Cold Brew Oat Latte,Small,Menu item,Small (volume not stated),150,3,22,6,0.5,2,8,115
+Whisk at Gaston,Cold Brew Oat Latte,Medium,Menu item,Medium (volume not stated),230,4.6,33.7,9.2,0.8,3.1,12.3,175
+Whisk at Gaston,Cold Brew Oat Latte,Large,Menu item,Large (volume not stated),300,6,44,12,1,4,16,230
+Whisk at Gaston,The Black Tie Original,Small,Menu item,Small (volume not stated),160,3,25,6,4,0,24,60
+Whisk at Gaston,The Black Tie Original,Medium,Menu item,Medium (volume not stated),190,3.6,29.7,7.1,4.8,0,28.5,70
+Whisk at Gaston,The Black Tie Original,Large,Menu item,Large (volume not stated),260,4.9,40.6,9.8,6.5,0,39,100
+Whisk at Gaston,The Black Tie Coconut,Small,Menu item,Small (volume not stated),160,3,25,6,4,0,24,60
+Whisk at Gaston,The Black Tie Coconut,Medium,Menu item,Medium (volume not stated),190,3.6,29.7,7.1,4.8,0,28.5,70
+Whisk at Gaston,The Black Tie Coconut,Large,Menu item,Large (volume not stated),260,4.9,40.6,9.8,6.5,0,39,100
+Whisk at Gaston,Caramel Frappe,Small,Menu item,Small (volume not stated),400,6,61,15,9,0,55,220
+Whisk at Gaston,Caramel Frappe,Medium,Menu item,Medium (volume not stated),460,6.9,70.1,17.2,10.3,0,63.2,255
+Whisk at Gaston,Caramel Frappe,Large,Menu item,Large (volume not stated),610,9.1,93,22.9,13.7,0,83.9,335
+Whisk at Gaston,Mocha Frappe,Small,Menu item,Small (volume not stated),370,7,52,15,9,2,46,180
+Whisk at Gaston,Mocha Frappe,Medium,Menu item,Medium (volume not stated),440,8.3,61.8,17.8,10.7,2.4,54.7,215
+Whisk at Gaston,Mocha Frappe,Large,Menu item,Large (volume not stated),570,10.8,80.1,23.1,13.9,3.1,70.9,275
+Whisk at Gaston,Matcha Frappe,Small,Menu item,Small (volume not stated),290,6,42,11,7,1,37,130
+Whisk at Gaston,Matcha Frappe,Medium,Menu item,Medium (volume not stated),360,7.4,52.1,13.7,8.7,1.2,45.9,160
+Whisk at Gaston,Matcha Frappe,Large,Menu item,Large (volume not stated),470,9.7,68.1,17.8,11.3,1.6,60,210
+Whisk at Gaston,Jumbo Chocolate Chip Cookie,Standard,Menu item,1 item (weight not stated),510,6,71,25,15,2,38,280
+Whisk at Gaston,Jumbo MM Pretzel Cookie,Standard,Menu item,1 item (weight not stated),550,7,77,25,16,2,38,420
+Whisk at Gaston,Blueberry Streusel Muffin,Standard,Menu item,1 item (weight not stated),490,7,90,13,5,2,48,280
+Whisk at Gaston,Apricot Cardamom Scone,Standard,Menu item,1 item (weight not stated),280,6,44,10,6,3,18,270
+Whisk at Gaston,Cherry Cheese Danish,Standard,Menu item,1 item (weight not stated),360,7,40,18,11,1,15,360
+Whisk at Gaston,Black and White Cup Cake,Standard,Menu item,1 item (weight not stated),450,4,69,19,8,2,54,330
+Whisk at Gaston,Smores Bar,Standard,Menu item,1 item (weight not stated),370,2,64,11,7,2,36,250
+Whisk at Gaston,Orange Date Nut Cake,Standard,Menu item,1 item (weight not stated),480,4,62,26,2,4,39,120
+Whisk at Gaston,Chocolate Croissant,Standard,Menu item,1 item (weight not stated),270,5,28,14,9,2,8,250
+Whisk at Gaston,Plain Croissant,Standard,Menu item,1 item (weight not stated),280,6,29,15,9,1,5,320
+Whisk at Gaston,Cinnamon Roll,Standard,Menu item,1 item (weight not stated),450,4,58,22,9,1,37,480
+Whisk at Gaston,Plain Bagel,Standard,Menu item,1 item (weight not stated),380,13,71,1,0,3,5,1080
+Whisk at Gaston,Everything Bagel,Standard,Menu item,1 item (weight not stated),400,12,66,1,0,3,4,1800
+Whisk at Gaston,Cinnamon Raisin Bagel,Standard,Menu item,1 item (weight not stated),380,13,73,1,0,4,9,1020
+Whisk at Gaston,Almond Croissant,Standard,Menu item,1 item (~110 g; assumed),470,9,45,28,13,4,22,430
+Whisk at Gaston,Apple Turnover,Standard,Menu item,1 item (~100 g; assumed),340,4,44,17,8,2,19,280
+Whisk at Gaston,Craisin Cherry Oatmeal,Standard,Menu item,1 bowl (~250 g prepared; assumed),300,8,59,5,1,6,26,100
+Whisk at Gaston,Brown Sugar Oatmeal,Standard,Menu item,1 bowl (~250 g prepared; assumed),210,5,40,3,0.5,4,16,5
+Whisk at Gaston,Plain Cream Cheese,Standard,Side,2 tbsp (28 g; assumed),100,2,2,10,6,0,1,90
+Whisk at Gaston,Water Cup,Standard,Side,1 cup (volume not stated),0,0,0,0,0,0,0,0
+Whisk at Gaston,Peppermint Mocha,Standard,Menu item,12 fl oz (assumed),340,10,47,12,7,2,42,135
+Whisk at Gaston,Holiday Spice Latte,Standard,Menu item,12 fl oz (assumed),250,10,33,9,5,0,31,130
+Whisk at Gaston,Iced Peppermint Bark Matcha,Standard,Menu item,16 fl oz (assumed),320,8,48,11,6,1,42,130
+Whisk at Gaston,Iced Black Cherry Energy Drink,Standard,Menu item,16 fl oz (assumed),170,0,43,0,0,0,42,20
+Starbucks - Meal Exchange - Newcomb Hall,Tall Hot Tea,Beverage only,Menu item,Tall (12 fl oz),0,0,0,0,0,0,0,0
+Starbucks - Meal Exchange - Newcomb Hall,Tall Pike Roasted Hot Coffee,Beverage only,Menu item,Tall (12 fl oz),5,1,0,0,0,0,0,10
+Starbucks - Meal Exchange - Newcomb Hall,Tall Pike Roast Iced Coffee,Beverage only,Menu item,Tall (12 fl oz),5,0,0,0,0,0,0,5
+Commerce Cafe,Orange Date Nut Cake,Standard,Menu item,1 item (weight not stated),480,4,62,26,2,4,39,120
+Commerce Cafe,Smores Bar,Standard,Menu item,1 item (weight not stated),370,2,64,11,7,2,36,250
+Commerce Cafe,Black and White Cupcake,Standard,Menu item,1 item (weight not stated),450,4,69,19,8,2,54,330
+Commerce Cafe,Apricot Cardamom Scone,Standard,Menu item,1 item (weight not stated),280,6,44,10,6,3,18,270
+Commerce Cafe,Blueberry Streusel Muffin,Standard,Menu item,1 item (weight not stated),490,7,90,13,5,2,48,280
+Commerce Cafe,Chocolate Croissant,Standard,Menu item,1 item (weight not stated),270,5,28,14,9,2,8,250
+Commerce Cafe,Jumbo Chocolate Chip Cookie,Standard,Menu item,1 item (weight not stated),510,6,71,25,15,2,38,280
+Commerce Cafe,Cinnamon Roll,Standard,Menu item,1 item (weight not stated),450,4,58,22,9,1,37,480
+Commerce Cafe,Plain Croissant,Standard,Menu item,1 item (weight not stated),280,6,29,15,9,1,5,320
+Commerce Cafe,Cherry Cheese Danish,Standard,Menu item,1 item (weight not stated),360,7,40,18,11,1,15,360
+Commerce Cafe,Jumbo MM Pretzel Cookie,Standard,Menu item,1 item (weight not stated),550,7,77,25,16,2,38,420
+Commerce Cafe,Almond Croissant,Standard,Menu item,1 item (~110 g; assumed),470,9,45,28,13,4,22,430
+Commerce Cafe,Bacon and Swiss Quiche,Standard,Menu item,1 item (~160 g; assumed),500,19,29,35,17,1,3,790
+Commerce Cafe,Lemon Blueberry Cake,Standard,Menu item,1 item (~130 g; assumed),470,5,67,21,10,2,46,330
+Commerce Cafe,Chocolate Banana Caramel Tart,Standard,Menu item,1 item (~140 g; assumed),540,6,70,27,15,3,44,330
+Commerce Cafe,Vanilla Bean Cheesecake Berry Compote,Standard,Menu item,1 item (~150 g; assumed),500,8,49,31,18,1,37,380
+Commerce Cafe,Mango Coconut Tres Leches Cake,Standard,Menu item,1 item (~150 g; assumed),470,8,62,21,12,2,47,280
+Commerce Cafe,Bagel Everything,Standard,Menu item,1 item (~110 g; assumed),310,11,57,4,0.5,3,5,650
+Commerce Cafe,Bagel Plain,Standard,Menu item,1 item (~110 g; assumed),290,10,58,2,0.5,3,6,490
+Commerce Cafe,Bagel Cinnamon Raisin,Standard,Menu item,1 item (~110 g; assumed),300,10,61,2,0.5,3,11,420
+Commerce Cafe,Jalapeno Cheddar Bagel,Standard,Menu item,1 bagel (~115 g; assumed),330,12,57,6,3,3,5,630
+Commerce Cafe,All Day Breakfast Bagel,Standard,Menu item,1 sandwich (~190 g; assumed),490,25,59,18,8,3,6,900
+Commerce Cafe,Mint Latte & Pastry,Plain Croissant (if eligible),Menu item,12 fl oz latte + 1 pastry (assumed),500,15,60,22,13,1,35,440
+Commerce Cafe,Mint Latte & Pastry,Chocolate Croissant (if eligible),Menu item,12 fl oz latte + 1 pastry (assumed),490,14,59,21,13,2,38,370
+Commerce Cafe,Mint Latte & Pastry,Blueberry Streusel Muffin (if eligible),Menu item,12 fl oz latte + 1 pastry (assumed),710,16,121,20,9,2,78,400
+Commerce Cafe,Mint Latte & Pastry,Jumbo Chocolate Chip Cookie (if eligible),Menu item,12 fl oz latte + 1 pastry (assumed),730,15,102,32,19,2,68,400
+Commerce Cafe,Mint Latte & Pastry,Cherry Cheese Danish (if eligible),Menu item,12 fl oz latte + 1 pastry (assumed),580,16,71,25,15,1,45,480
+Commerce Cafe,Drip Coffee,Small,Menu item,Small (volume not stated),0,0,0,0,0,0,0,5
+Commerce Cafe,Drip Coffee,Medium,Menu item,Medium (volume not stated),0,0,0,0,0,0,0,5
+Commerce Cafe,Drip Coffee,Large,Menu item,Large (volume not stated),5,0,0,0,0,0,0,5
+Commerce Cafe,Espresso,Standard,Menu item,1 listed serving (volume not stated),10,0,2,0,0,0,0,5
+Commerce Cafe,Americano,Small,Menu item,Small (volume not stated),10,0,2,0,0,0,0,10
+Commerce Cafe,Americano,Medium,Menu item,Medium (volume not stated),15,0,3,0,0,0,0,15
+Commerce Cafe,Americano,Large,Menu item,Large (volume not stated),25,0,5,0,0,0,0,25
+Commerce Cafe,Cappuccino,Small,Menu item,Small (volume not stated),120,7,11,5,3,0,10,80
+Commerce Cafe,Cappuccino,Medium,Menu item,Medium (volume not stated),140,8.2,12.8,5.8,3.5,0,11.7,95
+Commerce Cafe,Cappuccino,Large,Menu item,Large (volume not stated),160,9.3,14.7,6.7,4,0,13.3,105
+Commerce Cafe,Latte,Small,Menu item,Small (volume not stated),230,12,20,11,7,0,19,155
+Commerce Cafe,Latte,Medium,Menu item,Medium (volume not stated),280,14.6,24.3,13.4,8.5,0,23.1,190
+Commerce Cafe,Latte,Large,Menu item,Large (volume not stated),300,15.7,26.1,14.3,9.1,0,24.8,200
+Commerce Cafe,Vanilla Latte,Small,Menu item,Small (volume not stated),170,6.4,23.4,5.7,3.5,0,22,90
+Commerce Cafe,Vanilla Latte,Medium,Menu item,Medium (volume not stated),220,8.2,30.2,7.3,4.6,0,28.4,115
+Commerce Cafe,Vanilla Latte,Large,Menu item,Large (volume not stated),240,9,33,8,5,0,31,125
+Commerce Cafe,Caramel Macchiato,Small,Menu item,Small (volume not stated),240,9,33,8,5,0,30,145
+Commerce Cafe,Caramel Macchiato,Medium,Menu item,Medium (volume not stated),320,12,44,10.7,6.7,0,40,195
+Commerce Cafe,Caramel Macchiato,Large,Menu item,Large (volume not stated),370,13.9,50.9,12.3,7.7,0,46.2,225
+Commerce Cafe,Mocha,Small,Menu item,Small (volume not stated),300,10,37,12,7,2,32,125
+Commerce Cafe,Mocha,Medium,Menu item,Medium (volume not stated),350,11.7,43.2,14,8.2,2.3,37.3,145
+Commerce Cafe,Mocha,Large,Menu item,Large (volume not stated),420,14,51.8,16.8,9.8,2.8,44.8,175
+Commerce Cafe,White Chocolate Mocha,Small,Menu item,Small (volume not stated),360,10,45,15,9,0,42,180
+Commerce Cafe,White Chocolate Mocha,Medium,Menu item,Medium (volume not stated),410,11.4,51.2,17.1,10.2,0,47.8,205
+Commerce Cafe,White Chocolate Mocha,Large,Menu item,Large (volume not stated),480,13.3,60,20,12,0,56,240
+Commerce Cafe,Brewed Tea,Small,Menu item,Small (volume not stated),0,0,0,0,0,0,0,0
+Commerce Cafe,Brewed Tea,Medium,Menu item,Medium (volume not stated),0,0,0,0,0,0,0,0
+Commerce Cafe,Brewed Tea,Large,Menu item,Large (volume not stated),0,0,0,0,0,0,0,0
+Commerce Cafe,Matcha Latte,Small,Menu item,Small (volume not stated),210,8,28,7,4.5,1,24,100
+Commerce Cafe,Matcha Latte,Medium,Menu item,Medium (volume not stated),300,11.4,40,10,6.4,1.4,34.3,145
+Commerce Cafe,Matcha Latte,Large,Menu item,Large (volume not stated),340,13,45.3,11.3,7.3,1.6,38.9,160
+Commerce Cafe,Chai Latte,Small,Menu item,Small (volume not stated),200,5,35,5,3,0,32,110
+Commerce Cafe,Chai Latte,Medium,Menu item,Medium (volume not stated),240,6,42,6,3.6,0,38.4,130
+Commerce Cafe,Chai Latte,Large,Menu item,Large (volume not stated),290,7.2,50.8,7.2,4.3,0,46.4,160
+Commerce Cafe,Cocoa,Small,Menu item,Small (volume not stated),420,12,62,14,9,3,54,190
+Commerce Cafe,Cocoa,Medium,Menu item,Medium (volume not stated),530,15.1,78.2,17.7,11.4,3.8,68.1,240
+Commerce Cafe,Cocoa,Large,Menu item,Large (volume not stated),600,17.1,88.6,20,12.9,4.3,77.1,270
+Commerce Cafe,Iced Coffee,Small,Menu item,12 fl oz (assumed),5,0,0,0,0,0,0,5
+Commerce Cafe,Iced Coffee,Medium,Menu item,16 fl oz (assumed),5,0,0,0,0,0,0,5
+Commerce Cafe,Iced Coffee,Large,Menu item,20 fl oz (assumed),5,0,0,0,0,0,0,5
+Commerce Cafe,Fresh Squeezed Orange Juice,Standard,Menu item,12 fl oz (assumed),165,3,39,1,0,1,31,5
+Commerce Cafe,Tractor Juice Strawberry Dragonfruit,Standard,Menu item,12 fl oz as prepared (assumed local portion),120,0,29,0,0,0,29,0
+Commerce Cafe,Tractor Juice Lemonade,Standard,Menu item,12 fl oz as prepared (assumed local portion),130,0,31,0,0,1,29,5
+Commerce Cafe,Tractor Juice Berry Patch,Standard,Menu item,12 fl oz as prepared (assumed local portion),130,0,31,0,0,0,31,0
+Commerce Cafe,MLT Chamomile Citrus Tea 15 ea,Standard,Menu item,1 brewed tea bag (8 fl oz; 15 bags per box),0,0,0,0,0,0,0,0
+Commerce Cafe,MLT African Nectar 15 ea,Standard,Menu item,1 brewed tea bag (8 fl oz; 15 bags per box),0,0,0,0,0,0,0,0
+Commerce Cafe,MLT Green Dragon Tea 15 ea,Standard,Menu item,1 brewed tea bag (8 fl oz; 15 bags per box),0,0,0,0,0,0,0,0
+Commerce Cafe,MLT Masala Chai Tea 15 ea,Standard,Menu item,1 brewed tea bag (8 fl oz; 15 bags per box),0,0,0,0,0,0,0,0
+Commerce Cafe,MLT Earl Grey Tea 15 ea,Standard,Menu item,1 brewed tea bag (8 fl oz; 15 bags per box),0,0,0,0,0,0,0,0
+Commerce Cafe,MLT Spring Jasmine Tea 15 ea,Standard,Menu item,1 brewed tea bag (8 fl oz; 15 bags per box),0,0,0,0,0,0,0,0
+Commerce Cafe,MLT Green Tea Tropical 15 ea,Standard,Menu item,1 brewed tea bag (8 fl oz; 15 bags per box),0,0,0,0,0,0,0,0
+Blenz Bowls,Acai - Small,Base only,Menu item,16 oz bowl (size mapping assumed),207,0,44,5,2,9,30,0
+Blenz Bowls,Acai - Regular,Base only,Menu item,24 oz bowl (size mapping assumed),326,0,69,7,4,15,47,0
+Blenz Bowls,Ocean - Small,Base only,Menu item,16 oz bowl (size mapping assumed),357,0,45,17,17,0,38,59
+Blenz Bowls,Hoos Bowl - Small,Base only,Menu item,16 oz bowl (size mapping assumed),179,0,23,9,9,0,19,30
+Blenz Bowls,Hoos Bowls - Regular,Base only,Menu item,24 oz bowl (size mapping assumed),269,0,34,13,13,0,29,45
+Blenz Bowls,Strawberry Frost Smoothie,Standard,Menu item,16 fl oz (assumed),340,5,60,11,8,7,40,40
+Blenz Bowls,Granola,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),234,6,43,5,1,5,11,71
+Blenz Bowls,Almond Flakes,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),168,7,4,15,1,2,1,10
+Blenz Bowls,Coco Flakes,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),119,1,4,12,10,3,1,7
+Blenz Bowls,Chia Seeds,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),49,2,4,3,0,3,0,2
+Blenz Bowls,Banana,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),40,1,10,0,0,1,6,1
+Blenz Bowls,Strawberries,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),21,0,5,0,0,1,3,1
+Blenz Bowls,Blueberries,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),20,0,5,0,0,1,4,0
+Blenz Bowls,Raspberries,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),31,1,7,0,0,4,3,1
+Blenz Bowls,Kiwi,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),21,0,5,0,0,1,3,1
+Blenz Bowls,Peanut Butter (Unsalted),Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),60,2,2,5,1,1,1,2
+Blenz Bowls,Nutella,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),54,1,6,3,0,0,6,4
+Blenz Bowls,Honey,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),30,0,8,0,0,0,8,0
+Blenz Bowls,Pineapple,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),13,0,3,0,0,0,3,0
+Blenz Bowls,Cacao Nibs,Bowl topping,Supplemental option,1 published 16/24 oz bowl topping portion (weight not stated),51,2,4,5,3,4,0,0
+Blenz Bowls,PB Fit Powder,Add-in,Supplemental option,1 scoop,60,7,6,2,0,2,4,95
+Blenz Bowls,Vanilla Protein,Add-in,Supplemental option,1 scoop,120,25,2,1,0,0.5,1,40
+Blenz Bowls,Chocolate PB Protein,Add-in,Supplemental option,1 scoop,130,25,5,2,0,0.5,1,95
+Blenz Bowls,Ocean - Regular,Base only,Menu item,24 oz bowl (size mapping assumed),536,0,68,26,26,0,57,89
+Blenz Bowls,Pitaya - Small,Base only,Menu item,16 oz bowl (size mapping assumed),190,3,44,0.5,0,8,26,15
+Blenz Bowls,Pitaya - Regular,Base only,Menu item,24 oz bowl (size mapping assumed),285,5,66,1,0,12,39,25
+Blenz Bowls,Beach Bum Smoothie,Standard,Menu item,16 fl oz,220,3,48,2.5,0,5,35,110
+Blenz Bowls,Oasis Smoothie,Standard,Menu item,16 fl oz,250,9,44,4.5,0.5,6,28,190
+Blenz Bowls,Sunset Smoothie,Standard,Menu item,16 fl oz,200,3,43,2.5,0,5,30,110
+Blenz Bowls,Happy Hippie Smoothie,Standard,Menu item,16 fl oz,200,3,43,2.5,0,5,31,110
+Blenz Bowls,Zen Zone Smoothie,Standard,Menu item,16 fl oz,260,3,57,2.5,0,7,38,110
+Blenz Bowls,Chocolate Almond Smoothie,Standard,Menu item,16 fl oz,274,9,46,6,1.5,8,27,140
+Blenz Bowls,Ginger Turmeric Smoothie,Standard,Menu item,16 fl oz,350,4,82,1,0,6,62,15
+Blenz Bowls,Ocean Smoothie,Standard,Menu item,16 fl oz,220,3,48,2.5,0,5,34,115
+Blenz Bowls,Greenie Smoothie,Standard,Menu item,16 fl oz,210,4,44,2.5,0,6,29,130
+Blenz Bowls,Power Brew Smoothie,Standard,Menu item,16 fl oz,310,27,44,3.5,0.5,4,28,160
+Blenz Bowls,Blueberry PB&J,Standard,Menu item,24 fl oz,418,28,63,6,1,7,40,250
+Blenz Bowls,Magic Berry,Standard,Menu item,24 fl oz,502,29,86,5,0.5,10,56,200
+Blenz Bowls,Strawberry PB&J,Standard,Menu item,24 fl oz,374,28,52,6,1,7,32,250
+Blenz Bowls,Cinnamon Coffee,Standard,Menu item,24 fl oz,360,27,57,3,0.5,6,38,150
+Blenz Bowls,Super Green,Standard,Menu item,24 fl oz,380,28,42,11,1.5,8,23,210
+Blenz Bowls,Beach Bum Bowl,Base only,Menu item,16 oz bowl (assumed),220,3,48,2.5,0,5,35,110
+Blenz Bowls,Happy Hippie Bowl,Base only,Menu item,16 oz bowl (assumed),200,3,43,2.5,0,5,31,110
+Blenz Bowls,Oasis Bowl,Base only,Menu item,16 oz bowl (assumed),250,9,44,4.5,0.5,6,28,190
+Blenz Bowls,Sunset Bowl,Base only,Menu item,16 oz bowl (assumed),200,3,43,2.5,0,5,30,110
+Blenz Bowls,Zen Zone Bowl,Base only,Menu item,16 oz bowl (assumed),260,3,57,2.5,0,7,38,110
+Blenz Bowls,Cold Brew,Standard,Menu item,16 fl oz (assumed),5,0,0,0,0,0,0,15
+Blenz Bowls,Cold Brew - Almond Milk (UNSWEETENED),Standard,Menu item,16 fl oz (assumed),20,0.5,1,1.5,0,0,0,80
+Blenz Bowls,Cold Brew - Caramel,Standard,Menu item,16 fl oz (assumed),60,0,10,2,0.5,0,9,35
+Blenz Bowls,Cold Brew - Vanilla,Standard,Menu item,16 fl oz (assumed),60,0,10,2,0.5,0,9,35
+Damor Chai Cafe,S'Mores Latte - Limited Time Only,Iced,Menu item,16 fl oz (assumed),410,8,62,14,8,1,52,180
+Damor Chai Cafe,Cupcake Latte - Limited Time Only,Iced,Menu item,16 fl oz (assumed),360,8,54,12,7,0,46,150
+Damor Chai Cafe,Cookie Butter Latte - Limited Time Only,Iced,Menu item,16 fl oz (assumed),440,9,58,19,9,1,44,200
+Damor Chai Cafe,Banana Bread Latte - Limited Time Only,Iced,Menu item,16 fl oz (assumed),380,8,56,13,8,0,48,170
+Damor Chai Cafe,Apple Spice Chai - Limited Time Only,Iced,Menu item,16 fl oz (assumed),370,7,58,12,7,0,50,140
+Damor Chai Cafe,NEW Hash Browns,Standard,Menu item,6 patties,420,6,51,21,3,5,1,690
+Damor Chai Cafe,NEW French Toast Sticks,With maple syrup,Menu item,6 sticks + syrup,540,10,82,19,4,2,36,480
+Damor Chai Cafe,NEW Damor Egg Wrap,Standard,Menu item,1 wrap,620,24,54,34,10,4,4,1180
+Damor Chai Cafe,Damor Chai,Hot,Menu item,16 fl oz,290,8,44,9,5.5,0,40,120
+Damor Chai Cafe,Damor Chai,Iced,Menu item,16 fl oz,400,9,56,15,9,0,50,150
+Damor Chai Cafe,Dirty Chai,Hot,Menu item,16 fl oz,340,9,52,10,6,0,46,130
+Damor Chai Cafe,Dirty Chai,Iced,Menu item,16 fl oz,260,7,40,8,5,0,36,110
+Damor Chai Cafe,Strawberry Matcha,Hot,Menu item,16 fl oz,230,6,38,6,3.5,1,32,100
+Damor Chai Cafe,Strawberry Matcha,Iced,Menu item,16 fl oz,340,7,49,13,8,1,43,130
+Damor Chai Cafe,Vanilla Protein Latte,Iced,Menu item,16 fl oz,320,24,32,10,6,0,26,220
+Damor Chai Cafe,Damor Blanc,Iced,Menu item,16 fl oz (assumed),140,2,14,8,5,0,12,65
+Damor Chai Cafe,Nora's Shaken Espresso,Iced,Menu item,16 fl oz (assumed),260,4,34,12,5,1,24,130
+Damor Chai Cafe,Strawberry Bliss Refresher,Iced,Menu item,16 fl oz,200,0,49,0,0,1,45,20
+Damor Chai Cafe,Strawberry Lemonade,Iced,Menu item,16 fl oz (assumed),210,0,52,0,0,1,48,20
+Damor Chai Cafe,Avocado Toast,Standard,Menu item,1 slice,220,6,24,11,1.5,6,2,340
+Damor Chai Cafe,Burrata Avocado Toast,Standard,Menu item,1 slice,350,12,28,21,7,6,4,520
+Damor Chai Cafe,Egg & Cheese Sandwich,Standard,Menu item,1 sandwich,490,21,38,28,9,3,4,920
+Damor Chai Cafe,Avocado Egg Sandwich,Standard,Menu item,1 sandwich,520,20,42,30,7,7,4,780
+Damor Chai Cafe,Harissa Chicken Sandwich,Standard,Menu item,1 sandwich,540,32,44,26,4.5,4,5,1080
+Damor Chai Cafe,Mediterranean Wellness Sandwich,Standard,Menu item,1 sandwich,530,34,42,25,6,4,5,1050
+Damor Chai Cafe,Baba's Pistachio Chai,Hot,Menu item,16 fl oz (assumed),330,9,46,12,6,1,40,140
+Damor Chai Cafe,Baba's Pistachio Chai,Iced,Menu item,16 fl oz (assumed),420,10,54,18,9.5,1,46,170
+Damor Chai Cafe,Cinnamon Vanilla Oat Milk Chai,Hot,Menu item,16 fl oz (assumed),290,4,52,7,1,2,40,160
+Damor Chai Cafe,Cinnamon Vanilla Oat Milk Chai,Iced,Menu item,16 fl oz (assumed),370,5,58,13,5,2,46,180
+Damor Chai Cafe,Chai Protein Latte,Iced,Menu item,16 fl oz (assumed),360,24,40,11,6.5,0,34,240
+Damor Chai Cafe,Pumpkin Spice Chai,Hot,Menu item,16 fl oz (assumed),310,8,49,9,5.5,1,44,140
+Damor Chai Cafe,Pumpkin Spice Chai,Iced,Menu item,16 fl oz (assumed),410,9,59,15,9,1,52,160
+Damor Chai Cafe,Honey Citrus Green Tea,Hot,Menu item,16 fl oz (assumed),90,0,23,0,0,0,22,10
+Damor Chai Cafe,Spiced Black Tea Latte,Hot,Menu item,16 fl oz (assumed),240,8,34,8,5,0,31,115
+Damor Chai Cafe,Matcha Latte,Hot,Menu item,16 fl oz (assumed),230,8,32,8,5,1,28,115
+Damor Chai Cafe,Matcha Latte,Iced,Menu item,16 fl oz (assumed),320,9,40,14,8.5,1,35,140
+Damor Chai Cafe,Pistachio Matcha Latte,Hot,Menu item,16 fl oz (assumed),280,9,36,11,5.5,1,30,130
+Damor Chai Cafe,Pistachio Matcha Latte,Iced,Menu item,16 fl oz (assumed),380,10,45,18,9,1,38,160
+Damor Chai Cafe,Matcha Lemonade,Iced,Menu item,16 fl oz (assumed),190,1,47,0,0,1,43,15
+Damor Chai Cafe,Matcha Chai,Iced,Menu item,16 fl oz (assumed),280,7,44,8,5,1,39,120
+Damor Chai Cafe,Blue Bloom,Iced,Menu item,16 fl oz (assumed),160,0,40,0,0,1,36,15
+Damor Chai Cafe,Mandarin Mint,Iced,Menu item,16 fl oz (assumed),170,0,42,0,0,1,38,15
+Damor Chai Cafe,Mango Berry Swirl,Iced,Menu item,16 fl oz (assumed),220,1,42,5,4.5,1,38,45
+Damor Chai Cafe,CoCo Glow,Iced,Menu item,16 fl oz (assumed),110,0,27,0,0,1,22,260
+Damor Chai Cafe,Turmeric Collagen Refresher,Iced,Menu item,16 fl oz (assumed),130,10,22,0,0,0,20,45
+Damor Chai Cafe,The Comeback,Iced,Menu item,16 fl oz (assumed),120,0,30,0,0,0,28,15
+Damor Chai Cafe,Lemonade,Iced,Menu item,16 fl oz (assumed),190,0,48,0,0,0,45,15
+Damor Chai Cafe,Cold Brew,Iced,Menu item,16 fl oz (assumed),5,0,0,0,0,0,0,15
+Damor Chai Cafe,Cloud Cold Brew,Iced,Menu item,16 fl oz (assumed),130,2,14,7,4.5,0,12,60
+Damor Chai Cafe,Salted Chocolate Cold Brew,Iced,Menu item,16 fl oz (assumed),160,3,18,8,5,1,15,240
+Damor Chai Cafe,Drip Coffee,Hot,Menu item,16 fl oz (assumed),5,0,0,0,0,0,0,10
+Damor Chai Cafe,Drip Coffee,Iced,Menu item,16 fl oz (assumed),5,0,0,0,0,0,0,10
+Damor Chai Cafe,Espresso Shot,Standard,Menu item,1 shot (1 fl oz),5,0,1,0,0,0,0,5
+Damor Chai Cafe,Latte,Hot,Menu item,16 fl oz (assumed),190,10,15,10,6,0,14,140
+Damor Chai Cafe,Latte,Iced,Menu item,16 fl oz (assumed),150,8,12,8,5,0,11,110
+Damor Chai Cafe,Coco Espresso Cloud,Iced,Menu item,16 fl oz (assumed),150,2,24,5,3,0,20,95
+Damor Chai Cafe,Vanilla Caramel Latte,Hot,Menu item,16 fl oz (assumed),320,9,46,11,6.5,0,42,180
+Damor Chai Cafe,Vanilla Caramel Latte,Iced,Menu item,16 fl oz (assumed),360,9,48,14,8.5,0,44,190
+Damor Chai Cafe,Salted Caramel Latte,Iced,Menu item,16 fl oz (assumed),370,9,50,15,9,0,45,340
+Damor Chai Cafe,Spanish Latte,Hot,Menu item,16 fl oz (assumed),330,11,45,12,7.5,0,43,160
+Damor Chai Cafe,Spanish Latte,Iced,Menu item,16 fl oz (assumed),290,10,40,10,6,0,38,140
+Damor Chai Cafe,Dirty Chocolate,Hot,Menu item,16 fl oz (assumed),360,10,48,14,8.5,2,42,160
+Damor Chai Cafe,Dirty Chocolate,Iced,Menu item,16 fl oz (assumed),390,10,50,16,10,2,44,170
+Damor Chai Cafe,Caramel Protein Latte,Iced,Menu item,16 fl oz (assumed),350,24,38,11,6.5,0,32,260
+Damor Chai Cafe,Salted Caramel Protein Latte,Iced,Menu item,16 fl oz (assumed),350,24,38,11,6.5,0,32,420
+Damor Chai Cafe,Pistachio Protein Latte,Iced,Menu item,16 fl oz (assumed),360,25,36,13,6.5,1,29,230
+Damor Chai Cafe,Cucumber & Labneh Toast,Standard,Menu item,1 slice,270,10,26,14,5,2,4,460
+Damor Chai Cafe,Labneh & Za'atar Toast,Standard,Menu item,1 slice,290,10,26,16,5.5,3,4,480
+Damor Chai Cafe,Cream Cheese & Jelly Toast,Standard,Menu item,1 slice,320,7,42,14,8,2,18,350
+Damor Chai Cafe,Pistachio Lemon Chicken Sandwich,Standard,Menu item,1 sandwich,580,34,44,30,5,5,5,960
+Damor Chai Cafe,Strawberry Protein Chicken Sandwich,Standard,Menu item,1 sandwich,520,33,46,23,6.5,4,11,880
+Damor Chai Cafe,Pistachio Herb Chicken Salad,Standard,Menu item,1 salad,460,31,24,27,4,7,9,680
+Damor Chai Cafe,Harissa Chicken Salad,Standard,Menu item,1 salad,430,30,18,26,4,6,5,780
+Damor Chai Cafe,Bagel,Plain (no spread),Menu item,1 bagel,270,10,53,1.5,0,2,5,450
+Damor Chai Cafe,Plain,Open-faced bagel with house cream cheese,Menu item,1 bagel,410,12,55,15,9,2,7,590
+Damor Chai Cafe,Everything Savory,Open-faced bagel with everything savory cream cheese,Menu item,1 bagel,420,12,56,16,9,2,7,680
+Damor Chai Cafe,Strawberry Shortcake,Open-faced bagel with strawberry shortcake cream cheese,Menu item,1 bagel,460,12,66,16,9,2,18,560
+Damor Chai Cafe,Bagel Bites,Cream cheese filled,Menu item,1 order (3 bites assumed),330,9,42,14,8,2,5,540
+Damor Chai Cafe,Egg Souffle Bites,Standard,Menu item,2 bites,300,19,10,20,9,1,2,640
+Twisted Tortilla,Burrito Bowl,Standard (estimated build),Menu item,1 bowl,690,38,76,25,8,11,5,1450
+Twisted Tortilla,Burrito,Standard (estimated build),Menu item,1 burrito,920,44,112,32,10,13,6,1950
+Twisted Tortilla,Quesadilla,Standard (estimated build),Menu item,1 quesadilla,760,36,56,42,18,3,3,1480
+Twisted Tortilla,Tacos,Standard (estimated build),Menu item,3 tacos,630,33,60,27,9,7,4,1280
+Twisted Tortilla,Salad Bowl,Standard (estimated build),Menu item,1 bowl,540,34,42,26,8,10,6,1180
+Twisted Tortilla,Loaded Nachos,Standard (estimated build),Menu item,1 order,980,34,98,50,16,10,5,1780
+Twisted Tortilla,Side Cup of Sour Cream,Standard,Side,2 oz cup (assumed),110,1.5,2,11,6.5,0,2,30
+Twisted Tortilla,Side of Chips,Standard,Side,2 oz (assumed),280,4,36,14,2,3,0,220
+Twisted Tortilla,Black Beans,Side portion,Side,4 oz (assumed),130,8,22,1,0,7,1,240
+Twisted Tortilla,Corn Salsa,Side portion,Side,4 oz (assumed),80,2,17,1,0,2,4,280
+Twisted Tortilla,Queso,Side portion,Side,4 oz (assumed),240,9,8,19,11,0,3,640
+Twisted Tortilla,Spanish Rice,Side portion,Side,4 oz (assumed),180,3.5,34,3,0.5,1,2,380
+Twisted Tortilla,Adobo Chicken,Side portion,Side,4 oz (assumed),190,30,2,7,2,0,1,420
+Twisted Tortilla,Chips & Queso,Standard,Side,2 oz chips + 4 oz queso (assumed),520,13,44,33,13,3,3,860
+Twisted Tortilla,Pico de Gallo,Side portion,Side,4 oz (assumed),25,1,5,0,0,1,3,260
+Twisted Tortilla,Beef,Side portion,Side,4 oz (assumed),240,24,2,15,6,0,1,460
+Twisted Tortilla,Mango Lassi,Standard,Menu item,16 fl oz (assumed),280,6,52,5,3,1,46,95
+Chick-fil-A - Pav XI - Newcomb Hall,Freshly-Brewed Sweet Iced Tea,Medium,Menu item,16 fl oz,120,0,31,0,0,0,29,10
+Chick-fil-A - Pav XI - Newcomb Hall,Freshly-Brewed Sweet Iced Tea,Large,Menu item,24 fl oz,170,0,45,0,0,0,43,15
+Chick-fil-A - Pav XI - Newcomb Hall,Freshly-Brewed Unsweetened Iced Tea,Standard,Menu item,16 fl oz,0,0,0,0,0,0,0,10
+Chick-fil-A - Pav XI - Newcomb Hall,Sunjoy,"Medium (1/2 Sweet Tea, 1/2 Lemonade)",Menu item,16 fl oz,140,0,36,0,0,0,35,15
+Chick-fil-A - Pav XI - Newcomb Hall,Sunjoy,"Large (1/2 Sweet Tea, 1/2 Lemonade)",Menu item,24 fl oz,260,0,66,0,0,0,64,25
+Chick-fil-A - Pav XI - Newcomb Hall,Cup of Water,Standard,Menu item,16 fl oz,0,0,0,0,0,0,0,0
+Chick-fil-A - Pav XI - Newcomb Hall,Cold Brew Iced Coffee,Original,Menu item,16 fl oz,190,4,29,6,4,0,26,105
+Chick-fil-A - Pav XI - Newcomb Hall,Dr Pepper Float,Standard,Menu item,16 fl oz (assumed),390,6,74,8,5,0,68,140
+Chick-fil-A - Pav XI - Newcomb Hall,Frosted Dr Pepper,Standard,Menu item,16 fl oz (assumed),410,7,76,9,5.5,0,70,160
+Chick-fil-A - Pav XI - Newcomb Hall,Chocolate Chunk Cookie,Single,Menu item,1 cookie (78 g),350,4,48,16,7,2,28,260
+Chick-fil-A - Pav XI - Newcomb Hall,Chocolate Chunk Cookie,6-count,Menu item,6 cookies (468 g),2100,24,288,96,42,12,168,1560
+Chick-fil-A - Pav XI - Newcomb Hall,Chocolate Fudge Brownie,Standard,Menu item,1 brownie (87 g),380,4,52,17,8,3,34,190
+Chick-fil-A - Pav XI - Newcomb Hall,Soft Drink,"Regular (Pepsi, Medium)",Menu item,16 fl oz,200,0,55,0,0,0,55,40
+Chick-fil-A - Pav XI - Newcomb Hall,Soft Drink,Diet / Zero Sugar,Menu item,16 fl oz,0,0,0,0,0,0,0,45
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Lemonade,Medium,Menu item,16 fl oz,220,0,58,0,0,0,54,15
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Lemonade,Large,Menu item,24 fl oz,300,0,79,0,0,0,74,20
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Diet Lemonade,Medium,Menu item,16 fl oz,50,0,14,0,0,0,7,10
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Diet Lemonade,Large,Menu item,24 fl oz,80,0,21,0,0,0,11,15
+Chick-fil-A - Pav XI - Newcomb Hall,Mac & Cheese,Medium,Side,1 medium bowl (184 g),450,20,32,27,14,1,4,1190
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Sauce Flavored Waffle Potato Chips,Standard,Side,1 bag (43 g),210,3,23,12,1.5,2,2,240
+Chick-fil-A - Pav XI - Newcomb Hall,Waffle Potato Chips,Standard,Side,1 bag (43 g),220,3,23,13,1.5,2,0,180
+Chick-fil-A - Pav XI - Newcomb Hall,Side Salad,Without dressing,Side,1 salad (138 g),160,6,12,10,4.5,2,2,210
+Chick-fil-A - Pav XI - Newcomb Hall,Fruit Cup,Medium,Side,1 medium cup (145 g),60,1,15,0,0,2,13,0
+Chick-fil-A - Pav XI - Newcomb Hall,Kale Crunch Side Salad,Standard,Side,1 side (94 g),120,3,8,9,1,3,3,140
+Chick-fil-A - Pav XI - Newcomb Hall,Waffle Potato Fries,Medium,Side,1 medium order (125 g),420,5,45,24,3.5,5,1,240
+Chick-fil-A - Pav XI - Newcomb Hall,Waffle Potato Fries,Large,Side,1 large order (178 g),600,7,64,35,5,7,1,340
+Chick-fil-A - Pav XI - Newcomb Hall,Cobb Salad,Without dressing (with Nuggets),Menu item,1 salad (344 g),540,40,28,30,9,5,7,1330
+Chick-fil-A - Pav XI - Newcomb Hall,Spicy Southwest Salad,Without dressing (with Grilled Spicy Chicken),Menu item,1 salad (356 g),450,33,30,22,7,8,8,1070
+Chick-fil-A - Pav XI - Newcomb Hall,Market Salad,Without dressing (with Grilled Chicken),Menu item,1 salad (324 g),250,27,20,7,3.5,4,13,620
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Deluxe Sandwich,With American cheese,Menu item,1 sandwich (227 g),500,32,43,22,6,2,7,1700
+Chick-fil-A - Pav XI - Newcomb Hall,Spicy Chicken Sandwich,Standard,Menu item,1 sandwich (177 g),460,28,45,19,4,2,6,1730
+Chick-fil-A - Pav XI - Newcomb Hall,Spicy Deluxe Sandwich,With Pepper Jack cheese,Menu item,1 sandwich (234 g),550,33,46,25,8,2,7,1890
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Nuggets,8-count,Menu item,8 nuggets (113 g),250,27,11,11,2.5,0,1,1210
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Nuggets,12-count,Menu item,12 nuggets (170 g),380,40,16,17,3.5,0,1,1820
+Chick-fil-A - Pav XI - Newcomb Hall,Grilled Cool Wrap,Without dressing,Menu item,1 wrap (230 g),350,42,29,13,4.5,14,3,960
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Chicken Sandwich Meal,With Medium Waffle Fries (drink separate),Menu item,1 sandwich + medium fries,860,34,86,42,7.5,6,7,1640
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Deluxe Sandwich Meal,With Medium Waffle Fries (drink separate),Menu item,1 sandwich + medium fries,920,37,88,46,9.5,7,8,1940
+Chick-fil-A - Pav XI - Newcomb Hall,Spicy Chicken Sandwich Meal,With Medium Waffle Fries (drink separate),Menu item,1 sandwich + medium fries,880,33,90,43,7.5,7,7,1970
+Chick-fil-A - Pav XI - Newcomb Hall,Spicy Deluxe Sandwich Meal,With Medium Waffle Fries (drink separate),Menu item,1 sandwich + medium fries,970,38,91,49,11.5,7,8,2130
+Chick-fil-A - Pav XI - Newcomb Hall,Chick-fil-A Nuggets Meal,8-count with Medium Waffle Fries (drink separate),Menu item,8 nuggets + medium fries,670,32,56,35,6,5,2,1450
+Chick-fil-A - Pav XI - Newcomb Hall,Grilled Cool Wrap Meal,With Medium Waffle Fries (dressing & drink separate),Menu item,1 wrap + medium fries,770,47,74,37,8,19,4,1200
+Chick-fil-A - Pav XI - Newcomb Hall,Grilled Chicken Sandwich Meal,With Medium Waffle Fries (drink separate),Menu item,1 sandwich + medium fries,810,33,89,36,5.5,8,13,1010
+Chick-fil-A - Pav XI - Newcomb Hall,Grilled Chicken Club Sandwich Meal,With Medium Waffle Fries (drink separate),Menu item,1 sandwich + medium fries,940,43,90,45,10.5,8,13,1440
+Chick-fil-A - Pav XI - Newcomb Hall,Grilled Nuggets Meal,8-count with Medium Waffle Fries (drink separate),Menu item,8 grilled nuggets + medium fries,550,30,46,27,4,5,2,680
+West Range Cafe - Hotel E West Range,Pizza Burger,Standard,Menu item,1 burger,680,36,44,39,16,3,8,1320
+West Range Cafe - Hotel E West Range,Egg + Cheese + Sandwich,Standard,Menu item,1 sandwich,380,17,32,20,8,1,5,760
+West Range Cafe - Hotel E West Range,Egg + Meat + Cheese + Sandwich,With salami & sriracha ketchup,Menu item,1 sandwich,510,24,36,29,11,1,8,1240
+West Range Cafe - Hotel E West Range,Egg + Cheese Sandwich Combo,With hash brown (beverage separate),Menu item,1 sandwich + 1 hash brown,530,19,48,29,9.5,3,5,1070
+West Range Cafe - Hotel E West Range,Egg + Meat + Cheese Sandwich Combo,With hash brown (beverage separate),Menu item,1 sandwich + 1 hash brown,660,26,52,38,12.5,3,8,1550
+West Range Cafe - Hotel E West Range,CYO Breakfast Sandwich Combo,Standard build with hash brown (beverage separate),Menu item,1 sandwich + 1 hash brown,590,22,50,33,11,3,6,1250
+West Range Cafe - Hotel E West Range,CYO Breakfast Sandwich,Standard build,Menu item,1 sandwich,440,20,34,24,9.5,1,5,940
+West Range Cafe - Hotel E West Range,Hash Brown Potato Patty,Standard,Side,1 patty,150,2,16,9,1.5,2,0,310
+West Range Cafe - Hotel E West Range,French Toast Sticks,With syrup,Menu item,1 order (5 sticks + syrup assumed),470,9,72,16,3.5,2,32,440
+West Range Cafe - Hotel E West Range,Crispy Chicken Tender Biscuit,Standard,Menu item,1 biscuit sandwich,560,24,48,30,8,2,4,1280
+West Range Cafe - Hotel E West Range,Crispy Chicken Tender Biscuit Combo,With dipping sauce & hash brown (beverage separate),Menu item,1 biscuit sandwich + sauce + 1 hash brown,840,26,68,51,11.5,4,8,1850
+West Range Cafe - Hotel E West Range,Pair of Pancakes,Plain (syrup/butter separate),Menu item,2 pancakes,340,9,56,9,2.5,2,12,680
+West Range Cafe - Hotel E West Range,Breakfast Burrito,Standard,Menu item,1 burrito,680,27,58,37,13,4,3,1420
+West Range Cafe - Hotel E West Range,Burger + Cheese,On potato roll,Menu item,1 burger,490,26,30,29,12,1,6,940
+West Range Cafe - Hotel E West Range,Double Burger + Cheese,On potato roll,Menu item,1 burger,750,46,31,49,21,1,6,1340
+West Range Cafe - Hotel E West Range,Burger + Bacon + Cheese,On potato roll,Menu item,1 burger,650,34,36,41,16,2,10,1320
+West Range Cafe - Hotel E West Range,Chipotle Black-Bean + Cheese,On potato roll,Menu item,1 burger,480,19,56,20,6,7,14,1040
+West Range Cafe - Hotel E West Range,Grilled Chicken + Bacon,On potato roll,Menu item,1 sandwich,540,38,32,28,7,2,6,1260
+West Range Cafe - Hotel E West Range,CYO Grilled Chicken Sandwich,Standard build on potato roll,Menu item,1 sandwich,410,34,32,16,4.5,2,5,920
+West Range Cafe - Hotel E West Range,CYO Crispy Chicken Sandwich,Standard build on potato roll,Menu item,1 sandwich,520,26,48,25,5.5,2,6,1180
+West Range Cafe - Hotel E West Range,CYO Beyond Burger,Standard build on potato roll,Menu item,1 burger,520,24,35,31,9,3,5,880
+West Range Cafe - Hotel E West Range,CYO Black Bean Burger,Standard build on potato roll,Menu item,1 burger,430,17,50,18,5,6,8,890
+West Range Cafe - Hotel E West Range,CYO Burger,Standard build on potato roll,Menu item,1 burger,450,25,29,26,10.5,1,5,780
+West Range Cafe - Hotel E West Range,Burger + Cheese Combo,With Classic Fries (beverage separate),Menu item,1 burger + fries,820,30,72,45,14.5,5,6,1360
+West Range Cafe - Hotel E West Range,Double Burger + Cheese Combo,With Classic Fries (beverage separate),Menu item,1 burger + fries,1080,50,73,65,23.5,5,6,1760
+West Range Cafe - Hotel E West Range,Burger + Bacon + Cheese Combo,With Classic Fries (beverage separate),Menu item,1 burger + fries,980,38,78,57,18.5,6,10,1740
+West Range Cafe - Hotel E West Range,Burger + Avocado + Pepper Jack Combo,With Classic Fries (beverage separate),Menu item,1 burger + fries,970,32,82,57,16.5,8,6,1520
+West Range Cafe - Hotel E West Range,Chipotle Black-Bean + Cheese Combo,With Classic Fries (beverage separate),Menu item,1 burger + fries,810,23,98,36,8.5,11,14,1460
+West Range Cafe - Hotel E West Range,Beyond + Cheese Burger Combo,With Classic Fries (beverage separate),Menu item,1 burger + fries,910,28,78,54,13.5,7,6,1440
+West Range Cafe - Hotel E West Range,Grilled Chicken + Bacon Combo,With Classic Fries (beverage separate),Menu item,1 sandwich + fries,870,42,74,44,9.5,6,6,1680
+West Range Cafe - Hotel E West Range,Crispy Chicken Breast Sandwich Combo,With Classic Fries (beverage separate),Menu item,1 sandwich + fries,910,30,92,47,8,6,9,1780
+West Range Cafe - Hotel E West Range,Spicy Chicken Breast Sandwich Combo,With Classic Fries (beverage separate),Menu item,1 sandwich + fries,920,30,92,48,8,6,10,1820
+West Range Cafe - Hotel E West Range,Crispy Chicken Tender Sandwich Combo,With Classic Fries (beverage separate),Menu item,1 sandwich + fries,880,28,90,45,7.5,6,9,1720
+West Range Cafe - Hotel E West Range,Grilled Cheese Combo,With Classic Fries (beverage separate),Menu item,1 sandwich + fries,700,17,72,38,14.5,5,6,1280
+West Range Cafe - Hotel E West Range,Cheesesteak Combo,With Classic Fries (beverage separate),Menu item,1 sandwich + fries,980,40,92,50,16.5,7,6,1980
+West Range Cafe - Hotel E West Range,Crispy Chicken Strips,Standard,Menu item,1 order (4 strips assumed),460,28,32,24,4,2,1,1140
+West Range Cafe - Hotel E West Range,Crispy Chicken Breast Sandwich,Standard,Menu item,1 sandwich,580,26,50,31,5.5,2,9,1360
+West Range Cafe - Hotel E West Range,Spicy Chicken Breast Sandwich,Standard,Menu item,1 sandwich,590,26,50,32,5.5,2,10,1400
+West Range Cafe - Hotel E West Range,Crispy Chicken Tender Sandwich,Standard,Menu item,1 sandwich,550,24,48,29,5,2,9,1300
+West Range Cafe - Hotel E West Range,Classic Fries,Standard,Side,1 regular order,330,4,42,16,2.5,4,0,420
+West Range Cafe - Hotel E West Range,Ranch Fries,Standard,Side,1 regular order,340,4,43,17,2.5,4,1,620
+West Range Cafe - Hotel E West Range,Sweet Potato Fries,Standard,Side,1 regular order,360,3,48,17,2.5,5,10,380
+West Range Cafe - Hotel E West Range,Beyond + Cheese Burger,On potato roll,Menu item,1 burger,580,24,36,38,11,3,6,1020
+West Range Cafe - Hotel E West Range,Grilled Cheese Sandwich,On potato roll,Menu item,1 sandwich,370,13,30,22,12,1,6,860
+West Range Cafe - Hotel E West Range,Patty Melt Sandwich,On grilled potato bun,Menu item,1 sandwich,610,30,36,39,16,2,9,1120
+West Range Cafe - Hotel E West Range,Philly Cheesesteak,Standard,Menu item,1 sandwich,650,36,50,34,14,3,6,1560
+West Range Cafe - Hotel E West Range,Mozzarella Sticks,With marinara / spaghetti sauce,Side,1 order (6 sticks + sauce assumed),560,24,46,31,13,3,7,1380
+West Range Cafe - Hotel E West Range,Fountain Drink,Regular (Pepsi),Menu item,16 fl oz (assumed),200,0,55,0,0,0,55,40
+West Range Cafe - Hotel E West Range,Fountain Drink,Diet / Zero Sugar,Menu item,16 fl oz (assumed),0,0,0,0,0,0,0,45
+West Range Cafe - Hotel E West Range,Water Cup,Standard,Menu item,16 fl oz (assumed),0,0,0,0,0,0,0,0
+West Range Cafe - Hotel E West Range,Hot Brew of the Day,Black coffee,Menu item,16 fl oz (assumed),5,0,0,0,0,0,0,10
+Einstein Bros. Bagels - Rice Hall,Bagel,Plain,Menu item,1 bagel (108 g),270,10,56,1,0,2,6,440
+Einstein Bros. Bagels - Rice Hall,Bagel,Gourmet (Cheesy Hash Brown),Menu item,1 bagel (128 g),380,13,61,9,4.5,3,6,740
+Einstein Bros. Bagels - Rice Hall,Bagel with Shmear,Plain Bagel with Plain Shmear,Menu item,1 bagel + 2 oz shmear,420,13,58,15,9,2,8,610
+Einstein Bros. Bagels - Rice Hall,Bacon & Cheddar,Plain Bagel,Menu item,1 sandwich,520,26,58,20,8,2,7,1180
+Einstein Bros. Bagels - Rice Hall,Turkey-Sausage & Cheddar,Plain Bagel,Menu item,1 sandwich,540,29,59,21,8,2,7,1260
+Einstein Bros. Bagels - Rice Hall,Ham & Swiss Egg,Plain Bagel,Menu item,1 sandwich,490,29,58,16,6.5,2,7,1240
+Einstein Bros. Bagels - Rice Hall,Cheddar Cheese,Plain Bagel with Egg,Menu item,1 sandwich,470,22,58,17,7,2,7,960
+Einstein Bros. Bagels - Rice Hall,Avocado Toast,Toasted Plain Bagel,Menu item,1 bagel,360,11,61,9,1.5,6,6,580
+Einstein Bros. Bagels - Rice Hall,All-Nighter,Cheesy Hash Brown Gourmet Bagel,Menu item,1 sandwich (300 g),900,35,66,56,17,3,9,1820
+Einstein Bros. Bagels - Rice Hall,Garden Avocado,Everything Bagel,Menu item,1 sandwich (248 g),510,20,62,20,4.5,6,8,980
+Einstein Bros. Bagels - Rice Hall,Farmhouse,Cheesy Hash Brown Gourmet Bagel,Menu item,1 sandwich (262 g),690,35,65,32,14,3,9,1670
+Einstein Bros. Bagels - Rice Hall,Big Breakfast Burrito,Flour Tortilla,Menu item,1 burrito,1200,48,102,66,26,6,8,2480
+Einstein Bros. Bagels - Rice Hall,Texas Brisket Egg Sandwich,Cheddar Jalapeno Bagel,Menu item,1 sandwich (273 g),760,30,56,48,14,3,6,1560
+Einstein Bros. Bagels - Rice Hall,Tasty Turkey,Asiago Bagel,Menu item,1 sandwich,510,28,64,15,7,4,9,1420
+Einstein Bros. Bagels - Rice Hall,Avocado Veg Out,Sesame Bagel,Menu item,1 sandwich (260 g),400,13,66,11,3.5,5,9,640
+Einstein Bros. Bagels - Rice Hall,Nova Lox,Plain Bagel,Menu item,1 sandwich (251 g),500,23,64,17,9,5,10,1340
+Einstein Bros. Bagels - Rice Hall,"Turkey, Bacon & Avocado",Toasted Ciabatta,Menu item,1 sandwich (313 g),640,32,73,28,5,4,9,1630
+Einstein Bros. Bagels - Rice Hall,Ham & Swiss Deli Sandwich,Standard,Menu item,1 sandwich,660,34,66,29,9,3,9,1840
+Einstein Bros. Bagels - Rice Hall,Turkey & Cheddar Deli Sandwich,Standard,Menu item,1 sandwich,660,35,66,28,8.5,3,9,1760
+Einstein Bros. Bagels - Rice Hall,Harvest Chicken Salad Deli Sandwich,Standard,Menu item,1 sandwich,650,28,72,28,5,5,15,1280
+Einstein Bros. Bagels - Rice Hall,Cinnamon Muffin,Standard,Menu item,1 muffin,470,6,67,20,4.5,2,36,390
+Einstein Bros. Bagels - Rice Hall,Chocolate Chunk Cookie,Standard,Menu item,1 cookie,430,5,58,20,10,2,34,320
+Einstein Bros. Bagels - Rice Hall,Twice-Baked Hash Brown,Standard,Side,1 hash brown,220,6,24,11,6,2,2,480
+Einstein Bros. Bagels - Rice Hall,Blueberry Muffin,Standard,Menu item,1 muffin,440,6,64,18,3.5,2,34,380
+Einstein Bros. Bagels - Rice Hall,Strawberry Strudel,Standard,Menu item,1 strudel,380,5,50,18,8,2,22,280
+Einstein Bros. Bagels - Rice Hall,Cinnamon Roll,Standard,Menu item,1 roll,660,9,102,24,11,3,54,540
+Einstein Bros. Bagels - Rice Hall,Mini Heavenly Chocolate Chip Cookies (6 Count),6 cookies,Menu item,6 mini cookies,480,6,64,22,11,2,38,360
+Einstein Bros. Bagels - Rice Hall,Baker's Dozen Box,Per serving (1 Plain Bagel + 1 oz Plain Shmear),Menu item,1 serving (of 13-bagel box),370,12,57,10,6,2,7,530
+Einstein Bros. Bagels - Rice Hall,Half Dozen Box,Per serving (1 Plain Bagel + 1 oz Plain Shmear),Menu item,1 serving (of 6-bagel box),370,12,57,10,6,2,7,530
+Einstein Bros. Bagels - Rice Hall,Tub of Shmear,Plain (per serving),Supplemental option,2 tbsp (1 oz; 8 servings per tub),100,2,1,9,6,0,1,90
+Einstein Bros. Bagels - Rice Hall,Caramel Macchiato,Medium (Hot),Menu item,16 fl oz,360,10,49,14,9,0,46,180
+Einstein Bros. Bagels - Rice Hall,Caramel Macchiato,Large (Hot),Menu item,20 fl oz,440,12,61,16,10,0,58,220
+Einstein Bros. Bagels - Rice Hall,Vanilla Latte,Medium (Hot),Menu item,16 fl oz,150,8,21,4,2.5,0,19,115
+Einstein Bros. Bagels - Rice Hall,Vanilla Latte,Large (Hot),Menu item,20 fl oz,170,9,24,4.5,2.5,0,22,130
+Einstein Bros. Bagels - Rice Hall,Oregon Chai Tea Latte,Medium (Hot),Menu item,16 fl oz,200,6,35,4,2.5,0,33,95
+Einstein Bros. Bagels - Rice Hall,Mocha,Medium (Hot),Menu item,16 fl oz,350,10,47,14,8.5,2,40,150
+Einstein Bros. Bagels - Rice Hall,Mocha,Large (Hot),Menu item,20 fl oz,430,12,58,17,10.5,2,50,185
+Einstein Bros. Bagels - Rice Hall,Latte,Medium (Hot),Menu item,16 fl oz,150,10,15,5.5,3.5,0,14,140
+Einstein Bros. Bagels - Rice Hall,Latte,Large (Hot),Menu item,20 fl oz,170,11,17,6.5,4,0,16,160
+Einstein Bros. Bagels - Rice Hall,Cappuccino,Medium (Hot),Menu item,16 fl oz,120,8,12,4.5,2.5,0,11,110
+Einstein Bros. Bagels - Rice Hall,Cappuccino,Large (Hot),Menu item,20 fl oz,160,10,16,6,3.5,0,15,145
+Einstein Bros. Bagels - Rice Hall,Hot Chocolate,Medium (Hot),Menu item,16 fl oz,400,11,56,15,9.5,2,49,180
+Einstein Bros. Bagels - Rice Hall,Hot Chocolate,Large (Hot),Menu item,20 fl oz,490,14,69,18,11.5,3,60,220
+Einstein Bros. Bagels - Rice Hall,Americano,Standard,Menu item,16 fl oz,10,0,2,0,0,0,0,10
+Einstein Bros. Bagels - Rice Hall,Espresso,Double Shot,Menu item,2 fl oz,10,0,2,0,0,0,0,10
+Einstein Bros. Bagels - Rice Hall,Joe-To-Go,Black coffee (per serving),Menu item,12 fl oz (8 servings per 96 oz box),5,0,0,0,0,0,0,10
+Einstein Bros. Bagels - Rice Hall,Self Serve Fountain Beverage,Regular (Pepsi),Menu item,16 fl oz (assumed),200,0,55,0,0,0,55,40
+Einstein Bros. Bagels - Rice Hall,Self Serve Fountain Beverage,Diet / Zero Sugar,Menu item,16 fl oz (assumed),0,0,0,0,0,0,0,45
+Einstein Bros. Bagels - Rice Hall,Self-Serve Fresh-Brewed Coffee,Black coffee,Menu item,16 fl oz,5,0,0,0,0,0,0,10
+Einstein Bros. Bagels - Rice Hall,Classic Cold Brew,Iced (Black),Menu item,16 fl oz,10,0,2,0,0,0,0,15
+Einstein Bros. Bagels - Rice Hall,Flavored Cold Brew,Iced (Vanilla/Caramel with milk),Menu item,16 fl oz,150,3,24,4.5,2.5,0,22,65
+Einstein Bros. Bagels - Rice Hall,Strawberry Banana Smoothie,Medium,Menu item,16 fl oz,280,4,66,0.5,0,2,58,45
+Einstein Bros. Bagels - Rice Hall,Strawberry Banana Smoothie,Large,Menu item,20 fl oz,430,6,101,1,0,3,89,70
+Einstein Bros. Bagels - Rice Hall,Water cup,Standard,Menu item,16 fl oz (assumed),0,0,0,0,0,0,0,0
+Einstein Bros. Bagels - Rice Hall,Iced Tea,Unsweetened,Menu item,16 fl oz,5,0,1,0,0,0,0,10
+Einstein Bros. Bagels - Rice Hall,Spicy Jalapeno Bacon Grilled Cheese,Standard,Menu item,1 sandwich,660,29,56,35,16,3,7,1480
+Einstein Bros. Bagels - Rice Hall,Ultimate Grilled Cheese,Standard,Menu item,1 sandwich,590,26,54,30,15,2,6,1260
+Einstein Bros. Bagels - Rice Hall,BBQ Kettle Chips,Kettle Brand Backyard Barbeque,Side,1 bag (1.5 oz / 42 g),220,3,25,12,1,2,3,240
+Einstein Bros. Bagels - Rice Hall,Sea Salt Kettle Chips,Kettle Brand Sea Salt,Side,1 bag (1.5 oz / 42 g),220,3,24,13,1,2,0,160
+Einstein Bros. Bagels - Rice Hall,Pepperoni Chicken,Toasted Ciabatta,Menu item,1 sandwich,690,38,64,31,11,4,7,1720
+Subway - Pav XI Newcomb Hall,6in Fritos Chicken Enchilada Sub,6 in. (Standard build),Menu item,6 in. sub,580,26,64,25,8,5,7,1340
+Subway - Pav XI Newcomb Hall,6 in. Spicy Italian,6 in. (Standard build),Menu item,6 in. sub,450,20,41,23,8,3,6,1420
+Subway - Pav XI Newcomb Hall,6 in. B.M.T.,6 in. (Standard build),Menu item,6 in. sub,380,19,42,16,5.5,3,6,1220
+Subway - Pav XI Newcomb Hall,Meatball Pepperoni - 6 in.,6 in. (Toasted with Fresh Mozzarella & Parmesan),Menu item,6 in. sub,640,32,56,33,14,6,10,1650
+Subway - Pav XI Newcomb Hall,6 in. Meatball Marinara,6 in. (Standard build),Menu item,6 in. sub,430,20,52,16,6,6,10,1020
+Subway - Pav XI Newcomb Hall,Steak Philly - 6 in.,6 in. (Toasted with 2x Provolone & Mayo),Menu item,6 in. sub,550,32,44,28,10,3,6,1360
+Subway - Pav XI Newcomb Hall,Chipotle Philly - 6 in.,6 in. (Toasted with 2x Pepper Jack & Baja Chipotle),Menu item,6 in. sub,520,31,45,25,9,3,6,1460
+Subway - Pav XI Newcomb Hall,6 in. Chicken Bacon & Ranch,6 in. (Standard build),Menu item,6 in. sub,570,34,43,29,10,3,6,1440
+Subway - Pav XI Newcomb Hall,6 in. Sweet Onion Chicken Teriyaki,6 in. (Standard build),Menu item,6 in. sub,340,26,50,4.5,1,3,14,950
+Subway - Pav XI Newcomb Hall,6 in. Subway Club,6 in. (Standard build),Menu item,6 in. sub,320,24,42,6,2,3,6,990
+Subway - Pav XI Newcomb Hall,All-American Club - 6 in.,6 in. (Toasted with American Cheese & Mayo),Menu item,6 in. sub,490,26,43,24,7,3,6,1380
+Subway - Pav XI Newcomb Hall,6 in. Roast Beef,6 in. (Standard build),Menu item,6 in. sub,290,22,41,4.5,1.5,3,6,660
+Subway - Pav XI Newcomb Hall,6 in. Oven Roasted Turkey,6 in. (Standard build),Menu item,6 in. sub,270,18,41,3.5,1,3,6,760
+Subway - Pav XI Newcomb Hall,6 in. Tuna,6 in. (Standard build),Menu item,6 in. sub,470,20,41,25,4.5,3,6,640
+Subway - Pav XI Newcomb Hall,6 in. Black Forest Ham,6 in. (Standard build),Menu item,6 in. sub,270,18,42,4,1,3,7,790
+Subway - Pav XI Newcomb Hall,6 in. Cold Cut Combo,6 in. (Standard build),Menu item,6 in. sub,340,16,42,12,3.5,3,6,1080
+Subway - Pav XI Newcomb Hall,6 in. Veggie Delite,6 in. (Standard build),Menu item,6 in. sub,210,9,39,2.5,0.5,4,6,320
+Subway - Pav XI Newcomb Hall,12 in. Grilled Chicken Avocado,12 in. (Footlong),Menu item,12 in. sub,740,54,86,20,4,12,12,1380
+Subway - Pav XI Newcomb Hall,6 in. Grilled Chicken Avocado,6 in.,Menu item,6 in. sub,370,27,43,10,2,6,6,690
+Subway - Pav XI Newcomb Hall,12 in. Turkey & Ranch Delite,12 in. (Footlong),Menu item,12 in. sub,680,42,84,20,4.5,8,12,1840
+Subway - Pav XI Newcomb Hall,6 in. Turkey & Ranch Delite,6 in.,Menu item,6 in. sub,340,21,42,10,2.5,4,6,920
+Subway - Pav XI Newcomb Hall,12 in. Seasoned Steak & Avocado,12 in. (Footlong),Menu item,12 in. sub,780,52,88,24,6,12,12,1740
+Subway - Pav XI Newcomb Hall,6 in. Seasoned Steak & Avocado,6 in.,Menu item,6 in. sub,390,26,44,12,3,6,6,870
+Subway - Pav XI Newcomb Hall,12 in. Ham & Turkey Stacker,12 in. (Footlong),Menu item,12 in. sub,580,44,84,8,2.5,8,14,1820
+Subway - Pav XI Newcomb Hall,6 in. Ham & Turkey Stacker,6 in.,Menu item,6 in. sub,290,22,42,4,1.5,4,7,910
+Subway - Pav XI Newcomb Hall,Spicy Pepperoni,6 in.,Menu item,6 in. sub,430,18,41,22,8,3,6,1340
+Subway - Pav XI Newcomb Hall,Ham & Salami,6 in.,Menu item,6 in. sub,360,18,42,14,4.5,3,6,1180
+Subway - Pav XI Newcomb Hall,B.L.T.,6 in.,Menu item,6 in. sub,380,16,41,17,5,3,6,840
+Subway - Pav XI Newcomb Hall,Cold Cut Combo,Footlong (12 in.),Menu item,12 in. sub,680,32,84,24,7,6,12,2160
+Subway - Pav XI Newcomb Hall,B.L.T.,Footlong (12 in.),Menu item,12 in. sub,760,32,82,34,10,6,12,1680
+Subway - Pav XI Newcomb Hall,Ham & Salami,Footlong (12 in.),Menu item,12 in. sub,720,36,84,28,9,6,12,2360
+Subway - Pav XI Newcomb Hall,Spicy Pepperoni,Footlong (12 in.),Menu item,12 in. sub,860,36,82,44,16,6,12,2680
+Subway - Pav XI Newcomb Hall,Turkey & Ham,Protein Pocket,Menu item,1 pocket,340,24,34,12,4,3,5,1020
+Subway - Pav XI Newcomb Hall,Peppercorn Ranch Chicken,Protein Pocket,Menu item,1 pocket,330,24,30,13,4.5,2,2,800
+Subway - Pav XI Newcomb Hall,Baja Chicken,Protein Pocket,Menu item,1 pocket,330,24,30,13,4.5,2,2,750
+Subway - Pav XI Newcomb Hall,12in Fritos Chicken Enchilada Sub,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,1160,52,128,50,16,10,14,2680
+Subway - Pav XI Newcomb Hall,12 in. Spicy Italian,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,960,40,84,52,18,6,12,2940
+Subway - Pav XI Newcomb Hall,12 in. Tuna,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,940,40,82,50,9,6,12,1280
+Subway - Pav XI Newcomb Hall,12 in. B.M.T.,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,860,42,86,38,14,6,14,2640
+Subway - Pav XI Newcomb Hall,12 in. Meatball Marinara,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,860,40,104,32,12,12,20,2040
+Subway - Pav XI Newcomb Hall,12 in. Chicken Bacon & Ranch,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,1140,68,86,58,20,6,12,2880
+Subway - Pav XI Newcomb Hall,12 in. Sweet Onion Chicken Teriyaki,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,680,52,100,9,2,6,28,1900
+Subway - Pav XI Newcomb Hall,12 in. Subway Club,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,640,48,84,12,4,6,12,1980
+Subway - Pav XI Newcomb Hall,12 in. Oven Roasted Turkey,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,540,36,82,7,2,6,12,1520
+Subway - Pav XI Newcomb Hall,12 in. Black Forest Ham,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,540,36,84,8,2,6,14,1580
+Subway - Pav XI Newcomb Hall,12 in. Roast Beef,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,580,44,82,9,3,6,12,1320
+Subway - Pav XI Newcomb Hall,12 in. Veggie Delite,"12 in. (Footlong, Standard build)",Menu item,12 in. sub,420,18,78,5,1,8,12,640
+Subway - Pav XI Newcomb Hall,B.L.T. Salad,Without dressing,Menu item,1 salad,320,15,12,24,8,4,5,890
+Subway - Pav XI Newcomb Hall,Meatball Marinara Salad,Without dressing,Menu item,1 salad,310,15,27,16,6,6,10,860
+Subway - Pav XI Newcomb Hall,Oven Roasted Turkey Salad,Without dressing,Menu item,1 salad,130,14,11,3.5,1,4,5,540
+Subway - Pav XI Newcomb Hall,Spicy Italian Salad,Without dressing,Menu item,1 salad,310,15,12,23,8,4,5,1180
+Subway - Pav XI Newcomb Hall,Black Forest Ham Salad,Without dressing,Menu item,1 salad,110,12,11,2.5,0.5,4,6,620
+Subway - Pav XI Newcomb Hall,The Philly Salad,With 2x Provolone & Mayo,Menu item,1 salad,460,32,15,31,11,4,6,1240
+Subway - Pav XI Newcomb Hall,Chicken Bacon & Ranch Salad,With Monterey Cheddar & Peppercorn Ranch,Menu item,1 salad,540,34,14,39,12,4,6,1340
+Subway - Pav XI Newcomb Hall,Cold Cut Combo Salad,Without dressing,Menu item,1 salad,180,11,12,10,3,4,5,820
+Subway - Pav XI Newcomb Hall,Italian B.M.T. Salad,Without dressing,Menu item,1 salad,230,14,12,14,5,4,5,960
+Subway - Pav XI Newcomb Hall,Roast Beef Salad,Without dressing,Menu item,1 salad,140,17,11,3.5,1,4,5,460
+Subway - Pav XI Newcomb Hall,Rotisserie-Style Chicken Salad,Without dressing,Menu item,1 salad,170,23,11,4.5,1,4,5,480
+Subway - Pav XI Newcomb Hall,Steak & Cheese Salad,Without dressing,Menu item,1 salad,210,22,13,8,3.5,4,6,740
+Subway - Pav XI Newcomb Hall,Sweet Onion Chicken Teriyaki Salad,With Sweet Onion Teriyaki sauce,Menu item,1 salad,240,23,28,4,1,4,14,760
+Subway - Pav XI Newcomb Hall,Tuna Salad,Without dressing,Menu item,1 salad,310,15,11,23,4,4,5,440
+Subway - Pav XI Newcomb Hall,Veggie Delite Salad,Without dressing,Menu item,1 salad,60,3,11,1,0,4,5,75
+Subway - Pav XI Newcomb Hall,Subway Club Salad,With Provolone & Mayo,Menu item,1 salad,340,26,13,21,6,4,6,1120
+Subway - Pav XI Newcomb Hall,Italian B.M.T. Wrap,Standard (Footlong meat portion),Menu item,1 wrap,660,34,56,34,12,4,6,2240
+Subway - Pav XI Newcomb Hall,Oven Roasted Turkey Wrap,Standard (Footlong meat portion),Menu item,1 wrap,460,32,54,12,3.5,4,6,1420
+Subway - Pav XI Newcomb Hall,Spicy Italian Wrap,Standard (Footlong meat portion),Menu item,1 wrap,800,35,56,49,17,4,6,2640
+Subway - Pav XI Newcomb Hall,Black Forest Ham Wrap,Standard (Footlong meat portion),Menu item,1 wrap,460,32,55,12,3.5,4,7,1480
+Subway - Pav XI Newcomb Hall,Chicken & Bacon Ranch Wrap,Standard (Footlong meat portion),Menu item,1 wrap,840,55,56,44,14,4,6,2360
+Subway - Pav XI Newcomb Hall,Meatball Marinara Wrap,Standard (Footlong meat portion),Menu item,1 wrap,760,36,76,34,13,8,14,1860
+Subway - Pav XI Newcomb Hall,Roast Beef Wrap,Standard (Footlong meat portion),Menu item,1 wrap,500,40,54,14,4.5,4,6,1260
+Subway - Pav XI Newcomb Hall,Rotisserie-Style Chicken Wrap,Standard (Footlong meat portion),Menu item,1 wrap,560,48,54,16,4.5,4,6,1340
+Subway - Pav XI Newcomb Hall,Steak & Cheese Wrap,Standard (Footlong meat portion),Menu item,1 wrap,600,44,56,22,8,4,6,1680
+Subway - Pav XI Newcomb Hall,Sweet Onion Chicken Teriyaki Wrap,Standard (Footlong meat portion),Menu item,1 wrap,620,44,78,14,3.5,4,22,1740
+Subway - Pav XI Newcomb Hall,Tuna Wrap,Standard (Footlong meat portion),Menu item,1 wrap,820,36,54,51,9,4,6,1180
+Subway - Pav XI Newcomb Hall,Chips,Lay's Classic,Side,1 bag (1.5 oz / 42.5 g),240,3,23,15,2,2,1,250
+Subway - Pav XI Newcomb Hall,Chips,Baked Lay's Original,Side,1 bag (1.125 oz / 31.8 g),130,2,26,2,0,2,2,160
+Subway - Pav XI Newcomb Hall,Cookies,Chocolate Chip,Menu item,1 cookie (45 g),210,2,29,10,4.5,1,18,130
+Subway - Pav XI Newcomb Hall,Cookies,White Chip Macadamia Nut,Menu item,1 cookie (45 g),220,2,28,11,5,1,17,140
+Subway - Pav XI Newcomb Hall,Fountain Drink,Regular (Pepsi),Menu item,20 fl oz (assumed),250,0,69,0,0,0,69,50
+Subway - Pav XI Newcomb Hall,Fountain Drink,Diet / Zero Sugar,Menu item,20 fl oz (assumed),0,0,0,0,0,0,0,55
+Bodega,Brandon California Club,Standard,Menu item,1 sandwich (6 in. assumed),620,34,52,31,7,5,6,1480
+Bodega,"12"" Brandon Wahoo Club",Standard,Menu item,12 in. hero,1080,62,96,49,13,6,10,2650
+Bodega,The Lawn 4 Grilled Cheese,Standard,Menu item,1 sandwich,540,22,44,31,16,2,5,1180
+Bodega,"12"" NYC Chopped Cheese",Standard,Menu item,12 in. hero,1120,58,92,58,24,5,9,2380
+Bodega,Chicken Parmesan,Standard,Menu item,1 hero,780,42,74,34,12,5,11,1760
+Bodega,Fruit Cup,Standard,Side,1 cup (150 g assumed),70,1,17,0,0,2,14,5
+Bodega,Housemade Chips,Standard,Side,1 order (2 oz assumed),290,4,30,17,2.5,3,0,280
+Bodega,White Cheddar Mac & Cheese,Standard,Side,1 bowl (8 oz assumed),460,18,44,24,13,2,4,980
+Bodega,Lemon Bar,Standard,Menu item,1 bar,290,3,44,12,7,1,28,130
+Bodega,Tomato Basil,Standard,Side,1 cup (8 fl oz assumed),190,4,22,10,5,3,11,740
+The Den,French Fries,Standard,Side,1 regular order,340,4,46,16,2.5,4,0,540
+The Den,Mozzarella Cheese Sticks,3 Pieces (without sauce),Side,3 pieces,370,16,28,22,9,2,2,840
+The Den,Mozzarella Cheese Sticks,5 Pieces / Full Order (with sauce),Side,5 pieces + sauce,580,25,46,33,14,3,5,1420
+The Den,Fruit Cup,Standard,Side,1 cup,60,1,15,0,0,2,12,0
+The Den,Premium Chicken Tenders,Standard (without sauce),Menu item,1 order,590,38,42,30,5,2,1,1480
+The Den,Flamin' 5-Pepper Burger,Standard,Menu item,1 burger,980,44,52,66,22,3,9,2140
+The Den,Bacon Avocado Club Burger,Standard,Menu item,1 burger,960,46,54,62,20,7,8,1840
+The Den,The Den Burger,Standard,Menu item,1 burger,600,30,42,35,13,2,7,1180
+The Den,The Lil' Den Burger,Standard,Menu item,1 burger,490,24,38,27,10,2,6,960
+The Den,The Double Den Burger,Standard,Menu item,1 burger,790,48,43,48,19,2,7,1560
+The Den,Breakfast Scramble Burger,Standard,Menu item,1 burger,1080,46,64,71,22,4,7,2120
+The Den,Bacon Cheeseburger,Standard,Menu item,1 burger,710,36,43,44,16,2,7,1540
+The Den,Chipotle Bacon Cheeseburger,Standard,Menu item,1 burger,1240,46,84,80,24,4,18,2420
+The Den,Black Bean Quinoa Burger,Standard,Menu item,1 burger,560,20,62,26,8,8,8,1120
+The Den,Turkey BLT Sandwich,Standard,Menu item,1 sandwich,740,38,56,40,10,4,7,1960
+The Den,Cajun Chicken Wrap,Standard,Menu item,1 wrap,1040,44,72,64,16,5,6,2280
+The Den,Chick N Bacon Brioche Melt,Standard,Menu item,1 sandwich,810,40,58,46,14,3,9,1890
+The Den,Cali Chicken Sandwich,Standard,Menu item,1 sandwich,770,44,54,42,10,7,7,1580
+The Den,Guacamole Grilled Chicken Burrito,Standard,Menu item,1 burrito,960,46,84,48,14,9,6,2140
+The Den,Black Bean Quinoa Wrap,Standard,Menu item,1 wrap,620,19,76,27,6,10,7,1280
+The Den,Original Grand Slam,"Standard (Eggs, 2 sausages, 2 bacon, 2 pancakes)",Menu item,1 meal,860,36,68,49,16,3,18,1980
+The Den,French Toast Slam,"Standard (Eggs, 2 bacon, 2 sausage, 3 slices French toast)",Menu item,1 meal,950,38,78,54,17,3,24,1920
+The Den,French Toast,Standard (without syrup),Menu item,1 order,560,14,72,24,6,3,20,780
+The Den,Pancakes,Standard (without syrup),Menu item,1 stack,550,12,88,16,4,3,20,1120
+The Den,Slam Melt,Standard,Menu item,1 sandwich,610,26,48,35,13,2,8,1540
+The Den,Chipotle Breakfast Burrito,Standard,Menu item,1 burrito,1040,42,84,60,20,6,6,2240
+The Den,"Bacon, Egg & Cheese Melt",Standard,Menu item,1 sandwich,610,24,48,36,13,2,6,1380
+The Den,"Ham, Egg & Cheese Melt",Standard,Menu item,1 sandwich,650,30,50,37,13,2,7,1680
+The Den,Onion Rings,Without sauce,Side,1 order,620,9,74,32,5,4,7,1140
+The Den,Sweet Potato Fries,Standard,Side,1 order,360,3,48,17,2.5,5,11,420
+The Den,Potato Rounds,Standard,Side,1 order,250,3,30,13,2,3,0,480
+The Den,Southwestern Chicken Salad,Standard,Menu item,1 salad,760,44,46,44,11,10,7,1580
+The Den,Crispy Chicken Salad,Standard,Menu item,1 salad,730,38,44,45,10,5,6,1620
+The Den,Garden Salad,"Standard (with croutons & cheese, without dressing)",Menu item,1 salad,280,10,24,16,6,4,5,460
+The Den,Pumpkin Pie Slice,Standard,Menu item,1 slice,320,5,46,13,5,2,26,310
+The Den,Cookies,Standard order,Menu item,1 order,570,7,78,26,12,3,46,420
+Jamal's Chicken,Fries,Standard,Side,1 order,360,4,48,17,2.5,4,0,460
+Jamal's Chicken,Honey Mustard,Dipping sauce,Supplemental option,1 cup (1.5 oz assumed),140,0.5,11,11,1.5,0,9,220
+Jamal's Chicken,Best Sauce Ever,Signature dipping sauce,Supplemental option,1 cup (1.5 oz assumed),160,0.5,6,15,2.5,0,4,310
+Jamal's Chicken,Chicken Sandwich,Standard (Hot or Not),Menu item,1 sandwich,660,32,56,34,9,3,9,1480
+Jamal's Chicken,#1 Chicken Sandwich Combo,With fries (soft drink separate),Menu item,1 sandwich + fries,1020,36,104,51,11.5,7,9,1940
+Jamal's Chicken,Chicken Tenders,1pc (Hot or Not),Menu item,1 large tender,240,17,14,13,2.5,1,0,580
+Jamal's Chicken,Chicken Tenders,2pc (Hot or Not),Menu item,2 large tenders,480,34,28,26,5,2,0,1160
+Jamal's Chicken,#2 Chicken Tenders Combo,1pc with fries (soft drink separate),Menu item,1 tender + fries,600,21,62,30,5,5,0,1040
+Jamal's Chicken,#2 Chicken Tenders Combo,2pc with fries (soft drink separate),Menu item,2 tenders + fries,840,38,76,43,7.5,6,0,1620
+Jamal's Chicken,Chicken & Waffle,With maple syrup (Hot or Not),Menu item,1 order,780,28,96,32,8,3,38,1240
+Jamal's Chicken,#3 Chicken & Waffle Combo,With fries (soft drink separate),Menu item,1 chicken & waffle + fries,1140,32,144,49,10.5,7,38,1700
+Jamal's Chicken,Crispy Popcorn Chicken,Crispy or Buffalo,Menu item,1 order,490,28,36,26,4.5,2,1,1180
+Jamal's Chicken,#4 Crispy Popcorn Chicken Combo,With fries (soft drink separate),Menu item,1 popcorn chicken + fries,850,32,84,43,7,6,1,1640
+Jamal's Chicken,Best Wrap Ever,Crispy chicken,Menu item,1 wrap,720,34,64,36,10,5,6,1520
+Jamal's Chicken,#5 Best Wrap Ever Combo,With fries (soft drink separate),Menu item,1 wrap + fries,1080,38,112,53,12.5,9,6,1980
+Jamal's Chicken,Best Grilled Chicken Wrap Ever,Grilled chicken,Menu item,1 wrap,580,38,52,24,8,5,5,1280
+Jamal's Chicken,#6 Best Grilled Chicken Wrap Ever Combo,With fries (soft drink separate),Menu item,1 wrap + fries,940,42,100,41,10.5,9,5,1740
+Jamal's Chicken,Grilled Popcorn Chicken,Standard,Menu item,1 order,280,40,4,11,2.5,0,1,760
+Jamal's Chicken,#7 Grilled Popcorn Chicken Combo,With fries (soft drink separate),Menu item,1 grilled popcorn chicken + fries,640,44,52,28,5,4,1,1220
+Jamal's Chicken,Grilled Chicken Sandwich,Standard (Hot or Not),Menu item,1 sandwich,520,36,44,22,7,2,8,1220
+Jamal's Chicken,#8 Grilled Chicken Sandwich Combo,With fries (soft drink separate),Menu item,1 sandwich + fries,880,40,92,39,9.5,6,8,1680
+Jamal's Chicken,Clucking Amazing Bowl,Standard (Hot or Not),Menu item,1 bowl,1140,42,124,52,16,6,8,2180
+Jamal's Chicken,#9 Clucking Amazing Bowl Combo,Bowl only (soft drink separate),Menu item,1 bowl,1140,42,124,52,16,6,8,2180
+Jamal's Chicken,Jamal's Mac & Cheese,With crispy chicken bites (Hot or Not),Menu item,1 bowl,890,40,76,47,18,3,6,1860
+Jamal's Chicken,#10 Jamal's Mac & Cheese Combo,Bowl only (soft drink separate),Menu item,1 bowl,890,40,76,47,18,3,6,1860
+Jamal's Chicken,Jamal's Fries,With crispy chicken bites & cheese sauce (Hot or Not),Menu item,1 bowl,920,34,88,48,12,6,5,1890
+Jamal's Chicken,#11 Jamal's Fries Combo,Bowl only (soft drink separate),Menu item,1 bowl,920,34,88,48,12,6,5,1890
+Jamal's Chicken,Cheesesteak Bowl,Standard,Menu item,1 bowl,860,38,72,46,14,3,6,1740
+Jamal's Chicken,#12 Cheesesteak Bowl Combo,Bowl only (soft drink separate),Menu item,1 bowl,860,38,72,46,14,3,6,1740
+Jamal's Chicken,Orange Crispy Chicken Bowl,Standard,Menu item,1 bowl,1020,40,118,42,13,4,26,1940
+Jamal's Chicken,#13 Orange Crispy Chicken Bowl Combo,Bowl only (soft drink separate),Menu item,1 bowl,1020,40,118,42,13,4,26,1940
+Jamal's Chicken,Philly Cheesesteak,Standard,Menu item,1 sub,760,38,58,41,14,3,6,1680
+Jamal's Chicken,#14 Philly Cheesesteak Combo,With fries (soft drink separate),Menu item,1 sub + fries,1120,42,106,58,16.5,7,6,2140
+Jamal's Chicken,Grilled Clucking Cheese Sandwich,Standard,Menu item,1 sandwich,480,18,40,27,14,2,5,980
+Jamal's Chicken,#15 Grilled Clucking Cheese Sandwich Combo,With tomato soup (soft drink separate),Menu item,1 sandwich + cup of tomato soup,660,22,62,36,18.5,5,15,1700
+Jamal's Chicken,#16 Mozzarella Sticks Combo,With fries (soft drink separate),Menu item,1 order mozzarella sticks + fries,840,26,88,43,14.5,6,4,1680
+Jamal's Chicken,Mozzarella Sticks,Standard (3 large sticks),Menu item,3 sticks,480,22,40,26,12,2,4,1220
+Jamal's Chicken,BBQ,Dipping sauce,Supplemental option,1 cup (1.5 oz assumed),70,0,17,0,0,0,14,380
+Jamal's Chicken,Buffalo,Dipping sauce,Supplemental option,1 cup (1.5 oz assumed),20,0,1,1.5,0.5,0,0,960
+Jamal's Chicken,Ranch,Dipping sauce,Supplemental option,1 cup (1.5 oz assumed),190,1,2,20,3,0,1,340
+Jamal's Chicken,Chipotle Mayo,Dipping sauce,Supplemental option,1 cup (1.5 oz assumed),210,0.5,2,22,3.5,0,1,320
+Jamal's Chicken,Cheese Cup,Warm cheese sauce,Supplemental option,1 cup (2 oz assumed),110,3,4,9,4,0,1,420
+Jamal's Chicken,Maple Syrup,Dipping sauce,Supplemental option,1 cup (1.5 oz assumed),150,0,38,0,0,0,34,10
+Jamal's Chicken,Vegan Chicken Tenders,Plant-based crispy tenders,Side,1 order (3 tenders assumed),330,18,28,16,2,4,1,740
+Jamal's Chicken,Crispy Cauliflower,Crispy breaded cauliflower bites,Side,1 order,340,6,42,16,2.5,4,4,680
+Jamal's Chicken,Mac & Cheese,Creamy house mac & cheese,Side,1 bowl,450,18,44,23,12,2,4,940
+Jamal's Chicken,Fried Pickles,Crispy fried pickles,Side,1 order,380,6,44,20,3,3,3,1360
+Jamal's Chicken,Cheese Fries,Fries loaded with cheese sauce,Side,1 order,500,8,54,28,7.5,4,2,980
+Jamal's Chicken,Lemon Pepper Fries,Lemon Pepper Crispy French Fries,Side,1 order,360,4,48,17,2.5,4,0,640
+Jamal's Chicken,Hot Fries,Hot Crispy French Fries,Side,1 order,370,4,49,17,2.5,4,1,680
+Jamal's Chicken,Tomato Soup,Warm house tomato soup,Side,1 cup (8 fl oz assumed),180,4,22,9,4.5,3,10,720
+Jamal's Chicken,Soft Drink,Regular (Cola),Menu item,20 fl oz (assumed),250,0,69,0,0,0,69,50
+Jamal's Chicken,Soft Drink,Diet / Zero Sugar,Menu item,20 fl oz (assumed),0,0,0,0,0,0,0,55

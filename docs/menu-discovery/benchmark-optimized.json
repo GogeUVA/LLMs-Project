@@ -1,0 +1,77 @@
+{
+  "samples_note": "Warm PostgreSQL 14 local RPC calls; excludes auth, network, composition, inference and rendering. Synthetic scaling is rolled back.",
+  "results": [
+    {
+      "scale": 1,
+      "p50_ms": 5.623,
+      "p95_ms": 6.413,
+      "p99_ms": 6.447,
+      "samples": 10,
+      "scenario": "broad"
+    },
+    {
+      "scale": 1,
+      "p50_ms": 2.006,
+      "p95_ms": 2.277,
+      "p99_ms": 2.367,
+      "samples": 10,
+      "scenario": "location-protein"
+    },
+    {
+      "scale": 1,
+      "p50_ms": 2.636,
+      "p95_ms": 2.771,
+      "p99_ms": 2.781,
+      "samples": 10,
+      "scenario": "vegetarian"
+    },
+    {
+      "scale": 10,
+      "p50_ms": 28.399,
+      "p95_ms": 29.238,
+      "p99_ms": 29.313,
+      "samples": 10,
+      "scenario": "broad"
+    },
+    {
+      "scale": 10,
+      "p50_ms": 4.708,
+      "p95_ms": 4.761,
+      "p99_ms": 4.763,
+      "samples": 10,
+      "scenario": "location-protein"
+    },
+    {
+      "scale": 10,
+      "p50_ms": 13.731,
+      "p95_ms": 14.899,
+      "p99_ms": 15.107,
+      "samples": 10,
+      "scenario": "vegetarian"
+    },
+    {
+      "scale": 100,
+      "p50_ms": 329.091,
+      "p95_ms": 348.569,
+      "p99_ms": 352.384,
+      "samples": 10,
+      "scenario": "broad"
+    },
+    {
+      "scale": 100,
+      "p50_ms": 32.548,
+      "p95_ms": 33.211,
+      "p99_ms": 33.352,
+      "samples": 10,
+      "scenario": "location-protein"
+    },
+    {
+      "scale": 100,
+      "p50_ms": 139.394,
+      "p95_ms": 161.292,
+      "p99_ms": 169.894,
+      "samples": 10,
+      "scenario": "vegetarian"
+    }
+  ]
+}

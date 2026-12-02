@@ -1,0 +1,2 @@
+# Keep the source CSV bytes stable for content-derived import versions.
+backend/data/nutrition/uva_meal_nutrition.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

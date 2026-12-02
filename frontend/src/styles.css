@@ -1,3 +1,4 @@
+@import "./discovery.css";
 @import "./entry.css";
 
 :root {
@@ -238,10 +239,19 @@ button:disabled {
   font-size: 0.875rem;
 }
 
+.home-page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+.home-page > .site-header {
+  flex-shrink: 0;
+}
 .home-page main {
   display: flex;
+  flex: 1;
+  width: 100%;
   min-height: 0;
-  height: calc(100dvh - 64px);
 }
 .meal-request {
   display: flex;
@@ -249,6 +259,7 @@ button:disabled {
   width: min(100%, 48rem);
   margin-inline: auto;
   min-width: 0;
+  min-height: 0;
 }
 .chat-heading {
   display: flex;

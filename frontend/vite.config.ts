@@ -1,9 +1,16 @@
 import { configDefaults, defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import { loadEnv } from "vite";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
-  server: { proxy: { "/api": "http://127.0.0.1:8000" } },
+  server: {
+    proxy: {
+      "/api":
+        loadEnv(mode, ".", "VITE_API_TARGET").VITE_API_TARGET ||
+        "http://127.0.0.1:8000",
+    },
+  },
   test: {
     env: { VITE_SUPABASE_URL: "", VITE_SUPABASE_PUBLISHABLE_KEY: "" },
     environment: "jsdom",
@@ -21,4 +28,4 @@ export default defineConfig({
       ],
     },
   },
-});
+}));
