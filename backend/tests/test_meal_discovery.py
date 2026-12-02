@@ -269,7 +269,10 @@ class DiscoveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("highest-protein matching", reply["explanation"])
         self.assertFalse(reply["search_complete"])
         self.assertTrue(
-            any("weren’t checked" in note for note in reply["nutrition_notes"])
+            any(
+                "higher-protein option may be available" in note
+                for note in reply["nutrition_notes"]
+            )
         )
 
     async def test_us56_saved_needs_are_applied_fresh_instead_of_baked_into_chat_state(
@@ -562,3 +565,15 @@ class DiscoveryTests(unittest.IsolatedAsyncioTestCase):
                 await self.api.interpret_discovery("roughly forty", {})
         with self.assertRaises(ValueError):
             self.api.SearchIntent(targets={"secret": 40})
+
+    async def test_us56_incomplete_background_build_search_does_not_warn_about_a_valid_sandwich(
+        self,
+    ):
+        self.store.search.return_value = {
+            **results([meal(item_name="Ham, Egg & Cheese Melt", category="sandwich")]),
+            "search_complete": False,
+        }
+        reply = await self.ask("Find a meal with at least 30 grams of protein.")
+        self.assertEqual(reply["status"], "recommended")
+        self.assertEqual(reply["nutrition_notes"], [])
+        self.assertFalse(reply["search_complete"])

@@ -232,3 +232,32 @@ it("issue #44 keeps alternatives interactive and another-meal requests continuou
     text: "What other options are there?",
   });
 });
+
+it("issue #44 does not repeat the retired bowl warning from saved recommendation data", async () => {
+  request.mockResolvedValue(
+    reply({
+      status: "recommended",
+      state,
+      explanation: "Matches your request.",
+      meal: {
+        id: "sandwich",
+        name: "Ham, Egg & Cheese Melt",
+        location: "The Den",
+        nutrition: { protein_g: 30 },
+      },
+      nutrition_notes: [
+        "Some bowl customizations weren’t checked. Narrow your search for a more complete comparison.",
+        "This meal is 5 g over your remaining daily fat target.",
+      ],
+    }),
+  );
+  render(<MealRequest discovery />);
+  send("Find a sandwich");
+  await screen.findByText("Ham, Egg & Cheese Melt");
+  expect(
+    screen.queryByText(/Some bowl customizations/),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByText("This meal is 5 g over your remaining daily fat target."),
+  ).toBeVisible();
+});

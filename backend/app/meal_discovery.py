@@ -643,9 +643,13 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
     remaining = context.get("remaining") or {}
     notes = []
     if result.get("search_complete") is False:
-        notes.append(
-            "Some bowl customizations weren’t checked. Narrow your search for a more complete comparison."
-        )
+        search_note = {
+            "protein_desc": "This meal meets your requirements, but a higher-protein option may be available.",
+            "calories_asc": "This meal meets your requirements, but a lower-calorie option may be available.",
+            "target_distance": "This meal meets your requirements, but an option closer to your nutrition target may be available.",
+        }.get(intent.sort)
+        if search_note:
+            notes.append(search_note)
     for field, label in [
         ("calories_kcal", "calories"),
         ("protein_g", "protein"),

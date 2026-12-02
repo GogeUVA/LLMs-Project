@@ -3,6 +3,10 @@ import { fixtureApp, noOverflow } from "./diaryFixture";
 test("issue #44 keeps a continuous refinement chat, shows full macros, and logs a validated meal", async ({
   page,
 }, testInfo) => {
+  const duplicateKeys: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("same key")) duplicateKeys.push(message.text());
+  });
   await fixtureApp(page);
   const state = {
     intent: { restrictions: ["vegetarian"] },
@@ -88,6 +92,7 @@ test("issue #44 keeps a continuous refinement chat, shows full macros, and logs 
   await noOverflow(page);
   await page.getByRole("button", { name: "Log meal", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  expect(duplicateKeys).toEqual([]);
   await page
     .getByRole("dialog")
     .getByRole("button", { name: "Log meal", exact: true })
@@ -95,6 +100,12 @@ test("issue #44 keeps a continuous refinement chat, shows full macros, and logs 
   await expect(page.getByRole("status")).toHaveText("Meal logged.");
   await page.getByRole("link", { name: "View diary" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Find a meal on Grounds" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("log", { name: "Meal conversation" }),
+  ).toHaveCount(0);
   await expect(
     page
       .getByRole("region", { name: "Food diary", exact: true })

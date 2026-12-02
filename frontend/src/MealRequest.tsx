@@ -599,11 +599,17 @@ export default function MealRequest({
                   ) : turn.reply.status === "recommended" ? (
                     <div className="meal-review">
                       <p>{turn.reply.explanation}</p>
-                      {turn.reply.nutrition_notes?.map((note) => (
-                        <p className="chat-target-note" key={note}>
-                          {note}
-                        </p>
-                      ))}
+                      {turn.reply.nutrition_notes
+                        ?.filter(
+                          (note) =>
+                            note !==
+                            "Some bowl customizations weren’t checked. Narrow your search for a more complete comparison.",
+                        )
+                        .map((note) => (
+                          <p className="chat-target-note" key={note}>
+                            {note}
+                          </p>
+                        ))}
                       <RecommendationDetails
                         validation={{ valid: true, mealId: turn.reply.meal.id }}
                         menuItems={[turn.reply.meal]}

@@ -266,7 +266,7 @@ export default function App({
           <p role="status">Importing your profile…</p>
         ) : (
           <Profile
-            key={session.user?.id ?? "guest"}
+            key={`profile:${session.user?.id ?? "guest"}`}
             initialProfile={
               session.user
                 ? tour.active && profileDraft?.owner === session.user.id
@@ -288,7 +288,7 @@ export default function App({
         conversations={conversations}
         discovery
         composerRef={composer}
-        key={session.user?.id ?? "guest"}
+        key={`chat:${session.user?.id ?? "guest"}`}
         onLogMeal={
           session.user && diary
             ? (meal) => setMealToLog({ userId: session.user!.id, meal })
@@ -405,7 +405,7 @@ export default function App({
             !showingProfile &&
             !showingAccount && (
               <LogMeal
-                key={mealToLog.userId}
+                key={`meal-log:${mealToLog.userId}`}
                 meal={mealToLog.meal}
                 gateway={diary}
                 onClose={() => setMealToLog(null)}

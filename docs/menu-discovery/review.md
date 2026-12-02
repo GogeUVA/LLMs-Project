@@ -27,9 +27,9 @@ fetched for the final check; no unrelated branches or pull requests were merged.
 
 | Check | Result |
 |---|---|
-| Backend unittest | 233 passed |
+| Backend unittest | 234 passed |
 | Backend application line coverage | 100% |
-| Frontend Vitest | 321 passed |
+| Frontend Vitest | 322 passed |
 | Frontend application line/function coverage | 100% / 100% |
 | Playwright desktop/phone workflows | 40 passed |
 | Deterministic 25-prompt conversations | 25 expected outcomes, zero model calls |
@@ -42,6 +42,9 @@ for missing implementations, ignored constraints, incorrect grouping, malformed
 arguments, or UI regressions. Existing behavior assertions were retained. The
 existing dependency-boundary test now verifies PostgreSQL retrieval rather than
 patching a JSON loader. No coverage threshold or production exclusion was reduced.
+
+Follow-up regressions verify distinct chat/dialog component keys, removal of the
+chat when opening the diary, and neutral search-limit wording for fixed meals.
 
 ## Evidence and limits
 
