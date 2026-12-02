@@ -76,6 +76,22 @@ Chat writes verify the expected account and use RLS plus version checks. The onl
 browser history persistence is the current chat's opaque ID; messages live in the
 owner-protected database. Failed writes preserve the visible conversation.
 
+Restaurant questions list the catalogue's dining locations without choosing a
+meal. “A different place” excludes the last recommended location while retaining
+dietary and nutrition constraints. Balanced follow-ups prefer another location
+when a validated candidate is available; explicit locations and nutrition ranking
+take precedence. Chat scrolling stays within the transcript, preserving the
+header and composer position when Enter submits a message.
+
+Migration 010 adds the optional `food_style: sweet` search filter. It filters before
+ranking and pagination using explicit menu names such as cookies, pastries,
+smoothies, and French toast. The API independently checks the same name evidence
+and requires a complete serving. This is culinary name matching, not verified
+taste metadata; sugar values never establish a match or dietary compatibility.
+Sweet requests retain their style across meal-type and location changes. If a
+meal-only search has no match, an explicit action can include sweet snacks and
+drinks without dropping allergies, dietary requirements, or numeric limits.
+
 ## Verification
 
 Use the established frontend `npm run test:coverage`, `npm run lint`,

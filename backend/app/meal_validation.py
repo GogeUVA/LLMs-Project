@@ -1,6 +1,11 @@
 """Independent validation of retrieved and constructed catalogue records."""
 
+import re
 from math import isfinite
+
+# Culinary matching uses explicit menu names, not sugar content or dietary claims.
+SWEET_NAME = r"(^|[^a-z])(cookies?|brownies?|muffins?|cup[ -]?cakes?|cakes?|pastr(y|ies)|parfaits?|smoothies?|milk[ -]?shakes?|ice[ -]?cream|gelato|sorbet|sundaes?|waffles?|pancakes?|french toast|cinnamon (roll|raisin)|desserts?|donuts?|doughnuts?|scones?|danish|acai|açaí|pudding)($|[^a-z])"
+SAVORY_WAFFLE = r"waffle (fries|potato|chips)"
 
 NUTRIENTS = (
     "calories_kcal",
@@ -42,6 +47,12 @@ def valid_candidate(row, query):
     ):
         return False
     if row.get("kind") not in query.get("kinds", ["meal"]):
+        return False
+    if query.get("food_style") == "sweet" and (
+        row.get("total_basis") != "complete"
+        or not re.search(SWEET_NAME, row["item_name"].casefold())
+        or re.search(SAVORY_WAFFLE, row["item_name"].casefold())
+    ):
         return False
     if (
         query.get("location")

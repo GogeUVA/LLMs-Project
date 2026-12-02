@@ -29,6 +29,7 @@ class SearchIntent(BaseModel):
     meal_time: Text | None = None
     excluded_locations: list[Text] = Field(default_factory=list, max_length=20)
     text: Text | None = None
+    food_style: Literal["sweet"] | None = None
     category: Literal["bowl", "sandwich", "salad", "meal", "snack", "drink"] | None = (
         None
     )
@@ -97,10 +98,36 @@ class SearchState(BaseModel):
     menu_version: str | None = None
 
 
+def changes_location(text: str) -> bool:
+    return (
+        re.fullmatch(
+            r"(?:(?:show|find|recommend|suggest|give)(?: me)?(?: (?:something|a meal|an option))?(?: (?:from|at))? |(?:something |a meal )?(?:from |at )?)?"
+            r"(?:(?:a )?different (?:location|place|restaurant|dining spot)|another (?:location|place|restaurant|dining spot)|somewhere else|elsewhere)",
+            text,
+        )
+        is not None
+    )
+
+
+def sweet_preference(text: str) -> bool | None:
+    if re.search(
+        r"\b(not sweet(?: anymore)?|no longer sweet|something savory)\b", text
+    ):
+        return False
+    if re.search(r"\bsweet\b(?!\s+(?:potato|onion|pepper|chili|chilli))", text):
+        return True
+    return None
+
+
 def fast_intent(text: str, state: SearchState) -> SearchIntent | None:
     """Recognize a small complete grammar; defer unfamiliar wording to the model."""
     clean = text.strip().casefold().strip(" .!?")
     intent = state.intent.model_copy(deep=True)
+    if clean == "include sweet snacks and drinks":
+        intent.food_style = "sweet"
+        intent.category = None
+        intent.scope = "item"
+        return intent
     if clean == "search without a cash budget":
         intent.budget_cents = None
         return intent
@@ -116,8 +143,11 @@ def fast_intent(text: str, state: SearchState) -> SearchIntent | None:
         "surprise me",
     ):
         intent.decide = True
+        if state.awaiting == "location":
+            intent.location = None
         return intent
     category = {
+        "meal": "meal",
         "bowl": "bowl",
         "bowls": "bowl",
         "sandwich": "sandwich",
@@ -143,18 +173,25 @@ def fast_intent(text: str, state: SearchState) -> SearchIntent | None:
     ):
         intent.sort = "calories_asc"
         return intent
-    if re.fullmatch(
-        r"(from |show me something from |something from )?(a )?different location",
-        clean,
-    ):
+    if changes_location(clean):
+        location = intent.location or state.last_location
         intent.location = None
-        if state.last_location:
+        if location and not changes_location(location.casefold()):
             intent.excluded_locations = list(
-                dict.fromkeys([*intent.excluded_locations, state.last_location])
+                dict.fromkeys([*intent.excluded_locations, location])
             )
         return intent
-    if clean in ("what other options are there", "another meal", "another option"):
+    if re.fullmatch(
+        r"what other options are there|(?:(?:find|show|recommend|suggest|give)(?: me)? )?(?:another (?:meal|option)|something else)",
+        clean,
+    ):
         intent.decide = True
+        if intent.location and changes_location(intent.location.casefold()):
+            intent.location = None
+            if state.last_location:
+                intent.excluded_locations = list(
+                    dict.fromkeys([*intent.excluded_locations, state.last_location])
+                )
         return intent
     changed = re.fullmatch(
         r"(?:actually,? (?:i want )?|i want )(?:a )?(bowl|sandwich|wrap|salad)", clean
@@ -178,6 +215,14 @@ def fast_intent(text: str, state: SearchState) -> SearchIntent | None:
         intent.location = text.strip().rstrip(".")
         return intent
     remaining = clean
+    sweet = sweet_preference(clean)
+    if sweet is not None:
+        intent.food_style = "sweet" if sweet else None
+        remaining = re.sub(
+            r"\b(not sweet(?: anymore)?|no longer sweet|something savory|sweet)\b",
+            "",
+            remaining,
+        )
     place = re.search(
         r"\b(?:at|from)\s+(?!least\b|most\b)(.+?)(?=\s+(?:with|under|below|over|at least|at most)\b|$)",
         remaining,
@@ -255,7 +300,7 @@ def fast_intent(text: str, state: SearchState) -> SearchIntent | None:
         remaining = remaining.replace(count[0], "")
     remaining = re.sub(r"\bon grounds\b|\bany location\b", "", remaining)
     remaining = re.sub(
-        r"\b(find|me|a|an|the|meal|meals|food|option|options|recommend|recommendation|please|i|am|looking|want|where|can|get|lunch|dinner|breakfast|with|and|of|show|something|for|have|to|some)\b",
+        r"\b(find|me|a|an|the|meal|meals|food|option|options|recommend|recommendation|please|i|am|looking|want|where|can|get|lunch|dinner|breakfast|with|and|of|show|something|for|have|to|some|that|is)\b",
         "",
         remaining,
     )
@@ -314,6 +359,7 @@ async def interpret_discovery(text, previous):
             "ranges is an array containing only requested constraints, each with a nutrient name and numeric boundaries. Omit unused nutrients entirely. "
             "Do not infer ingredient compatibility, prices, availability, or nutrition facts. "
             "Use scope=item for explicit individual drinks/sides/toppings, otherwise meal. "
+            "Preserve explicit sweet food requests as food_style=sweet through all follow-ups until explicitly changed. Never use a sugar threshold to infer a food's flavor. "
             "For meal categories use bowl,sandwich,salad,meal,snack,drink. Return count=1 unless explicitly asked for multiple. "
             "Set decide=true when user asks you to choose. text is a concise actual food-name search, not the entire request. Use text=null for generic adjectives like savory, tasty, healthy, crunchy, high protein, or for a meal category already captured in category.",
         },
@@ -436,6 +482,31 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
         return clarification("What meal are you looking for?", previous)
     if not re.search(r"\w", text):
         return clarification("What meal are you looking for?", previous)
+    if re.fullmatch(
+        r"\s*(?:(?:what|which) (?:restaurants|locations|dining locations|dining spots) (?:are available|are there|do you have)|where can i eat|show me (?:the )?(?:restaurants|dining locations|dining spots))\s*[?.!]*\s*",
+        text,
+        flags=re.IGNORECASE,
+    ):
+        try:
+            context = await store.context()
+        except (MenuUnavailable, RuntimeError, ValueError, TypeError, KeyError):
+            return clarification(
+                "I couldn’t load the dining locations. Please try again.", previous
+            )
+        locations = sorted({row["name"] for row in context.get("locations", [])})
+        if not locations:
+            return clarification(
+                "There are no dining locations in the available menu data.", previous
+            )
+        next_state = previous.model_copy(deep=True)
+        next_state.awaiting = "location"
+        next_state.asked = list(dict.fromkeys([*previous.asked, "location"]))
+        return clarification(
+            "Which dining location would you like to search?",
+            next_state,
+            [{"field": "location", "value": name, "label": name} for name in locations]
+            + [{"field": "location", "value": "any", "label": "No preference"}],
+        )
     money = re.search(r"\$\s*(\d+(?:\.\d{1,2})?)", text)
     clock = re.search(
         r"\b(?:open\s+)?at\s+(\d{1,2}:\d{2}(?:\s*[ap]m)?|noon|midnight)\b",
@@ -489,6 +560,9 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
             previous,
         )
     next_state = previous.model_copy(deep=True)
+    sweet = sweet_preference(text.casefold())
+    if sweet is not None:
+        intent.food_style = "sweet" if sweet else None
     next_state.intent = intent
     next_state.awaiting = None
     if intent.budget_cents is not None:
@@ -558,7 +632,9 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
             query.pop(key, None)
         query = {k: v for k, v in query.items() if v not in ([], {}, False)}
         query["kinds"] = (
-            ["meal"]
+            ["meal", "beverage", "snack"]
+            if intent.food_style
+            else ["meal"]
             if intent.scope == "meal"
             else ["meal", "beverage", "snack", "side", "base", "component"]
         )
@@ -589,12 +665,23 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
         message = (
             "I don’t have enough ingredient or dietary information to confirm a match."
             if unknown or query.get("allergies") or query.get("restrictions")
+            else "I couldn’t find a sweet option matching your requirements in the available menu data."
+            if intent.food_style == "sweet"
             else "I couldn’t find a matching meal in the available menu data."
         )
         return clarification(
             message
             + " Would you like to adjust a requirement or try another location? I’ll keep your current requirements until you change them.",
             next_state,
+            [
+                {
+                    "field": "category",
+                    "value": "Include sweet snacks and drinks",
+                    "label": "Include sweet snacks and drinks",
+                }
+            ]
+            if intent.food_style == "sweet" and intent.category == "meal"
+            else [],
         )
     distinct = result.get("distinct_count", len(candidates))
     if (
@@ -602,6 +689,7 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
         and not intent.decide
         and intent.count == 1
         and not intent.text
+        and not intent.food_style
         and intent.sort == "balanced"
     ):
         facets = result.get("facets", {})
@@ -630,6 +718,10 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
                     {"field": field, "value": "any", "label": "No preference"}
                 )
                 return clarification(question, next_state, choices)
+    # Offer variety for balanced follow-ups without overriding a named location
+    # or an explicit nutrition objective. All candidates have already passed validation.
+    if intent.sort == "balanced" and not intent.location and previous.last_location:
+        candidates.sort(key=lambda row: row["location"] == previous.last_location)
     row = candidates[0]
     next_state.last_location = row["location"]
     next_state.excluded_ids = list(

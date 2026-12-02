@@ -45,6 +45,239 @@ def results(rows, count=None, facets=None):
 
 
 class DiscoveryTests(unittest.IsolatedAsyncioTestCase):
+    async def test_us56_sweet_request_survives_category_and_location_choices(self):
+        sweet = meal(
+            "sweet",
+            item_name="French Toast",
+            location="Damor Chai Cafe",
+            category="meal",
+        )
+        salad = meal(
+            "salad",
+            item_name="Harissa Chicken Salad",
+            location="Damor Chai Cafe",
+            category="meal",
+            sugars_g=30,
+        )
+        self.store.context.return_value["locations"] = [{"name": "Damor Chai Cafe"}]
+        self.store.search.return_value = results([salad, sweet])
+        first = await self.ask("find me something sweet")
+        self.assertEqual(first["state"]["intent"]["food_style"], "sweet")
+        self.assertEqual(first["meal"]["name"], "French Toast")
+        self.assertEqual(
+            self.store.search.call_args.args[0]["kinds"], ["meal", "beverage", "snack"]
+        )
+        for text in ("Meal", "Damor Chai Cafe"):
+            state = first["state"]
+            state["excluded_ids"] = []
+            if text == "Damor Chai Cafe":
+                state["awaiting"] = "location"
+            reply = await self.ask(text, state=state)
+            self.assertEqual(reply["state"]["intent"]["food_style"], "sweet")
+            self.assertEqual(reply["meal"]["name"], "French Toast")
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_sweet_search_does_not_return_a_savory_meal_or_discard_allergies(
+        self,
+    ):
+        self.store.search.return_value = results(
+            [meal(item_name="Harissa Chicken Salad", sugars_g=50)]
+        )
+        reply = await self.ask("something sweet with at least 20 grams of protein")
+        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertIn("sweet", reply["message"])
+        query = self.store.search.call_args.args[0]
+        self.assertEqual(query["ranges"]["protein_g"]["min"], 20)
+        self.assertEqual(query["food_style"], "sweet")
+        self.store.context.return_value["dietary"] = {"allergies": ["peanut"]}
+        self.store.search.return_value = results(
+            [meal(item_name="Chocolate Cookie", kind="snack")]
+        )
+        reply = await self.ask("something sweet")
+        self.assertNotEqual(reply["status"], "recommended")
+        self.assertEqual(self.store.search.call_args.args[0]["allergies"], ["peanut"])
+
+    async def test_us56_relative_followups_keep_sweet_preference_and_recover_old_relative_locations(
+        self,
+    ):
+        state = {
+            "intent": {"food_style": "sweet", "location": "Damor Chai Cafe"},
+            "last_location": "Damor Chai Cafe",
+        }
+        self.store.search.return_value = results(
+            [
+                meal(
+                    "cookie",
+                    item_name="Chocolate Cookie",
+                    location="The Den",
+                    kind="snack",
+                )
+            ]
+        )
+        for text in (
+            "Recommend something from somewhere else",
+            "find me something at another restaurant",
+            "suggest a meal elsewhere",
+        ):
+            with self.subTest(text=text):
+                reply = await self.ask(text, state=state)
+                query = self.store.search.call_args.args[0]
+                self.assertNotIn("location", query)
+                self.assertEqual(query["excluded_locations"], ["Damor Chai Cafe"])
+                self.assertEqual(query["food_style"], "sweet")
+                self.assertEqual(reply["meal"]["location"], "The Den")
+        state["intent"]["location"] = "somewhere else"
+        reply = await self.ask("Find me another meal", state=state)
+        self.assertNotIn("location", self.store.search.call_args.args[0])
+        self.assertEqual(reply["meal"]["location"], "The Den")
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_explicitly_changing_sweet_preference_is_allowed_without_changing_diet(
+        self,
+    ):
+        reply = await self.ask(
+            "not sweet anymore",
+            state={"intent": {"food_style": "sweet", "restrictions": ["vegetarian"]}},
+        )
+        query = self.store.search.call_args.args[0]
+        self.assertNotIn("food_style", query)
+        self.assertEqual(query["restrictions"], ["vegetarian"])
+        self.assertEqual(reply["status"], "recommended")
+
+    async def test_us56_sweet_meal_no_match_offers_explicitly_broadening_food_type(
+        self,
+    ):
+        self.store.search.return_value = results([])
+        reply = await self.ask(
+            "Meal",
+            state={
+                "intent": {"food_style": "sweet", "ranges": {"protein_g": {"min": 20}}}
+            },
+        )
+        self.assertEqual(
+            reply["choices"][0]["value"], "Include sweet snacks and drinks"
+        )
+        self.store.search.return_value = results(
+            [
+                meal(
+                    "smoothie",
+                    item_name="Protein Smoothie",
+                    kind="beverage",
+                    category="drink",
+                )
+            ]
+        )
+        reply = await self.ask(reply["choices"][0]["value"], state=reply["state"])
+        query = self.store.search.call_args.args[0]
+        self.assertEqual(query["food_style"], "sweet")
+        self.assertEqual(query["ranges"], {"protein_g": {"min": 20}})
+        self.assertNotIn("category", query)
+        self.assertEqual(reply["meal"]["name"], "Protein Smoothie")
+
+    async def test_us56_different_place_excludes_last_restaurant_and_keeps_limits(self):
+        for text in (
+            "show me something at a different place",
+            "another restaurant",
+            "somewhere else",
+            "a different dining spot",
+        ):
+            with self.subTest(text=text):
+                self.store.search.return_value = results([meal(location="The Den")])
+                reply = await self.ask(
+                    text,
+                    state={
+                        "intent": {
+                            "location": "The Halal Shack",
+                            "ranges": {"protein_g": {"min": 20}},
+                        },
+                        "last_location": "The Halal Shack",
+                    },
+                )
+                query = self.store.search.call_args.args[0]
+                self.assertNotIn("location", query)
+                self.assertEqual(query["excluded_locations"], ["The Halal Shack"])
+                self.assertEqual(query["ranges"], {"protein_g": {"min": 20}})
+                self.assertEqual(reply["meal"]["location"], "The Den")
+                self.interpret.assert_not_awaited()
+
+    async def test_us56_restaurant_question_lists_catalogue_instead_of_choosing_food(
+        self,
+    ):
+        self.store.context.return_value["locations"] = [
+            {"name": "The Den"},
+            {"name": "The Halal Shack"},
+            {"name": "Blenz Bowls"},
+        ]
+        for text in (
+            "What restaurants are available?",
+            "Where can I eat?",
+            "Show me the dining locations",
+        ):
+            with self.subTest(text=text):
+                reply = await self.ask(
+                    text, state={"intent": {"ranges": {"protein_g": {"min": 20}}}}
+                )
+                self.assertEqual(reply["status"], "needs_clarification")
+                self.assertEqual(
+                    {choice["value"] for choice in reply["choices"]},
+                    {"The Den", "The Halal Shack", "Blenz Bowls", "any"},
+                )
+                self.assertNotIn("meal", reply)
+                self.assertEqual(
+                    reply["state"]["intent"]["ranges"], {"protein_g": {"min": 20}}
+                )
+        self.interpret.assert_not_awaited()
+        self.store.search.assert_not_awaited()
+
+    async def test_us56_balanced_alternatives_offer_another_restaurant_when_available(
+        self,
+    ):
+        self.store.search.return_value = results(
+            [
+                meal("halal", location="The Halal Shack"),
+                meal("den", location="The Den"),
+            ]
+        )
+        reply = await self.ask(
+            "What other options are there?", state={"last_location": "The Halal Shack"}
+        )
+        self.assertEqual(reply["meal"]["location"], "The Den")
+        # A named restaurant and an explicit nutrition objective take precedence.
+        for intent in ({"location": "The Halal Shack"}, {"sort": "protein_desc"}):
+            reply = await self.ask(
+                "What other options are there?",
+                state={"intent": intent, "last_location": "The Halal Shack"},
+            )
+            self.assertEqual(reply["meal"]["location"], "The Halal Shack")
+
+    async def test_us56_restaurant_browsing_handles_missing_data_and_preserves_state(
+        self,
+    ):
+        previous = {"intent": {"location": "Cafe", "allergies": ["peanut"]}}
+        reply = await self.ask("What restaurants are available?", state=previous)
+        self.assertIn("no dining locations", reply["message"])
+        self.store.context.side_effect = self.api.MenuUnavailable()
+        reply = await self.ask("What restaurants are available?", state=previous)
+        self.assertIn("try again", reply["message"])
+        self.assertEqual(reply["state"]["intent"]["allergies"], ["peanut"])
+        self.assertEqual(reply["state"]["intent"]["location"], "Cafe")
+        self.interpret.assert_not_awaited()
+
+    async def test_us56_no_location_preference_clears_only_the_old_location(self):
+        self.store.search.return_value = results([meal(location="The Den")])
+        reply = await self.ask(
+            "No preference",
+            state={
+                "intent": {"location": "Cafe", "ranges": {"protein_g": {"min": 20}}},
+                "awaiting": "location",
+                "asked": ["location"],
+            },
+        )
+        query = self.store.search.call_args.args[0]
+        self.assertNotIn("location", query)
+        self.assertEqual(query["ranges"], {"protein_g": {"min": 20}})
+        self.assertEqual(reply["meal"]["location"], "The Den")
+
     async def asyncSetUp(self):
         self.api = importlib.import_module("app.meal_discovery")
         self.store = AsyncMock()

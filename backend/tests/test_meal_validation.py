@@ -8,6 +8,38 @@ from app.meal_validation import valid_candidate
 
 
 class CandidateValidationTests(unittest.TestCase):
+    def test_us56_sweet_matching_uses_food_names_and_complete_servings_not_sugar_amount(
+        self,
+    ):
+        query = {"food_style": "sweet", "kinds": ["meal", "snack", "beverage"]}
+        for name in (
+            "Chocolate Cookie",
+            "French Toast",
+            "Fruit Parfait",
+            "Beach Bum Smoothie",
+            "Milkshake",
+            "Cinnamon Raisin Bagel",
+        ):
+            with self.subTest(name=name):
+                self.assertTrue(valid_candidate(meal(item_name=name), query))
+        for name in (
+            "Harissa Chicken Salad",
+            "Sweet Potato Fries",
+            "Waffle Potato Chips",
+            "Loaded Fries",
+            "BBQ Beef Bowl",
+        ):
+            with self.subTest(name=name):
+                self.assertFalse(
+                    valid_candidate(meal(item_name=name, sugars_g=50), query)
+                )
+        self.assertFalse(
+            valid_candidate(meal(item_name="Cookie", total_basis="component"), query)
+        )
+        self.assertFalse(
+            valid_candidate(meal(item_name="Cookie", kind="component"), query)
+        )
+
     def test_us56_malformed_record_types_are_rejected_without_crashing(self):
         for row, query in [
             (meal(location=42), {"location": "Cafe"}),

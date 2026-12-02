@@ -292,15 +292,23 @@ export default function MealRequest({
     [],
   );
   const latestMessage = useRef<HTMLDivElement>(null);
+  const conversationLog = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState<
     "sending" | "thinking" | "correcting"
   >("sending");
 
   useEffect(() => {
-    if (turns.length)
-      latestMessage.current?.scrollIntoView?.({
-        block: discovery ? "start" : "nearest",
-      });
+    const log = conversationLog.current;
+    const latest = latestMessage.current;
+    if (turns.length && log && latest) {
+      const top = discovery
+        ? log.scrollTop +
+          latest.getBoundingClientRect().top -
+          log.getBoundingClientRect().top
+        : log.scrollHeight;
+      // Scroll only the transcript; scrollIntoView can also move the document.
+      log.scrollTo?.({ top, behavior: "instant" });
+    }
   }, [turns, pending, discovery]);
 
   useEffect(() => () => activeRequest.current?.abort(), []);
@@ -529,7 +537,12 @@ export default function MealRequest({
           )}
         </div>
       )}
-      <div className="chat-log" role="log" aria-label="Meal conversation">
+      <div
+        className="chat-log"
+        role="log"
+        aria-label="Meal conversation"
+        ref={conversationLog}
+      >
         {turns.length === 0 && (
           <p className="meal-request-intro">
             What sounds good? Add a dining spot, nutrition goal, or dietary
