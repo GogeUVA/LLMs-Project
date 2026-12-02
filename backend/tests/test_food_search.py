@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import AsyncMock, patch
 
 import httpx
-from fastapi.testclient import TestClient
+from authenticated_client import AuthenticatedTestClient as TestClient
 
 from app.main import app
 

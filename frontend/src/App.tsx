@@ -5,7 +5,15 @@ import type { MenuItemRecord } from "./components/RecommendationDetails";
 const defaultDiary = supabaseClient
   ? createDiaryGateway(supabaseClient)
   : undefined;
-import { useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import Landing from "./Landing";
+import { ApiRequestContext, createApiRequest } from "./apiRequest";
 import MealRequest from "./MealRequest";
 import Profile from "./Profile";
 import Account from "./Account";
@@ -21,6 +29,9 @@ function subscribeToNavigation(onChange: () => void) {
   window.addEventListener("hashchange", onChange);
   return () => window.removeEventListener("hashchange", onChange);
 }
+
+const protectedPages = new Set(["#chat", "#profile", "#nutrition"]);
+const returnDestinationKey = "hoos-eating.return-destination";
 
 function currentPage() {
   return window.location.hash;
@@ -42,8 +53,71 @@ export default function App({
   } | null>(null);
   const showingNutrition = page === "#nutrition";
   const showingProfile = page === "#profile";
-  const showingAccount = session.recovery || page === "#account";
+  const showingAccount =
+    session.recovery ||
+    page === "#account" ||
+    page === "#signup" ||
+    (!session.user && protectedPages.has(page));
   const guestProfile = loadProfile();
+
+  const returnTo = useRef("#profile");
+  const activeUserId = useRef(session.user?.id);
+  useEffect(() => {
+    activeUserId.current = session.user?.id;
+  }, [session.user?.id]);
+  const rememberDestination = useCallback((destination: string) => {
+    if (!protectedPages.has(destination)) return;
+    returnTo.current = destination;
+    try {
+      sessionStorage.setItem(returnDestinationKey, destination);
+    } catch {
+      // The in-memory destination still works when browser storage is unavailable.
+    }
+  }, []);
+  function afterSignIn() {
+    let destination = returnTo.current;
+    try {
+      const saved = sessionStorage.getItem(returnDestinationKey);
+      if (saved && protectedPages.has(saved)) destination = saved;
+      sessionStorage.removeItem(returnDestinationKey);
+    } catch {
+      destination = returnTo.current;
+    }
+    window.location.hash = destination;
+  }
+  useEffect(() => {
+    if (session.ready && !session.user && protectedPages.has(page)) {
+      if (signOutPending) window.location.hash = "#home";
+      else {
+        rememberDestination(page);
+        window.location.hash = "#account";
+      }
+    }
+  }, [page, session.ready, session.user, signOutPending, rememberDestination]);
+  const userId = session.user?.id;
+  const { invalidate } = session;
+  const isCurrent = useCallback(
+    () => !!userId && activeUserId.current === userId,
+    [userId],
+  );
+  const onUnauthorized = useCallback(() => {
+    rememberDestination(currentPage() === "#home" ? "#chat" : currentPage());
+    invalidate();
+    window.location.hash = "#account";
+    // Clear provider credentials after closing private content.
+    void account!.signOut().catch(() => {
+      if (!activeUserId.current) invalidate();
+    });
+  }, [account, invalidate, rememberDestination]);
+  const apiRequest = useCallback(
+    (url: string, options?: RequestInit) =>
+      createApiRequest({
+        getAccessToken: () => account!.getAccessToken(),
+        isCurrent,
+        onUnauthorized,
+      })(url, options),
+    [account, isCurrent, onUnauthorized],
+  );
 
   async function signOut() {
     if (signOutPending) return;
@@ -78,16 +152,23 @@ export default function App({
   } else if (showingAccount) {
     content = (
       <Account
-        key={session.recovery ? "recovery" : "account"}
+        key={
+          session.recovery
+            ? "recovery"
+            : page === "#signup"
+              ? "signup"
+              : "account"
+        }
         account={account}
         recovery={session.recovery}
+        initialMode={page === "#signup" ? "signup" : "signin"}
         onRecoveryFinished={session.finishRecovery}
-        onSignedIn={() => {
-          window.location.hash = "#profile";
-        }}
+        onSignedIn={afterSignIn}
       />
     );
-  } else if (session.user && session.loading) {
+  } else if (!session.user) {
+    content = <Landing />;
+  } else if (session.loading) {
     content = <p role="status">Loading your profile…</p>;
   } else if (session.user && session.error) {
     content = (
@@ -159,85 +240,108 @@ export default function App({
   }
 
   return (
-    <div
-      className={
-        showingProfile || showingAccount || showingNutrition
-          ? "profile-page"
-          : "home-page"
-      }
-    >
-      <header className="site-header">
-        <div className="header-inner">
-          <a className="wordmark" href="#home">
-            Hoos Eating
-          </a>
-          <nav aria-label="Main navigation">
-            <a
-              className="profile-link"
-              href="#home"
-              aria-current={
-                !showingNutrition && !showingProfile && !showingAccount
-                  ? "page"
-                  : undefined
-              }
-            >
-              Chat
+    <ApiRequestContext.Provider value={apiRequest}>
+      <div
+        data-public={!session.user || undefined}
+        className={
+          showingProfile || showingAccount || showingNutrition
+            ? "profile-page"
+            : "home-page"
+        }
+      >
+        <header className="site-header">
+          <div className="header-inner">
+            <a className="wordmark" href="#home">
+              Hoos Eating
             </a>
-            <a
-              className="profile-link"
-              href="#nutrition"
-              aria-current={showingNutrition ? "page" : undefined}
-            >
-              Nutrition
-            </a>
-            <a
-              className="profile-link"
-              href="#profile"
-              aria-current={showingProfile ? "page" : undefined}
-            >
-              Profile
-            </a>
-            {session.user ? (
+            <nav aria-label="Main navigation">
+              {session.user && (
+                <>
+                  <a
+                    className="profile-link"
+                    href="#chat"
+                    aria-current={
+                      !showingNutrition && !showingProfile && !showingAccount
+                        ? "page"
+                        : undefined
+                    }
+                  >
+                    Chat
+                  </a>
+                  <a
+                    className="profile-link"
+                    href="#nutrition"
+                    aria-current={showingNutrition ? "page" : undefined}
+                  >
+                    Nutrition
+                  </a>
+                  <a
+                    className="profile-link"
+                    href="#profile"
+                    aria-current={showingProfile ? "page" : undefined}
+                  >
+                    Profile
+                  </a>
+                </>
+              )}
+              {!session.user && (
+                <>
+                  <a
+                    className="profile-link public-signin"
+                    href="#account"
+                    aria-current={
+                      showingAccount && page !== "#signup" ? "page" : undefined
+                    }
+                  >
+                    Sign in
+                  </a>
+                  <a
+                    className="profile-link public-signup"
+                    href="#signup"
+                    aria-current={page === "#signup" ? "page" : undefined}
+                  >
+                    Sign up
+                  </a>
+                </>
+              )}
+            </nav>
+          </div>
+        </header>
+        <main
+          id={showingProfile ? "profile" : showingAccount ? "account" : "home"}
+        >
+          {!session.user && session.error && (
+            <p role="status">{session.error}</p>
+          )}
+          {content}
+          {session.user && showingProfile && (
+            <section className="profile-account" aria-label="Account">
               <button
-                className="profile-link header-account"
+                className="account-signout"
                 type="button"
                 disabled={signOutPending}
                 onClick={signOut}
               >
                 Sign out
               </button>
-            ) : (
-              <a
-                className="profile-link"
-                href="#account"
-                aria-current={showingAccount ? "page" : undefined}
-              >
-                Sign in
-              </a>
-            )}
-          </nav>
-        </div>
-      </header>
-      <main
-        id={showingProfile ? "profile" : showingAccount ? "account" : "home"}
-      >
-        {signOutError && <p role="status">{signOutError}</p>}
-        {!session.user && session.error && <p role="status">{session.error}</p>}
-        {content}
-        {mealToLog &&
-          session.user?.id === mealToLog.userId &&
-          diary &&
-          !showingNutrition &&
-          !showingProfile &&
-          !showingAccount && (
-            <LogMeal
-              key={mealToLog.userId}
-              meal={mealToLog.meal}
-              gateway={diary}
-              onClose={() => setMealToLog(null)}
-            />
+              {signOutError && <p role="status">{signOutError}</p>}
+            </section>
           )}
-      </main>
-    </div>
+          {mealToLog &&
+            session.user?.id === mealToLog.userId &&
+            diary &&
+            !showingNutrition &&
+            !showingProfile &&
+            !showingAccount && (
+              <LogMeal
+                key={mealToLog.userId}
+                meal={mealToLog.meal}
+                gateway={diary}
+                onClose={() => setMealToLog(null)}
+              />
+            )}
+        </main>
+      </div>
+    </ApiRequestContext.Provider>
   );
 }

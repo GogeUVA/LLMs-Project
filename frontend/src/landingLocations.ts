@@ -1,0 +1,20 @@
+// View boxes isolate the supplied artwork without redrawing or stretching it.
+export const landingLocations = [
+  { name: "Jamal’s Chicken", box: "32 145 435 425" },
+  { name: "The Den", box: "500 210 410 300" },
+  { name: "The Halal Shack", box: "942 145 435 425" },
+  { name: "UVA Dine", box: "1395 145 435 425" },
+  { name: "Subway", box: "1848 145 435 425" },
+  { name: "Einstein Bros. Bagels", box: "2295 145 430 425" },
+  { name: "West Range Café", box: "32 600 435 425" },
+  { name: "Chick-fil-A", box: "485 600 440 425" },
+  { name: "Twisted Tortilla", box: "942 600 435 425" },
+  { name: "Davis Chai Café", box: "1395 600 435 425" },
+  { name: "Blenz", box: "1848 600 435 425" },
+  { name: "Commerce Café", box: "2330 675 355 315" },
+  { name: "Starbucks", box: "65 1055 480 475" },
+  { name: "Sidley Austin Café", box: "640 1080 415 415" },
+  { name: "Rookie’s", box: "1140 1055 475 470" },
+  { name: "Halal Kitchen", box: "1675 1065 490 435" },
+  { name: "Got Dumplings", box: "2225 1055 485 470" },
+];

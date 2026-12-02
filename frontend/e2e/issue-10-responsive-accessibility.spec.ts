@@ -1,3 +1,4 @@
+import { fixtureApp } from "./diaryFixture";
 import { expect, test, type Page } from "@playwright/test";
 
 const request = "Find a high-protein meal at The Halal Shack.";
@@ -31,6 +32,9 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test.describe("issue #10 responsive and keyboard-accessible workflow", () => {
+  test.beforeEach(async ({ page }) => {
+    await fixtureApp(page);
+  });
   test("keeps request progress readable and prevents another submission", async ({
     page,
   }) => {

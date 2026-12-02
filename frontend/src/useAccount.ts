@@ -98,7 +98,18 @@ export function useAccount(account: AccountGateway | undefined) {
     setRecord({ profile, version });
   }
 
+  const invalidate = useCallback(() => {
+    identity.current = null;
+    revision.current += 1;
+    setUser(null);
+    setRecord(null);
+    setLoading(false);
+    setRecovery(false);
+    setError("Your session expired. Sign in again.");
+  }, []);
+
   return {
+    invalidate,
     user,
     ready,
     recovery,

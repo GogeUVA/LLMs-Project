@@ -1,8 +1,8 @@
 # Authenticated onboarding implementation plan
 
 Research and repository assessment: 2026-12-01. Related issues: #41 (account-only
-access), then #42 (interactive onboarding). This file is a proposal; no feature code
-or hosted database changes have been made for these issues.
+access), then #42 (interactive onboarding). The #41 test commit is `c64d70d`; its implementation is awaiting review.
+The #42 tour remains planned. No hosted database changes have been made.
 
 ## Current foundation and gaps
 
@@ -23,8 +23,8 @@ This request explicitly replaces the earlier guest-core-feature policy. Preserve
 browser profile data for explicit account import; do not expose a guest editing route
 or silently upload it. Existing account recovery and email settings remain intact.
 
-PR #40 contains the unrelated greeting fix and remains open. Base this work on fetched
-main, retain compatibility, and do not merge that PR without approval. The uncommitted
+At initial assessment, PR #40 contained the greeting fix and remained open. It has
+since been merged into main; the PR branch now includes that main baseline. The uncommitted
 #34 goal-aware chat work and handoff docs remain in their original worktrees.
 
 ## Research informing the design
@@ -171,3 +171,86 @@ checks before the migration. Retain 100% application line coverage and existing 
 function gates; report other metrics honestly. Run unit/component/API regressions,
 Ruff/ESLint/Prettier, TS/build, and relevant Playwright flows. Hosted auth/RLS checks are
 separate from mocked local success.
+
+## Account-access validation (#41)
+
+Core routes now require a Supabase-verified bearer session before invoking the
+interpreter, recommender, goal calculator, or food provider. The public health
+endpoint remains available. Frontend requests retrieve the current session token;
+expired sessions close private controls and preserve an allowlisted destination.
+Legacy browser profiles remain available only through explicit account import.
+
+Business-logic API tests use an explicit verified-user fixture; authentication
+boundary tests exercise the real dependency with controlled Auth-server responses.
+Component fixtures separate feature behavior from route protection. No hosted user
+records or database policies were changed. Signed-in browser tests use synthetic
+account/diary fixtures, so they do not establish live two-user RLS verification.
+
+The new cases cover missing/forged/expired sessions, provider failures, malformed
+configuration and identities, streaming authorization, session changes during
+requests, bearer propagation, public signup/recovery, and destination restoration.
+The implementation introduces no dependency or schema changes.
+
+Local validation on 2026-12-01: 262 frontend tests, 164 backend tests, and 30
+Playwright checks passed. Frontend line/function coverage and backend line coverage
+are 100%; frontend statements are 98.53% and branches 92.12%. ESLint, Prettier, Ruff,
+TypeScript, and the Vite build passed. The configured live Auth server rejected an
+invalid fixture token with 401; public health returned 200 and missing credentials
+returned 401. No real signup, recovery email, or cross-device account flow was run.
+Desktop/mobile landing screenshots were inspected. With Supabase configured, Vite
+reports a 525 kB application chunk; code splitting remains outside this change.
+
+The landing page uses Sign In/Sign Up actions, a centered headline with a transforming
+middle phrase, and an elliptical orbit of all 17 supplied food-spot logos around the
+hero. The earlier scrolling strip, location captions, lunch-specific heading, and
+“What can I ask?” disclosure have been removed. Accessible logo names remain intact.
+
+Design reference: [Melius](https://www.melius.com/), inspected through its public
+page, browser screenshots, public UI bundle, and REA CDP evidence
+`ev_243d9b3eec4ede3cb4fd9d620a316e7e1c21ecd18614df27be186f42556fa738`.
+The public bundle showed an elliptical orbit with perspective scaling, front/back
+depth styling, 0.0022-radian drift per nominal frame, pointer-driven momentum, and
+content-clearance fitting. Its headline swaps use a 650ms pixelation transition
+with interpolated word width. The local React implementation adapts those patterns;
+no Melius branding, videos, or bundled scripts are shipped. This public UI evidence
+does not establish anything about its backend or signed-in behavior.
+
+The original user-supplied PNG remains unchanged at
+`frontend/public/images/meal-exchange-logos.png`. Clipped SVG view boxes isolate the
+artwork without stretching or redrawing it, including in portrait/landscape frames.
+Logo links open protected meal chat without claiming location menu availability.
+
+New geometry, interaction, and headline-renderer tests were run red before their
+implementation. The current suite passes 262 frontend tests with 100% line/function
+coverage, 98.53% statements and 92.12% branches. All 30 Playwright checks pass,
+including dragging/momentum, keyboard focus, static reduced-motion
+presentation, text pixelation and width interpolation, natural word spacing, and
+mobile headline/description clearance. Manual checks cover 320/375/768/1440px widths
+without horizontal page overflow. The orbit stays static for reduced motion;
+keyboard focus brings each logo to the front. A readable text fallback is retained
+when canvas drawing is unavailable. Lint, type checks, and the Vite build passed.
+The implementation is prepared for PR review; no hosted database changes are included.
+
+The logo orbit retains the accepted ellipse spacing and sizing independently of the
+headline's changing width. White card fills, borders, and shadows are removed. The
+hero uses white so the supplied image's white surroundings blend into the page;
+the logo file remains byte-for-byte identical to the user's original attachment.
+No logo artwork, internal white details, proportions, or colors were edited. Tests
+verify the stable geometry, original asset reference, and absence of card styling.
+
+The visible pause/play control and menu-data note are removed at the user's request.
+Logo hover/focus actions read “Try Now”; their protected chat destinations are
+unchanged. System reduced-motion preferences still stop automatic animation.
+The current validation passes 262 frontend tests and 30 browser checks.
+
+Sign out now appears in an Account section within Profile, outside the profile form,
+including during loading and read failures. The top navigation contains only Chat,
+Nutrition, and Profile for signed-in users. Pending and safe error behavior are
+preserved. New component/browser tests verify navigation placement and keyboard
+sign-out. The first parallel browser run passed 29 checks and stalled on the older
+carousel drag check; it was interrupted. A sequential rerun passed all 30 checks.
+
+Before opening the PR, fetched main included the merged #40 greeting fix. The local,
+unpublished test commit was rebased onto that main without a merge commit. Its SHA
+is now `c64d70d`. Greeting regression tests use the same authenticated business-logic
+fixtures as the other feature tests; the greeting implementation is unchanged.

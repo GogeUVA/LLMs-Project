@@ -13,7 +13,12 @@ export default defineConfig({
       provider: "v8",
       thresholds: { perFile: true, lines: 100, functions: 100 },
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/**/*.test.{ts,tsx}", "src/test-setup.ts", "src/**/*.d.ts"],
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/test-setup.ts",
+        "src/**/*.test-utils.{ts,tsx}",
+        "src/**/*.d.ts",
+      ],
     },
   },
 });

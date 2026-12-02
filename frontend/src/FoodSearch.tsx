@@ -1,3 +1,4 @@
+import { useApiRequest } from "./apiRequest";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   meals,
@@ -30,6 +31,7 @@ export default function FoodSearch({
   onLogged: (entry: DiaryEntry) => void;
   onClose: () => void;
 }) {
+  const apiRequest = useApiRequest();
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
   const [matches, setMatches] = useState<FoodMatch[]>([]);
@@ -111,7 +113,7 @@ export default function FoodSearch({
         kind: terms.kind,
         page: String(nextPage),
       });
-      const response = await fetch(`/api/foods/search?${params}`, {
+      const response = await apiRequest(`/api/foods/search?${params}`, {
         signal: controller.signal,
       });
       if (!response.ok) throw new Error("Search failed");
@@ -153,7 +155,7 @@ export default function FoodSearch({
     setDetailError(false);
     setSaveError("");
     try {
-      const response = await fetch(`/api/foods/${food.fdc_id}`, {
+      const response = await apiRequest(`/api/foods/${food.fdc_id}`, {
         signal: controller.signal,
       });
       if (!response.ok) throw new Error("Food unavailable");

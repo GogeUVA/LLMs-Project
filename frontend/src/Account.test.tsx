@@ -28,6 +28,7 @@ const profile = {
 let onSession: (user: User | null, event?: AuthEvent) => void;
 const account = {
   getSession: vi.fn(),
+  getAccessToken: vi.fn(),
   subscribe: vi.fn(),
   signIn: vi.fn(),
   signUp: vi.fn(),
@@ -65,6 +66,7 @@ beforeEach(() => {
   Object.values(account).forEach((mock) => mock.mockReset());
   onSession = () => {};
   account.getSession.mockResolvedValue(null);
+  account.getAccessToken.mockResolvedValue("fixture-user-token");
   account.subscribe.mockImplementation((listener) => {
     onSession = listener;
     return vi.fn();
@@ -367,7 +369,7 @@ describe("issue #24 accounts and synced profiles", () => {
 });
 
 describe("issue #37 account recovery and safe failures", () => {
-  it("restores a usable guest page when session restoration fails", async () => {
+  it("restores a public landing page when session restoration fails", async () => {
     account.getSession.mockRejectedValue(new Error("private diagnostic"));
     render(<App account={account} />);
     expect(
@@ -376,7 +378,9 @@ describe("issue #37 account recovery and safe failures", () => {
       ),
     ).toBeVisible();
     expect(
-      screen.getByRole("heading", { name: "Find a meal on Grounds" }),
+      screen.getByRole("heading", {
+        name: "Find meals for your day on Grounds.",
+      }),
     ).toBeVisible();
   });
   it("shows a safe sign-out error without clearing the signed-in profile", async () => {

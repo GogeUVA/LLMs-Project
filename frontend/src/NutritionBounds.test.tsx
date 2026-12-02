@@ -1,7 +1,8 @@
+import { render } from "./component.test-utils";
 // AI-generated tests for #32 [BUG-03]; no human refinement recorded.
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import App from "./App";
+import MealRequest from "./MealRequest";
 
 const fetchRequest = vi.fn();
 
@@ -25,7 +26,7 @@ function reviewNutrition(nutrition: Record<string, number | boolean>) {
       unsupported_details: [],
     }),
   });
-  render(<App />);
+  render(<MealRequest />);
   fireEvent.change(
     screen.getByRole("textbox", { name: "Describe your meal" }),
     { target: { value: "protein and calories" } },

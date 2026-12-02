@@ -180,6 +180,26 @@ class AuthenticatedAccessTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 503)
         self.interpret.assert_not_awaited()
 
+    def test_us41_unavailable_or_redirected_auth_provider_fails_closed(self):
+        for status in [302, 429, 500]:
+            self.auth_client.get.return_value = self.auth_response(status, {})
+            response = self.request(token="fixture-token")
+            self.assertEqual(response.status_code, 503)
+        self.interpret.assert_not_awaited()
+
+    def test_us41_invalid_configuration_fails_safely_before_network_access(self):
+        for url in [
+            "https://[invalid",
+            "https://example.com:bad",
+            "http://example.com",
+            "https://user:secret@example.com",
+            "https://example.com/path",
+        ]:
+            with self.subTest(url=url), patch.dict("os.environ", {"SUPABASE_URL": url}):
+                response = self.request(token="fixture-token")
+                self.assertEqual(response.status_code, 503)
+        self.auth_client.get.assert_not_awaited()
+
     def test_us41_health_remains_public_without_auth_or_provider_configuration(self):
         with patch.dict("os.environ", {}, clear=True), TestClient(app) as client:
             response = client.get("/api/health")

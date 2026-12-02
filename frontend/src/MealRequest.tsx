@@ -1,3 +1,4 @@
+import { useApiRequest } from "./apiRequest";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ChatResponseError, readChatReply } from "./chatResponse";
 import { loadProfile } from "./profileStorage";
@@ -198,6 +199,7 @@ export default function MealRequest({
   dietary?: DietaryDraft;
   onLogMeal?: (meal: MenuItemRecord) => void;
 } = {}) {
+  const apiRequest = useApiRequest();
   const [selectionSessionId] = useState(getOrCreateSelectionSessionId);
   const [selectedMealId, setSelectedMealId] = useState(
     () =>
@@ -307,7 +309,7 @@ export default function MealRequest({
     setProgress("sending");
     setTurns([...previousTurns, { text: turn.text, body: turn.body }]);
     try {
-      const response = await fetch("/api/requests/interpret", {
+      const response = await apiRequest("/api/requests/interpret", {
         method: "POST",
         signal: controller.signal,
         headers: {

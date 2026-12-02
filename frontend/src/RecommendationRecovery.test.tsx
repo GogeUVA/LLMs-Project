@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render } from "./component.test-utils";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import App from "./App";
+import MealRequest from "./MealRequest";
 import { storageKey } from "./profileStorage";
 
 const fetchRequest = vi.fn();
@@ -13,7 +14,7 @@ const dietary = {
 };
 
 function sendRequest() {
-  render(<App />);
+  render(<MealRequest />);
   fireEvent.change(
     screen.getByRole("textbox", { name: "Describe your meal" }),
     {

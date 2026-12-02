@@ -276,3 +276,43 @@ it("issue #37 rejects non-string dietary values in a remote profile", async () =
     code: "ACCOUNT_ERROR",
   });
 });
+
+it("issue #41 obtains the current token only for the active identity", async () => {
+  const gateway = await account();
+  client.auth.getSession.mockResolvedValueOnce({
+    data: { session: { user, access_token: "fixture-token" } },
+    error: null,
+  });
+  expect(await gateway.getAccessToken()).toBe("fixture-token");
+  for (const session of [
+    null,
+    { user },
+    { user: { ...user, id: "other" }, access_token: "other-token" },
+  ]) {
+    client.auth.getSession.mockResolvedValueOnce({
+      data: { session },
+      error: null,
+    });
+    await expect(gateway.getAccessToken()).rejects.toMatchObject({
+      code: "SESSION_REQUIRED",
+    });
+  }
+  notify("SIGNED_OUT", null);
+  await expect(gateway.getAccessToken()).rejects.toMatchObject({
+    code: "SESSION_REQUIRED",
+  });
+});
+
+it("issue #41 rejects token lookup completed after an account switch", async () => {
+  const gateway = await account();
+  client.auth.getSession.mockImplementationOnce(async () => {
+    notify("SIGNED_IN", { user: { ...user, id: "student-b" } });
+    return {
+      data: { session: { user, access_token: "old-token" } },
+      error: null,
+    };
+  });
+  await expect(gateway.getAccessToken()).rejects.toMatchObject({
+    code: "SESSION_REQUIRED",
+  });
+});

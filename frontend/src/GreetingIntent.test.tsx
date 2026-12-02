@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import App from "./App";
+import MealRequest from "./MealRequest";
+import { render } from "./component.test-utils";
 
 const fetchRequest = vi.fn();
 const invitation = {
@@ -35,7 +36,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("issue #39 greeting interaction", () => {
   it("shows the meal invitation on first load and after reopening chat", async () => {
     for (let session = 0; session < 2; session++) {
-      const view = render(<App />);
+      const view = render(<MealRequest />);
       send("Hi");
       expect(
         await screen.findByText("What meal are you looking for?"),
@@ -54,7 +55,7 @@ describe("issue #39 greeting interaction", () => {
       expect(JSON.parse(options.body).history).toEqual([]);
   });
   it("accepts a meal request after the greeting invitation", async () => {
-    render(<App />);
+    render(<MealRequest />);
     send("Hi");
     await screen.findByText("What meal are you looking for?");
     fetchRequest.mockResolvedValue({

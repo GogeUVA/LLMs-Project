@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render } from "./component.test-utils";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import App from "./App";
+import MealRequest from "./MealRequest";
 import { storageKey } from "./profileStorage";
 
 const fetchRequest = vi.fn();
@@ -31,7 +32,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 function submit(reply: object, message = request) {
   fetchRequest.mockResolvedValue({ ok: true, json: async () => reply });
-  render(<App />);
+  render(<MealRequest />);
   fireEvent.change(
     screen.getByRole("textbox", { name: "Describe your meal" }),
     {
@@ -89,7 +90,7 @@ describe("issue #12 recommendation correction", () => {
       headers: new Headers({ "content-type": "application/x-ndjson" }),
       body,
     });
-    render(<App />);
+    render(<MealRequest />);
     fireEvent.change(
       screen.getByRole("textbox", { name: "Describe your meal" }),
       {

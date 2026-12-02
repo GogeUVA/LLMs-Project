@@ -7,6 +7,7 @@ export type ProfileRecord = { profile: ProfileDraft; version: number };
 export type AccountEvent = "PASSWORD_RECOVERY";
 export interface AccountGateway {
   getSession(): Promise<AccountUser | null>;
+  getAccessToken(): Promise<string>;
   subscribe(
     listener: (user: AccountUser | null, event?: AccountEvent) => void,
   ): () => void;
@@ -109,6 +110,20 @@ export function createAccountGateway(client: SupabaseClient): AccountGateway {
       return data.session
         ? { id: data.session.user.id, email: data.session.user.email ?? "" }
         : null;
+    },
+    async getAccessToken() {
+      const startedAt = sessionRevision;
+      const expectedUserId = activeUserId;
+      if (!expectedUserId) throw safeError("SESSION_REQUIRED");
+      const { data, error } = await client.auth.getSession();
+      if (
+        error ||
+        !data.session?.access_token ||
+        data.session.user.id !== expectedUserId ||
+        startedAt !== sessionRevision
+      )
+        throw safeError("SESSION_REQUIRED");
+      return data.session.access_token;
     },
     subscribe(listener) {
       const { data } = client.auth.onAuthStateChange((event, session) => {

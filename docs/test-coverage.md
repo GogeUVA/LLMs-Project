@@ -8,7 +8,7 @@ recommendation evidence, provider failures, and application startup.
 
 Frontend coverage includes every production `.ts` and `.tsx` module under
 `frontend/src`, including the entry point and chat stream reader. Test files,
-test setup, and TypeScript declarations are excluded. Backend coverage includes
+test setup/helpers, and TypeScript declarations are excluded. Backend coverage includes
 every Python module under `backend/app`. Reports measure application code;
 CSS, SQL migrations, dependencies, and tooling configuration are not executable
 JavaScript or Python application code.
@@ -37,3 +37,7 @@ All new provider tests use mocked HTTP/model responses. Account and diary tests
 use controlled service doubles; these tests do not sign up real users, change
 hosted data, or require API credentials. Browser tests cover desktop and mobile
 workflows separately and do not contribute to the unit-test line report.
+
+Issue #41 adds authentication-boundary tests and keeps behavior-level API/component
+fixtures explicitly authenticated. Public access and protected navigation are tested
+separately; no production module is excluded for the account-access change.

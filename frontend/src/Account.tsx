@@ -4,15 +4,17 @@ import type { AccountGateway } from "./accountGateway";
 export default function Account({
   account,
   recovery = false,
+  initialMode = "signin",
   onSignedIn,
   onRecoveryFinished,
 }: {
   account: AccountGateway | undefined;
   recovery?: boolean;
+  initialMode?: "signin" | "signup";
   onSignedIn: () => void;
   onRecoveryFinished?: () => void;
 }) {
-  const [mode, setMode] = useState(recovery ? "update" : "signin");
+  const [mode, setMode] = useState(recovery ? "update" : initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -77,10 +79,7 @@ export default function Account({
         <h1>{title}</h1>
       </div>
       {!account ? (
-        <p>
-          Account sign-in is being configured. You can still use the guest
-          profile.
-        </p>
+        <p>Sign-in is unavailable. Please try again later.</p>
       ) : (
         <form className="account-form" onSubmit={submit}>
           {mode !== "update" && (
