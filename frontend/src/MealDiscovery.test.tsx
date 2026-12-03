@@ -24,6 +24,92 @@ function send(text: string) {
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
 }
 
+it("issue #44 preserves failed interpretation context for follow-ups and provides explicit recovery actions", async () => {
+  const pending = {
+    intent: { food_style: "sweet", targets: { carbs_g: 20 } },
+    pending_messages: ["something sweet and creamy with 20 grams of carbs"],
+  };
+  request.mockResolvedValue(
+    reply({
+      status: "recommendation_failed",
+      reason: "interpretation_failed",
+      state: pending,
+    }),
+  );
+  render(<MealRequest discovery />);
+  send("something sweet and creamy with 20 grams of carbs");
+  expect(await screen.findByText(/couldn’t reliably interpret/i)).toBeVisible();
+  expect(
+    screen.queryByText(/What kind of meal would you like/),
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Retry" }),
+  ).toBeVisible();
+  expect(
+    screen.getByRole("button", { name: "Edit request" }),
+  ).toBeVisible();
+  send("A drink");
+  expect(JSON.parse(request.mock.calls.at(-1)![1].body).state).toEqual(pending);
+});
+
+it("issue #44 keeps the unprocessed request after an HTTP failure instead of dropping it on the next message", async () => {
+  request.mockResolvedValue({ ok: false, status: 503 });
+  render(<MealRequest discovery />);
+  send("something creamy with 20 grams of carbs");
+  await screen.findByText("Meal suggestions are temporarily unavailable.");
+  send("A drink");
+  expect(
+    JSON.parse(request.mock.calls.at(-1)![1].body).state.pending_messages,
+  ).toEqual(["something creamy with 20 grams of carbs"]);
+});
+
+it("issue #44 recovers the original request from older chats stuck in the retired generic fallback", async () => {
+  const summary = {
+    id: "legacy-chat",
+    title: "Sweet drink",
+    version: 1,
+    updated_at: "2026-12-02T12:00:00Z",
+  };
+  const messages = [
+    "help me find something sweet with 20 grams of carbs",
+    "I would like a drink",
+    "A drink",
+  ];
+  const turns = messages.map((text) => ({
+    text,
+    body: "{}",
+    reply: {
+      status: "needs_clarification",
+      state: { intent: {} },
+      constraints: {},
+      clarifications: [],
+      unsupported_details: [],
+      message:
+        "What kind of meal would you like? You can include a location or nutrition goal.",
+    },
+  }));
+  const gateway = {
+    list: vi.fn().mockResolvedValue([summary]),
+    load: vi
+      .fn()
+      .mockResolvedValue({ ...summary, turns, state: { intent: {} } }),
+    save: vi
+      .fn()
+      .mockResolvedValue({ ...summary, version: 2, turns: [], state: {} }),
+  };
+  request.mockResolvedValue(
+    reply({ status: "recommendation_failed", reason: "model_unavailable" }),
+  );
+  render(<MealRequest discovery userId="student" conversations={gateway} />);
+  fireEvent.click(await screen.findByText("Recent chats"));
+  fireEvent.click(await screen.findByRole("button", { name: "Sweet drink" }));
+  await screen.findByText("A drink", { exact: true });
+  send("Please give me a drink option");
+  expect(
+    JSON.parse(request.mock.calls.at(-1)![1].body).state.pending_messages,
+  ).toEqual(messages);
+});
+
 it("issue #44 renders candidate-derived choices and sends structured state without replaying the full history", async () => {
   request.mockResolvedValue(
     reply({

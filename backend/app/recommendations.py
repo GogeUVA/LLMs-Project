@@ -49,6 +49,7 @@ class RecommendationFailure(BaseModel):
         "no_alternative",
         "correction_exhausted",
         "model_unavailable",
+        "interpretation_failed",
         "timeout",
     ]
 

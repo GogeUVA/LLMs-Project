@@ -439,7 +439,9 @@ class DiscoveryTests(unittest.IsolatedAsyncioTestCase):
             "ranges": {"password": {"min": 1}},
         }
         reply = await self.ask("Could I have a crunchy savory option?")
-        self.assertEqual(reply["status"], "needs_clarification")
+        self.assertEqual(reply["status"], "recommendation_failed")
+        self.assertEqual(reply["reason"], "interpretation_failed")
+        self.assertEqual(self.interpret.await_count, 2)
         self.assertNotIn("DROP", str(reply))
         self.store.search.side_effect = RuntimeError("private connection password")
         reply = await self.ask("Find a meal on Grounds.")
@@ -803,8 +805,11 @@ class DiscoveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(reply["status"], "recommended")
         query = self.store.search.call_args.args[0]
         self.assertEqual(query["targets"], {"protein_g": 40})
-        self.assertIsNone(
-            self.api.fast_intent("around 400 mg of protein", self.api.SearchState())
+        self.assertEqual(
+            self.api.fast_intent(
+                "around 400 mg of protein", self.api.SearchState()
+            ).targets,
+            {"protein_g": 0.4},
         )
         self.assertEqual(query["sort"], "target_distance")
         self.assertNotIn("ranges", query)

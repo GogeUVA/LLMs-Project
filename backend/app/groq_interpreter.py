@@ -49,6 +49,9 @@ class InvalidInterpretation(Exception):
 
 def _strict_schema(schema: dict[str, Any]) -> dict[str, Any]:
     # Groq strict mode requires every property and forbids additional fields.
+    # Pydantic emits const for single-value Literals; use Groq's supported enum.
+    if "const" in schema:
+        schema["enum"] = [schema.pop("const")]
     if "properties" in schema:
         schema["required"] = list(schema["properties"])
         schema["additionalProperties"] = False
@@ -60,6 +63,16 @@ def _strict_schema(schema: dict[str, Any]) -> dict[str, Any]:
             for item in value:
                 if isinstance(item, dict):
                     _strict_schema(item)
+    # Preserve optional scalars using Groq's documented nullable type form.
+    variants = schema.get("anyOf", [])
+    if len(variants) == 2 and {"type": "null"} in variants:
+        scalar = next(value for value in variants if value != {"type": "null"})
+        if scalar.get("type") in ("string", "integer", "number", "boolean"):
+            schema.pop("anyOf")
+            schema.update(scalar)
+            schema["type"] = [scalar["type"], "null"]
+            if "enum" in scalar:
+                schema["enum"] = [*scalar["enum"], None]
     return schema
 
 
@@ -111,6 +124,13 @@ async def request_structured_groq(
                     },
                 },
             )
+            if response.status_code == 400:
+                try:
+                    output_error = response.json().get("error", {}).get("code")
+                except (ValueError, AttributeError, TypeError):
+                    output_error = None
+                if output_error in ("json_validate_failed", "tool_use_failed"):
+                    raise InvalidInterpretation from None
             response.raise_for_status()
     except httpx.TimeoutException as exc:
         raise InterpreterTimeout from exc

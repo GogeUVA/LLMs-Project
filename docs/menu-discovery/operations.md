@@ -96,6 +96,19 @@ food-type and location choices as other broad searches. A wording prefix such as
 “Help me find” does not require a model call when the remaining request matches
 the supported deterministic grammar.
 
+Request parsing shares nutrient aliases, gram/milligram conversion, food-type
+wording, and conservative vegetarian/vegan spelling normalization. Bare nutrient
+amounts are soft targets; explicit minimums and maximums remain hard constraints.
+Unrecognized wording goes to the structured interpreter rather than being ignored.
+Interpretation failures retain unresolved messages and existing constraints for
+retry or a follow-up, including recovery of saved chats with the retired generic
+clarification. Invalid model output is retried once; provider outages and timeouts
+show recovery actions instead of asking an unrelated food question. At six pending
+messages, the user must retry, edit, or start a new chat rather than silently lose
+earlier requirements. These rules do not bypass menu or dietary validation.
+The Groq adapter converts single-value literals to enums and optional scalars to
+nullable types, following its [structured-output schema requirements](https://console.groq.com/docs/structured-outputs).
+
 ## Verification
 
 Use the established frontend `npm run test:coverage`, `npm run lint`,

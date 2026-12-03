@@ -187,6 +187,8 @@ const recoveryMessages = {
   no_alternative:
     "There is no other verified meal that meets your requirements.",
   model_unavailable: "Meal suggestions are temporarily unavailable.",
+  interpretation_failed:
+    "I couldn’t reliably interpret that request. Retry, edit your request, or start a new chat.",
   timeout: "The meal search took too long.",
   correction_exhausted: "I couldn’t verify the suggested meals.",
   invalid_recommendation: "I couldn’t verify the suggested meal.",
@@ -200,8 +202,53 @@ interface RecommendationFailure {
 
 function failure(
   reason: RecommendationFailure["reason"],
+  state?: SearchState,
 ): RecommendationFailure {
-  return { status: "recommendation_failed", reason };
+  return {
+    status: "recommendation_failed",
+    reason,
+    ...(state ? { state } : {}),
+  };
+}
+
+function failedRequestState(turn: Turn): SearchState {
+  let state: SearchState = {};
+  try {
+    const value = JSON.parse(turn.body).state;
+    if (value && typeof value === "object" && !Array.isArray(value))
+      state = value;
+  } catch {
+    // Historical chat bodies may predate the structured request format.
+  }
+  const pending = Array.isArray(state.pending_messages)
+    ? state.pending_messages.filter(
+        (value): value is string =>
+          typeof value === "string" && value.length > 0 && value.length <= 2000,
+      )
+    : [];
+  return {
+    ...state,
+    pending_messages: pending.length < 6 ? [...pending, turn.text] : pending,
+  };
+}
+
+function continuationState(turns: Turn[]): SearchState | undefined {
+  const state = turns.at(-1)?.reply?.state;
+  const unresolved: string[] = [];
+  for (let index = turns.length - 1; index >= 0; index -= 1) {
+    const reply = turns[index].reply;
+    if (
+      !isReview(reply) ||
+      reply.message !==
+        "What kind of meal would you like? You can include a location or nutrition goal."
+    )
+      break;
+    unresolved.unshift(turns[index].text);
+  }
+  // Recover input that older replies failed to include in structured state.
+  return unresolved.length
+    ? { ...state, pending_messages: unresolved.slice(0, 6) }
+    : state;
 }
 
 function isReview(reply: Turn["reply"]): reply is Review {
@@ -229,7 +276,13 @@ function recoveryReply(reply: Turn["reply"]): NonNullable<Turn["reply"]> {
     reply?.status === "recommendation_failed" &&
     Object.hasOwn(recoveryMessages, reply.reason)
   ) {
-    return failure(reply.reason);
+    const state = reply.state;
+    return failure(
+      reply.reason,
+      state && typeof state === "object" && !Array.isArray(state)
+        ? state
+        : undefined,
+    );
   }
   return failure("model_unavailable");
 }
@@ -396,7 +449,7 @@ export default function MealRequest({
             text,
             discovery: true,
             recommend: true,
-            state: turns.at(-1)?.reply?.state,
+            state: continuationState(turns),
           }
         : {
             text,
@@ -415,7 +468,7 @@ export default function MealRequest({
       text: choice.value === "any" ? "No preference" : choice.label,
       discovery: true,
       recommend: true,
-      state: turns.at(-1)?.reply?.state,
+      state: continuationState(turns),
     });
     void send({ text: choice.label, body }, turns);
   }
@@ -440,6 +493,13 @@ export default function MealRequest({
       const reply = await readChatReply<Turn["reply"]>(response, setProgress);
       controller.signal.throwIfAborted();
       const resolved = recoveryReply(reply);
+      if (
+        discovery &&
+        resolved.status === "recommendation_failed" &&
+        !resolved.state
+      ) {
+        resolved.state = failedRequestState(turn);
+      }
       const completed = [...previousTurns, { ...turn, reply: resolved }];
       setTurns(completed);
       chatHistory.save(completed, resolved.state ?? {}, completed[0].text);
@@ -453,7 +513,10 @@ export default function MealRequest({
           (error instanceof ChatResponseError &&
             [408, 504].includes(error.status)) ||
           (error instanceof DOMException && error.name === "TimeoutError");
-        const reply = failure(timedOut ? "timeout" : "model_unavailable");
+        const reply = failure(
+          timedOut ? "timeout" : "model_unavailable",
+          discovery ? failedRequestState(turn) : undefined,
+        );
         setTurns([...previousTurns, { ...turn, reply }]);
       }
     } finally {
@@ -586,6 +649,7 @@ export default function MealRequest({
                       {index === turns.length - 1 && (
                         <div className="chat-recovery-actions">
                           {(turn.reply.reason === "timeout" ||
+                            turn.reply.reason === "interpretation_failed" ||
                             turn.reply.reason === "model_unavailable") && (
                             <button
                               type="button"
