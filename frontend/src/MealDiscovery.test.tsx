@@ -42,12 +42,8 @@ it("issue #44 preserves failed interpretation context for follow-ups and provide
   expect(
     screen.queryByText(/What kind of meal would you like/),
   ).not.toBeInTheDocument();
-  expect(
-    screen.getByRole("button", { name: "Retry" }),
-  ).toBeVisible();
-  expect(
-    screen.getByRole("button", { name: "Edit request" }),
-  ).toBeVisible();
+  expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Edit request" })).toBeVisible();
   send("A drink");
   expect(JSON.parse(request.mock.calls.at(-1)![1].body).state).toEqual(pending);
 });
