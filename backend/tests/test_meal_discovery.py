@@ -45,6 +45,57 @@ def results(rows, count=None, facets=None):
 
 
 class DiscoveryTests(unittest.IsolatedAsyncioTestCase):
+    async def test_us56_help_with_sweet_protein_request_guides_type_then_location(self):
+        self.store.context.return_value["locations"] = [{"name": "Cafe"}]
+        self.store.search.return_value = results(
+            [meal(item_name="French Toast", category="meal")],
+            12,
+            {
+                "category": [
+                    {"value": "meal", "count": 6},
+                    {"value": "drink", "count": 6},
+                ],
+                "location": [],
+            },
+        )
+        first = await self.ask(
+            "Help me find something sweet on grounds with around 30 grams of protein"
+        )
+        self.assertEqual(first["status"], "needs_clarification")
+        self.assertEqual(first["message"], "What type of meal sounds good?")
+        self.assertEqual(
+            [c["value"] for c in first["choices"]], ["meal", "drink", "any"]
+        )
+        self.assertEqual(first["state"]["intent"]["food_style"], "sweet")
+        self.assertEqual(first["state"]["intent"]["targets"], {"protein_g": 30})
+        self.assertEqual(first["state"]["intent"]["ranges"], {})
+        self.store.search.return_value = results(
+            [meal(item_name="French Toast", category="meal")],
+            6,
+            {
+                "category": [{"value": "meal", "count": 6}],
+                "location": [
+                    {"value": "Cafe", "count": 3},
+                    {"value": "Other Cafe", "count": 3},
+                ],
+            },
+        )
+        second = await self.ask("Meal", state=first["state"])
+        self.assertEqual(second["message"], "Where would you like to eat?")
+        self.assertEqual(
+            [c["value"] for c in second["choices"]], ["Cafe", "Other Cafe", "any"]
+        )
+        self.store.search.return_value = results(
+            [meal(item_name="French Toast", category="meal")]
+        )
+        final = await self.ask("Cafe", state=second["state"])
+        self.assertEqual(final["status"], "recommended")
+        self.assertEqual(final["state"]["intent"]["food_style"], "sweet")
+        query = self.store.search.call_args.args[0]
+        self.assertEqual(query["targets"], {"protein_g": 30})
+        self.assertEqual(query["location"], "Cafe")
+        self.interpret.assert_not_awaited()
+
     async def test_us56_sweet_request_survives_category_and_location_choices(self):
         sweet = meal(
             "sweet",

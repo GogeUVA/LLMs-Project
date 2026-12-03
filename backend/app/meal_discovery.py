@@ -300,7 +300,7 @@ def fast_intent(text: str, state: SearchState) -> SearchIntent | None:
         remaining = remaining.replace(count[0], "")
     remaining = re.sub(r"\bon grounds\b|\bany location\b", "", remaining)
     remaining = re.sub(
-        r"\b(find|me|a|an|the|meal|meals|food|option|options|recommend|recommendation|please|i|am|looking|want|where|can|get|lunch|dinner|breakfast|with|and|of|show|something|for|have|to|some|that|is)\b",
+        r"\b(help|find|me|a|an|the|meal|meals|food|option|options|recommend|recommendation|please|i|am|looking|want|where|can|get|lunch|dinner|breakfast|with|and|of|show|something|for|have|to|some|that|is)\b",
         "",
         remaining,
     )
@@ -689,8 +689,7 @@ async def discover(*, text, store, interpreter=interpret_discovery, state=None):
         and not intent.decide
         and intent.count == 1
         and not intent.text
-        and not intent.food_style
-        and intent.sort == "balanced"
+        and intent.sort in ("balanced", "target_distance")
     ):
         facets = result.get("facets", {})
         for field in ("category", "location"):

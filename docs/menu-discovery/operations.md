@@ -91,6 +91,10 @@ taste metadata; sugar values never establish a match or dietary compatibility.
 Sweet requests retain their style across meal-type and location changes. If a
 meal-only search has no match, an explicit action can include sweet snacks and
 drinks without dropping allergies, dietary requirements, or numeric limits.
+Broad sweet-food and approximate-target requests use the same candidate-derived
+food-type and location choices as other broad searches. A wording prefix such as
+“Help me find” does not require a model call when the remaining request matches
+the supported deterministic grammar.
 
 ## Verification
 
