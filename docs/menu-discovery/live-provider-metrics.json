@@ -1,0 +1,83 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "Could you suggest a meal at The Halal Shack with at least thirty grams of protein?",
+  "scope": "One synthetic matched location/numeric request. Legacy flow filters the original 10 records and independently validates selection; new flow searches the same location in imported PostgreSQL and independently validates. No saved profile, auth or frontend. New wall time includes local psql startup; model timings are separate. Not a production percentile benchmark.",
+  "samples": [
+    {
+      "flow": "legacy_pipeline",
+      "status": "recommended",
+      "wall_ms": 2376.17,
+      "calls": 2,
+      "provider": [
+        {
+          "http_status": 200,
+          "usage": {
+            "queue_time": 0.078899171,
+            "prompt_tokens": 1202,
+            "prompt_time": 0.073719377,
+            "completion_tokens": 540,
+            "completion_time": 1.129388275,
+            "total_tokens": 1742,
+            "total_time": 1.203107652
+          },
+          "cached_prompt_tokens": null
+        },
+        {
+          "http_status": 200,
+          "usage": {
+            "queue_time": 0.156292717,
+            "prompt_tokens": 734,
+            "prompt_time": 0.210555027,
+            "completion_tokens": 212,
+            "completion_time": 0.447763898,
+            "total_tokens": 946,
+            "total_time": 0.658318925
+          },
+          "cached_prompt_tokens": null
+        }
+      ]
+    },
+    {
+      "flow": "database_discovery",
+      "status": "recommended",
+      "wall_ms": 2216.86,
+      "calls": 1,
+      "provider": [
+        {
+          "http_status": 200,
+          "usage": {
+            "queue_time": 0.231261313,
+            "prompt_tokens": 1843,
+            "prompt_time": 0.113250703,
+            "completion_tokens": 802,
+            "completion_time": 1.6692438250000001,
+            "total_tokens": 2645,
+            "total_time": 1.782494528
+          },
+          "cached_prompt_tokens": null
+        }
+      ]
+    },
+    {
+      "flow": "compact_database_discovery",
+      "status": "recommended",
+      "wall_ms": 1656.01,
+      "calls": 1,
+      "provider": [
+        {
+          "http_status": 200,
+          "usage": {
+            "queue_time": 0.229561342,
+            "prompt_tokens": 1199,
+            "prompt_time": 0.063639888,
+            "completion_tokens": 538,
+            "completion_time": 1.125696271,
+            "total_tokens": 1737,
+            "total_time": 1.189336159
+          },
+          "cached_prompt_tokens": null
+        }
+      ]
+    }
+  ]
+}

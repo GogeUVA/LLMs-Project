@@ -1,0 +1,67 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "Could you suggest a meal at The Halal Shack with at least thirty grams of protein?",
+  "scope": "Live provider transport only, synthetic request, original 10-record selector source; no auth/database/rendering/correction loop. Not a production end-to-end benchmark.",
+  "samples": [
+    {
+      "step": "legacy_interpret",
+      "status": "provider_response_received",
+      "wall_ms": 1225.2,
+      "provider": [
+        {
+          "http_status": 200,
+          "usage": {
+            "queue_time": 0.106231076,
+            "prompt_tokens": 1202,
+            "prompt_time": 0.103251452,
+            "completion_tokens": 417,
+            "completion_time": 0.888027156,
+            "total_tokens": 1619,
+            "total_time": 0.991278608
+          },
+          "cached_prompt_tokens": null
+        }
+      ]
+    },
+    {
+      "step": "legacy_select",
+      "status": "provider_response_received",
+      "wall_ms": 1224.42,
+      "provider": [
+        {
+          "http_status": 200,
+          "usage": {
+            "queue_time": 0.080840575,
+            "prompt_tokens": 2406,
+            "prompt_time": 0.132026314,
+            "completion_tokens": 410,
+            "completion_time": 0.897149918,
+            "total_tokens": 2816,
+            "total_time": 1.029176232
+          },
+          "cached_prompt_tokens": null
+        }
+      ]
+    },
+    {
+      "step": "new_interpret",
+      "status": "provider_response_received",
+      "wall_ms": 2090.17,
+      "provider": [
+        {
+          "http_status": 200,
+          "usage": {
+            "queue_time": 0.184076128,
+            "prompt_tokens": 1843,
+            "prompt_time": 0.08649274,
+            "completion_tokens": 775,
+            "completion_time": 1.63626419,
+            "total_tokens": 2618,
+            "total_time": 1.72275693
+          },
+          "cached_prompt_tokens": null
+        }
+      ]
+    }
+  ]
+}

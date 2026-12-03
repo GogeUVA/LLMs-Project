@@ -41,3 +41,12 @@ workflows separately and do not contribute to the unit-test line report.
 Issue #41 adds authentication-boundary tests and keeps behavior-level API/component
 fixtures explicitly authenticated. Public access and protected navigation are tested
 separately; no production module is excluded for the account-access change.
+
+Issue #44 adds import, database discovery, composition, independent validation,
+compact model intent, per-account chat history, and interactive recommendation
+coverage. The final local run has 234 backend tests, 322 frontend tests, and
+40 browser checks. Backend application line coverage and frontend application
+line/function coverage remain 100%. Five SQL contract scripts additionally check
+query arguments, imports, build rules, portion context and ownership policies.
+See [menu evidence](menu-discovery/performance.md) for separate database and live
+provider measurements.

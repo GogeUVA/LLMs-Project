@@ -1,4 +1,5 @@
 import "./RecommendationDetails.css";
+import LocationLogo from "../LocationLogo";
 
 const NOT_AVAILABLE = "Not available";
 
@@ -46,6 +47,16 @@ export type MenuItemRecord = {
   id: string;
   name: string;
   location: string;
+  variant?: string;
+  serving_description?: string;
+  nutrition_status?: "documented" | "unverified" | "estimated";
+  meal_exchange_status?: "eligible" | "ineligible" | "unknown";
+  quality_warnings?: string[];
+  dietary?: Record<string, boolean | null>;
+  metadata_source?: string | null;
+  menu_version?: string;
+  configuration?: { id: string; name: string; quantity: number }[];
+  nutrition_method?: "component_sum" | "source_total";
   price?: { amount: number; currency: string } | null;
   price_basis?: string | null;
   serving_size?: {
@@ -62,6 +73,7 @@ export type MenuItemRecord = {
 type RecommendationDetailsProps = {
   validation: { valid: boolean; mealId: string | null };
   menuItems: readonly MenuItemRecord[];
+  remaining?: Record<string, number | null>;
 };
 
 function displayText(value: string | null | undefined): string {
@@ -167,6 +179,7 @@ function Detail({
 export default function RecommendationDetails({
   validation,
   menuItems,
+  remaining,
 }: RecommendationDetailsProps) {
   if (!validation.valid || !validation.mealId) {
     return null;
@@ -186,9 +199,15 @@ export default function RecommendationDetails({
       data-item-id={menuItem.id}
     >
       <header className="recommendation-details__header">
+        {menuItem.nutrition_status && (
+          <LocationLogo location={menuItem.location} />
+        )}
         <div>
           <p className="recommendation-details__eyebrow">Recommended meal</p>
           <h2>{name}</h2>
+          {menuItem.variant && (
+            <p className="recommendation-variant">{menuItem.variant}</p>
+          )}
         </div>
         <p className="recommendation-details__location">
           <span>Location</span>
@@ -205,6 +224,7 @@ export default function RecommendationDetails({
             ["calories_kcal", "Calories", "kcal"],
             ["protein_g", "Protein", "g"],
             ["total_carbohydrate_g", "Carbs", "g"],
+            ["total_fat_g", "Fat", "g"],
           ] as const
         ).map(([key, label, unit]) => {
           const value = formatNutritionValue(menuItem.nutrition, key, unit);
@@ -225,12 +245,76 @@ export default function RecommendationDetails({
           );
         })}
       </dl>
+      {menuItem.configuration && menuItem.configuration.length > 0 && (
+        <section className="meal-configuration" aria-label="Meal configuration">
+          <h3>In your bowl</h3>
+          <ul>
+            {menuItem.configuration.map((part) => (
+              <li key={part.id}>
+                {part.name}
+                {part.quantity !== 1 && ` × ${part.quantity}`}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {remaining &&
+        ["calories_kcal", "protein_g", "carbs_g", "fat_g"].some(
+          (key) =>
+            typeof remaining[key] === "number" &&
+            Number.isFinite(remaining[key]),
+        ) && (
+          <section className="meal-daily-progress" aria-label="After this meal">
+            <h3>After this meal</h3>
+            <dl>
+              {(
+                [
+                  ["calories_kcal", "calories_kcal", "Calories", "kcal"],
+                  ["protein_g", "protein_g", "Protein", "g"],
+                  ["carbs_g", "total_carbohydrate_g", "Carbs", "g"],
+                  ["fat_g", "total_fat_g", "Fat", "g"],
+                ] as const
+              ).map(([target, key, label, unit]) => {
+                const left = remaining[target];
+                const value = menuItem.nutrition?.[key];
+                if (
+                  typeof left !== "number" ||
+                  !Number.isFinite(left) ||
+                  typeof value !== "number" ||
+                  !Number.isFinite(value)
+                )
+                  return null;
+                const after = left - value;
+                return (
+                  <div key={key}>
+                    <dt>{label}</dt>
+                    <dd>
+                      {displayNumber(Math.abs(after))} {unit}{" "}
+                      {after < 0 ? "over" : "left"}
+                    </dd>
+                    <div className="meal-daily-bar" aria-hidden="true">
+                      <span
+                        style={{
+                          width: `${Math.min(100, Math.max(0, (value / Math.max(1, left)) * 100))}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </dl>
+          </section>
+        )}
       <section aria-label="Meal details">
         <dl className="recommendation-details__facts">
-          {formatServingSize(menuItem.serving_size) !== NOT_AVAILABLE && (
+          {(menuItem.serving_description ||
+            formatServingSize(menuItem.serving_size) !== NOT_AVAILABLE) && (
             <Detail
               label="Serving size"
-              value={formatServingSize(menuItem.serving_size)}
+              value={
+                menuItem.serving_description ||
+                formatServingSize(menuItem.serving_size)
+              }
               provenance={menuItem.provenance?.serving_size}
             />
           )}
@@ -251,6 +335,68 @@ export default function RecommendationDetails({
         </dl>
       </section>
 
+      {menuItem.nutrition_status && (
+        <div className="recommendation-evidence">
+          {sourceLink(menuItem.metadata_source ?? undefined) && (
+            <a
+              href={sourceLink(menuItem.metadata_source ?? undefined)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Dietary information source
+            </a>
+          )}
+          <p>
+            {menuItem.nutrition_status === "documented"
+              ? "Published nutrition"
+              : menuItem.nutrition_status === "estimated"
+                ? "Estimated nutrition"
+                : "Provided nutrition · Not independently verified"}
+          </p>
+          <p>
+            {menuItem.meal_exchange_status === "eligible"
+              ? "Meal exchange eligible"
+              : menuItem.meal_exchange_status === "ineligible"
+                ? "Not eligible for a meal exchange"
+                : "Meal exchange eligibility unconfirmed"}
+          </p>
+          {Object.entries(menuItem.dietary ?? {})
+            .filter(([, compatible]) => compatible)
+            .map(([label]) => (
+              <span className="recommendation-diet" key={label}>
+                {label}
+              </span>
+            ))}
+          {menuItem.quality_warnings &&
+            menuItem.quality_warnings.length > 0 && (
+              <details>
+                <summary>Source notes</summary>
+                <ul>
+                  {menuItem.quality_warnings.map((flag) => (
+                    <li key={flag}>
+                      {(
+                        {
+                          serving_basis_uncertain:
+                            "The source serving size includes an assumption.",
+                          sugars_exceed_carbohydrates:
+                            "Listed sugar exceeds total carbohydrates.",
+                          saturated_fat_equals_total_fat:
+                            "Listed saturated fat equals total fat; this value needs review.",
+                          saturated_fat_exceeds_total_fat:
+                            "Listed saturated fat exceeds total fat.",
+                          carbohydrate_outlier:
+                            "The source carbohydrate value needs review.",
+                          assumed_dairy_in_vegan_named_combo:
+                            "This combination includes assumed dairy milk.",
+                        } as Record<string, string>
+                      )[flag] ?? "This source value needs review."}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+        </div>
+      )}
       <details
         className="recommendation-details__nutrition"
         aria-labelledby="recommendation-nutrition-title"

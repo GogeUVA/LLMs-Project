@@ -1,0 +1,11 @@
+{
+  "concurrency": 8,
+  "queries": 80,
+  "p50_database_ms": 7.235,
+  "p95_database_ms": 11.064,
+  "p99_database_ms": 18.669,
+  "wall_seconds_including_cli_startup": 0.126,
+  "throughput_queries_per_second_including_cli_startup": 633.06,
+  "errors": 0,
+  "environment": "Isolated PostgreSQL 14; original 1258 records; 8 independent connections; excludes auth, HTTP, model and composition."
+}

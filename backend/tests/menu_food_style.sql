@@ -1,0 +1,22 @@
+\set ON_ERROR_STOP on
+begin;
+select public.import_menu_catalogue('{"import_id":"sweet-filter-fixture","source_name":"synthetic","report":{"accepted":5},"locations":[{"id":"sweet-cafe","name":"Cafe"},{"id":"sweet-other","name":"Another Cafe"}],"items":[{"id":"toast","location_id":"sweet-cafe","name":"French Toast"},{"id":"cookie","location_id":"sweet-cafe","name":"Chocolate Cookie"},{"id":"smoothie","location_id":"sweet-other","name":"Peanut Butter Smoothie"},{"id":"salad","location_id":"sweet-cafe","name":"Harissa Chicken Salad"},{"id":"chips","location_id":"sweet-cafe","name":"Waffle Potato Chips"}],"variants":[{"id":"toast","item_id":"toast","location_id":"sweet-cafe","location":"Cafe","item_name":"French Toast","variant":"Standard","row_type":"Menu item","serving_description":"1 menu serving","kind":"meal","category":"meal","total_basis":"complete","calories_kcal":400,"protein_g":8,"carbs_g":50,"fat_g":10,"sugars_g":50,"nutrition_status":"unverified","meal_exchange_status":"unknown","dietary":{},"quality_warnings":[],"original":{}},{"id":"cookie","item_id":"cookie","location_id":"sweet-cafe","location":"Cafe","item_name":"Chocolate Cookie","variant":"Standard","row_type":"Menu item","serving_description":"1 menu serving","kind":"snack","category":"snack","total_basis":"complete","calories_kcal":400,"protein_g":3,"carbs_g":50,"fat_g":10,"sugars_g":50,"nutrition_status":"unverified","meal_exchange_status":"unknown","dietary":{},"quality_warnings":[],"original":{}},{"id":"smoothie","item_id":"smoothie","location_id":"sweet-other","location":"Another Cafe","item_name":"Peanut Butter Smoothie","variant":"Standard","row_type":"Menu item","serving_description":"1 menu serving","kind":"beverage","category":"drink","total_basis":"complete","calories_kcal":400,"protein_g":25,"carbs_g":50,"fat_g":10,"sugars_g":50,"nutrition_status":"unverified","meal_exchange_status":"unknown","dietary":{},"quality_warnings":[],"original":{}},{"id":"salad","item_id":"salad","location_id":"sweet-cafe","location":"Cafe","item_name":"Harissa Chicken Salad","variant":"Standard","row_type":"Menu item","serving_description":"1 menu serving","kind":"meal","category":"salad","total_basis":"complete","calories_kcal":400,"protein_g":30,"carbs_g":50,"fat_g":10,"sugars_g":50,"nutrition_status":"unverified","meal_exchange_status":"unknown","dietary":{},"quality_warnings":[],"original":{}},{"id":"chips","item_id":"chips","location_id":"sweet-cafe","location":"Cafe","item_name":"Waffle Potato Chips","variant":"Standard","row_type":"Menu item","serving_description":"1 menu serving","kind":"side","category":"side","total_basis":"complete","calories_kcal":400,"protein_g":1,"carbs_g":50,"fat_g":10,"sugars_g":50,"nutrition_status":"unverified","meal_exchange_status":"unknown","dietary":{},"quality_warnings":[],"original":{}}]}');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',true);
+do $$
+declare r jsonb;
+begin
+ r := public.search_menu('{"food_style":"sweet","kinds":["meal","snack","beverage"]}',24);
+ if (r->>'distinct_count')::int<>3 then raise exception 'Sweet names were not filtered before pagination'; end if;
+ if exists(select 1 from jsonb_array_elements(r->'candidates') x where x->>'id' in ('salad','chips')) then raise exception 'Savory food passed sweet filtering'; end if;
+ r := public.search_menu('{"food_style":"sweet","kinds":["meal","snack","beverage"],"ranges":{"protein_g":{"min":20}}}',24);
+ if r->'candidates'->0->>'id'<>'smoothie' then raise exception 'Sweet protein constraint was dropped'; end if;
+ r := public.search_menu('{"food_style":"sweet","kinds":["meal","snack","beverage"],"excluded_locations":["Cafe"]}',24);
+ if r->'candidates'->0->>'location'<>'Another Cafe' then raise exception 'Different restaurant search lost sweet preference'; end if;
+ r := public.search_menu('{"food_style":"sweet","kinds":["meal","snack","beverage"],"allergies":["peanut"]}',24);
+ if (r->>'distinct_count')::int<>0 then raise exception 'Sweet matching bypassed allergy evidence'; end if;
+ begin perform public.search_menu('{"food_style":"unknown"}',24); raise exception 'Unsupported style accepted'; exception when invalid_parameter_value then null; end;
+ begin perform public.search_menu('{"food_style":null}',24); raise exception 'Null style accepted'; exception when invalid_parameter_value then null; end;
+end $$;
+reset role;
+rollback;

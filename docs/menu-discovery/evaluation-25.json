@@ -1,0 +1,282 @@
+{
+  "environment": "Isolated PostgreSQL; CLI connection startup included; no live auth/model/network. Status expectations are independent of candidate ordering. Nutrition/constraint correctness is asserted separately by SQL and unit contracts.",
+  "cases": [
+    {
+      "prompt": "Hi",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 0.25,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a vegetarian meal on Grounds.",
+      "initial_status": "needs_clarification",
+      "turns": 2,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 716.24,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-falafel-pita"
+    },
+    {
+      "prompt": "Find me a vegan meal.",
+      "initial_status": "recommended",
+      "turns": 1,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 330.59,
+      "llm_calls": 0,
+      "meal_id": "build-00037abeb1da3f90796954834acc60f1b28e39dd"
+    },
+    {
+      "prompt": "Where can I get a vegetarian lunch?",
+      "initial_status": "needs_clarification",
+      "turns": 2,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 645.13,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-falafel-pita"
+    },
+    {
+      "prompt": "Find a vegetarian meal with at least 25 grams of protein.",
+      "initial_status": "recommended",
+      "turns": 1,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 51.51,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-falafel-pita"
+    },
+    {
+      "prompt": "Find a meal under 600 calories with at least 35 grams of protein.",
+      "initial_status": "needs_clarification",
+      "turns": 2,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 404.36,
+      "llm_calls": 0,
+      "meal_id": "233de3263134d28c91f20000e0d72b52"
+    },
+    {
+      "prompt": "Find the highest-protein meal at The Halal Shack.",
+      "initial_status": "recommended",
+      "turns": 1,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 39.0,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-chicken-shawarma-naanarito"
+    },
+    {
+      "prompt": "Find a high-protein meal without meat.",
+      "initial_status": "recommended",
+      "turns": 1,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 311.16,
+      "llm_calls": 0,
+      "meal_id": "build-0cebc7ee4a2aae735b3393c29fdec23324acedf7"
+    },
+    {
+      "prompt": "Recommend a meal from any location.",
+      "initial_status": "needs_clarification",
+      "turns": 2,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 1160.07,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-avo-chicken-bowl-24oz"
+    },
+    {
+      "prompt": "Find a meal over 50000 calories.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 54.93,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal at The Halal Shak with at least 30 grams of protein.",
+      "initial_status": "recommended",
+      "turns": 1,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 38.48,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-chicken-shawarma-naanarito"
+    },
+    {
+      "prompt": "Find a vegan meal at The Halal Shack.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 30.63,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal under $10 on Grounds.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 0.39,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal open at noon.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 0.07,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "???",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 0.01,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal at The Halal Shack under 700 calories.",
+      "initial_status": "needs_clarification",
+      "turns": 2,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 69.11,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-avo-chicken-bowl-24oz"
+    },
+    {
+      "prompt": "Find a meal at The Halal Shack over 200 grams of protein.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 37.88,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal with at most 600 calories and at least 25 grams of protein.",
+      "initial_status": "needs_clarification",
+      "turns": 2,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 1159.3,
+      "llm_calls": 0,
+      "meal_id": "0728626365f87585dc727d4dc4e1fd4e"
+    },
+    {
+      "prompt": "Show me three meal options on Grounds.",
+      "initial_status": "recommended",
+      "turns": 1,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 578.72,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-avo-chicken-bowl-24oz"
+    },
+    {
+      "prompt": "Find a vegetarian meal at Blenz.",
+      "initial_status": "recommended",
+      "turns": 1,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 321.49,
+      "llm_calls": 0,
+      "meal_id": "build-00037abeb1da3f90796954834acc60f1b28e39dd"
+    },
+    {
+      "prompt": "Find a vegan meal under 100 calories.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 39.56,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal over 900 calories and under 600 calories.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 0.16,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal at No Such Restaurant.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 32.84,
+      "llm_calls": 0,
+      "meal_id": null
+    },
+    {
+      "prompt": "Find a meal with no more than 500 calories.",
+      "initial_status": "needs_clarification",
+      "turns": 2,
+      "expected": "recommended",
+      "actual": "recommended",
+      "passed": true,
+      "milliseconds": 1063.87,
+      "llm_calls": 0,
+      "meal_id": "halal-shack-crispy-citrus-chicken-bowl-24oz"
+    },
+    {
+      "prompt": "Find a meal with more than 1000 grams of protein.",
+      "initial_status": "needs_clarification",
+      "turns": 1,
+      "expected": "needs_clarification",
+      "actual": "needs_clarification",
+      "passed": true,
+      "milliseconds": 38.91,
+      "llm_calls": 0,
+      "meal_id": null
+    }
+  ],
+  "passed": 25,
+  "total": 25
+}
